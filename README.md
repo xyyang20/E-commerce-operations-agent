@@ -16,7 +16,7 @@ Commerce Lens helps marketplace operations teams monitor sales across sellers an
 - **In scope** — Sales totals, trends and rankings, late-versus-on-time review comparisons, and an evidence trail for completed runs.
 - **Out of scope** — Store actions, inventory management, traffic, refunds, costs, causal claims and multi-user hosting. Product sales outlook uses historical unit sales. The source data contains no inventory counts.
 
-| Team member | Role in the November 23 project spec |
+| Team member | Role |
 |---|---|
 | Xiaoying Yang | Load, clean and preprocess the data and prepare datasets for the agent. |
 | Kaiqiao Hu and Yue Gao | Build the agent, implement its tools and logic, and develop the user interface. |
