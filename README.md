@@ -176,7 +176,7 @@ The application suite checks imports, statistics, query restrictions, model-adap
 
 **Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 83 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
 
-### Code reflection — student-authored only
+## Code reflection
 
 > **Student-authored placeholder.** Replace this block and the prompts below with a reflection of one to two paragraphs written by the students without AI-generated prose.
 
