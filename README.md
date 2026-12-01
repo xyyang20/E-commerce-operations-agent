@@ -9,21 +9,34 @@ Commerce Lens is the local workbench for the *E-commerce Operations Agent*. Ask 
 
 ![The English question workspace showing the skill directory and merchant scorecard scope](docs/images/analysis-skills.png)
 
-## Windows 启动指南
+## Course scope and team roles
 
-### 日常启动
+Commerce Lens helps marketplace operations teams monitor sales across sellers and assess whether late deliveries are associated with low customer ratings. Operators submit questions in natural language or select a predefined analysis and receive tables, charts and traceable evidence from historical Olist data.
 
-在 VS Code 里打开 PowerShell 终端，切到包含 `README.md` 和 `compose.yaml` 的项目根目录。首次准备完成后，每次启动只需运行：
+- **In scope** — Sales totals, trends and rankings, late-versus-on-time review comparisons, and an evidence trail for completed runs.
+- **Out of scope** — Store actions, inventory management, traffic, refunds, costs, causal claims and multi-user hosting. Product sales outlook uses historical unit sales. The source data contains no inventory counts.
+
+| Team member | Role in the November 23 project spec |
+|---|---|
+| Xiaoying Yang | Load, clean and preprocess the data and prepare datasets for the agent. |
+| Kaiqiao Hu and Yue Gao | Build the agent, implement its tools and logic, and develop the user interface. |
+| Yiru Chen | Test the agent, check result accuracy, work with the team on fixes, and prepare the final submission. |
+
+## Windows setup
+
+### Start the workbench
+
+Open PowerShell in the project root, where `README.md` and `compose.yaml` are located. After completing the first-time setup, run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn commerce.api:app --host 127.0.0.1 --port 8731
 ```
 
-看到 `Uvicorn running on` 后，打开[工作台](http://127.0.0.1:8731)。终端需要保持打开，按 `Ctrl+C` 停止服务。
+When Uvicorn reports that it is running, open the [workbench](http://127.0.0.1:8731). Leave the terminal open while using the app. Press `Ctrl+C` to stop it.
 
-### 首次准备
+### First-time setup
 
-在新电脑或新克隆的项目中，先安装 Python 3.11（确保 `py -3.11 --version` 可用）和 Node.js 22（确保 `node --version` 可用）。在项目根目录依次运行以下命令。首次安装和下载课程数据需要联网。
+Install Python 3.11 and Node.js 22. Check them with `py -3.11 --version` and `node --version`. Run these commands from the project root. Installing dependencies and downloading the course dataset require internet access.
 
 ```powershell
 py -3.11 -m venv .venv
@@ -35,15 +48,15 @@ Pop-Location
 .\.venv\Scripts\python.exe -m commerce.cli olist
 ```
 
-前端构建产物在 `frontend/dist`，Olist v2 数据库在 `runtime/commerce.duckdb`。准备完成后，执行上面的日常启动命令。工作台首页会显示当前数据来源，加载课程数据时应包含 99,441 笔订单。内置分析无需 API 密钥。
+The frontend build goes to `frontend/dist` and the database to `runtime/commerce.duckdb`. Start the workbench and check that the overview identifies Olist v2 with 99,441 orders. The built-in analyses require no API key.
 
-如果手头已有解压后的 Olist v2 CSV，可以用 `.\.venv\Scripts\python.exe -m commerce.cli import "C:\path\to\olist-csvs"` 导入，把路径换成 CSV 所在目录。若只是想试用界面且尚未导入数据，可以用 `.\.venv\Scripts\python.exe -m commerce.cli demo` 生成一份小型演示数据。
+To import existing Olist v2 CSVs, run `.\.venv\Scripts\python.exe -m commerce.cli import "C:\path\to\olist-csvs"` with the path to the extracted files. To try the UI with a small synthetic dataset, run `.\.venv\Scripts\python.exe -m commerce.cli demo`.
 
-### 常见问题
+### Troubleshooting
 
-- **端口 8731 被占用**。先打开上面的工作台链接，如果项目已经在运行，直接使用即可。若该端口由其他程序占用，把启动命令里的 `--port 8731` 改为 `--port 8732`，然后打开 [http://127.0.0.1:8732](http://127.0.0.1:8732)。
-- **改了前端代码**。在 `frontend` 目录重新运行 `npm.cmd run build`。如果依赖也有变更，先运行 `npm.cmd ci --no-audit --no-fund`。若 Node.js 22 安装在项目的 `runtime/tools/node` 目录下，先把包含 `node.exe` 和 `npm.cmd` 的子目录加入当前终端的 `PATH`。
-- **找不到 `.venv` 或数据**。虚拟环境缺失时重做首次准备中的 Python 安装步骤。数据库缺失时重新导入数据。[健康接口](http://127.0.0.1:8731/api/health)的 `data_ready` 用于确认数据库文件是否存在。
+- **Port 8731 is in use.** Open the workbench URL to see if it is already running. If another app uses the port, start Uvicorn with `--port 8732` and open [the alternate workbench URL](http://127.0.0.1:8732).
+- **Frontend changes are missing.** Run `npm.cmd run build` in `frontend`. If dependencies changed, run `npm.cmd ci --no-audit --no-fund` first. If Node.js is installed under `runtime/tools/node`, add the directory containing `node.exe` and `npm.cmd` to the current terminal's `PATH`.
+- **The virtual environment or database is missing.** Repeat the relevant first-time setup steps. The `data_ready` field in the [health endpoint](http://127.0.0.1:8731/api/health) indicates whether the database file exists.
 
 ## Run the course dataset locally
 
@@ -79,6 +92,14 @@ The **Brazilian E-Commerce Public Dataset by Olist** contains anonymized marketp
 | Investigate negative reviews | Open **Ask the agent → Delivery comparison** and run the timestamp comparison. Repeat with the calendar-day definition. | Among 95,824 eligible reviewed orders, 4,142 of 7,661 late orders and 8,130 of 88,163 on-time orders scored 1–2. The difference was **44.84 percentage points**. The comparison establishes an association. |
 
 The primary review analysis selects one eligible review per delivered order and requires valid scores plus actual and estimated delivery times. Group denominators, the 95% confidence interval and exclusions are available in the investigation. The dataset does not establish why an individual customer gave a low score. Live storefront actions, causal estimates and automated interventions are outside this course project.
+
+## Architecture
+
+The browser workbench sends a question or selected skill and an optional purchase window to the FastAPI backend. In offline mode, the backend uses local analysis logic. With a provider configured, it sends planning inputs, validates the returned JSON plan and compiles it into SQL. A separate, bounded, read-only DuckDB worker queries a snapshot pinned to the run. Raw review comments and query results stay local. SQLite stores run history separately from the analytical snapshot. Run details and JSON exports preserve the available SQL, filters, snapshot, metric definitions, timing and outcome.
+
+The Olist v2 snapshot keeps orders, items, payments, reviews, customers, products, sellers and category translations in separate relations. Items and payments each have their own sequence within an order. Reviews can have repeated IDs. The import manifest records source file hashes and row counts, including an audit of the geolocation CSV. Purchase windows include the start and exclude the end. Timestamps are treated as local, with an unspecified time zone.
+
+The project spec includes three UML diagrams on page 3. The **component diagram** shows what crosses the provider boundary and where SQL is isolated. The **sequence diagram** shows planning, validation, execution and history writes in order, including how an exclusive end date reaches the query. The **state machine** shows the single repair path and the terminal outcomes, including insufficient data and clarification required. [Project spec and UML diagrams](docs/course/project-update.pdf)
 
 ## Run an analysis skill
 
@@ -133,7 +154,43 @@ From the project root with the native environment installed:
 .venv/bin/python -m commerce.cli evaluate --mode demo --output runtime/demo-report
 ```
 
-The application suite checks imports, statistics, query restrictions, model-adapter contracts and HTTP behavior. The 15 Kaggle acceptance cases run a real local API against a fresh snapshot and compare it to calculations from the original CSVs. The 55-question benchmark is a separate experiment. Measuring real-model direct-SQL versus structured-plan accuracy requires a configured provider and `python -m commerce.cli evaluate --mode model`. The separate 55-question direct-SQL versus full-plan model comparison and its human review remain pending. [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md) · [Runnable test package](evaluation/kaggle_olist/olist-kaggle-acceptance.zip) · [Recorded K03 test (MP4)](https://raw.githubusercontent.com/Romanticjojo/ecommerce-operations-agent/main/evaluation/kaggle_olist/media/K03-revenue.mp4)
+The application suite checks imports, statistics, query restrictions, model-adapter contracts and HTTP behavior. The 15 Kaggle acceptance cases run a real local API against a fresh snapshot and compare it to calculations from the original CSVs. The separate 55-question real-model benchmark compares direct SQL with structured plans. Run `python -m commerce.cli evaluate --mode model` with a configured provider. The benchmark and its human review are pending. [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md) · [Runnable test package](evaluation/kaggle_olist/olist-kaggle-acceptance.zip) · [Recorded K03 test (MP4)](https://raw.githubusercontent.com/Romanticjojo/ecommerce-operations-agent/main/evaluation/kaggle_olist/media/K03-revenue.mp4)
+
+## Code check-in
+
+### Progress against the spec
+
+The implementation status below reflects the project materials. The six selected tests have written expectations in the spec. Their pass/fail outcomes were unavailable for this check-in. The separate Kaggle acceptance cases and worked examples have their own reports and do not establish the outcome of a selected spec test.
+
+| Requirement | Check-in status | Verification in the spec |
+|---|---|---|
+| FR-01 · Filtered sales and matching grouped charts | **Reported implemented.** Sales answers include tables and grouped charts using defined metrics and purchase filters. | UT-01, FT-01 · pass/fail unverified |
+| FR-02 · Delivery comparison | **Reported implemented.** The investigation exposes both lateness definitions, group counts and rates, inference and exclusions. | UT-03, FT-02 · pass/fail unverified |
+| FR-03 · Run retrieval and outcomes | **Reported implemented.** Run history preserves available evidence by run ID. The spec defines separate outcomes for empty results and failures. | FT-01 through FT-03 · pass/fail unverified |
+| NFR-01 · Read-only query boundary | **Controls reported implemented.** The spec requires a bounded, read-only worker and zero accepted prohibited cases in the supplied suite. | UT-02, FT-03 · pass/fail unverified |
+| NFR-02 · Snapshot reproducibility and model accuracy | **In progress.** Snapshot IDs are designed to match across identical imports. The real-model targets are at least 90% result accuracy on answerable questions and 95% SQL success. | UT-01 · pass/fail unverified. The 55-question model benchmark and human review are pending. |
+| NFR-03 · SQL performance and bounds | **In progress.** The spec sets a 15-second SQL deadline, a 1,000-row return cap, one DuckDB query thread and a 128 MB worker memory setting. Local SQL p95 must be below 2 seconds on the fixed Olist v2 suite, with hardware recorded and model latency measured separately. | FT-03 and timed reference suite · outcomes unverified. |
+
+The selected test expectations and their full fixtures, steps and postconditions are in the [project spec](docs/course/project-update.pdf).
+
+| Selected test | Expected behavior | Pass/fail |
+|---|---|---|
+| UT-01 · Join grain | The fixture produces one order and BRL 30 each in item revenue, payments and average order value. Reimporting produces the same snapshot ID. | Unverified |
+| UT-02 · Query boundary | All prohibited cases are rejected. The allowed aggregate returns BRL 30, with the snapshot hash and external marker intact. | Unverified |
+| UT-03 · Inference | The populated fixture yields negative-review rates of 50% and 10%, a difference of 40 percentage points and a 95% interval of about [0.116, 0.613]. An empty group yields a null p-value. | Unverified |
+| FT-01 · Sales and history | The 2018 top-ten category ranking matches the reference, the chart matches the table and retrieval returns the original evidence. | Unverified |
+| FT-02 · Delivery sensitivity | A same-day late delivery becomes on time under calendar-day comparison. The eligible count stays fixed and both runs show uncertainty and exclusions. | Unverified |
+| FT-03 · Bounds and recovery | Empty, rejected and timed-out requests have distinct outcomes. Large results are capped at 1,000 rows with truncation reported. A later valid request succeeds and the previous run remains retrievable. | Unverified |
+
+**Spec changes suggested by implementation.** The spec records a January planning bug caused by using January 31 as the exclusive end date. Make the rule concrete with a January example that uses February 1 as the exclusive end and checks that January 31 purchases are included. Before fixing the remaining regression expectations, settle Q15's delivery cutoff, Q12/Q30's ranking size, Q27's seller attribution and benchmark population, and Q38's duration grain and percentile method. Record the test machine and the benchmark provider and model with the results.
+
+### Code reflection — student-authored only
+
+> **Student-authored placeholder.** Replace this block and the prompts below with a reflection of one to two paragraphs written by the students without AI-generated prose.
+
+- What part of the code did you work on, and what did you learn while developing it?
+- What challenge surprised you, or what turned out easier or harder than you expected?
+- What concrete decision, debugging experience or trade-off would you approach differently next time?
 
 ## Course and engineering materials
 
@@ -143,7 +200,5 @@ The application suite checks imports, statistics, query restrictions, model-adap
 | Requirements, architecture and acceptance criteria | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
 | Data model, metric definitions and local operation | [Data dictionary](docs/data-dictionary.md) · [Operator guide](docs/operator-guide.md) |
 | Check-in status, limitations and design decisions | [Verification](docs/verification.md) · [Project status](docs/project-status.md) · [Design](DESIGN.md) · [Source review](docs/source-review.md) |
-
-The project update reserves the personal reflection for the students, as required by the rubric. The team must confirm its actual work distribution before submission.
 
 The code is distributed under the [MIT license](LICENSE). Olist publishes its dataset under CC BY-NC-SA 4.0. The repository distributes code, download instructions and aggregate results. Design references include [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) and [DesignMD Apple](https://designmd.me/discover/apple).
