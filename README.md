@@ -22,41 +22,6 @@ Commerce Lens helps marketplace operations teams monitor sales across sellers an
 | Kaiqiao Hu and Yue Gao | Build the agent, implement its tools and logic, and develop the user interface. |
 | Yiru Chen | Test the agent, check result accuracy, work with the team on fixes, and prepare the final submission. |
 
-## Windows setup
-
-### Start the workbench
-
-Open PowerShell in the project root, where `README.md` and `compose.yaml` are located. After completing the first-time setup, run:
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn commerce.api:app --host 127.0.0.1 --port 8731
-```
-
-When Uvicorn reports that it is running, open the [workbench](http://127.0.0.1:8731). Leave the terminal open while using the app. Press `Ctrl+C` to stop it.
-
-### First-time setup
-
-Install Python 3.11 and Node.js 22. Check them with `py -3.11 --version` and `node --version`. Run these commands from the project root. Installing dependencies and downloading the course dataset require internet access.
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r evaluation/kaggle_olist/requirements.txt
-Push-Location frontend
-npm.cmd ci --no-audit --no-fund
-npm.cmd run build
-Pop-Location
-.\.venv\Scripts\python.exe -m commerce.cli olist
-```
-
-The frontend build goes to `frontend/dist` and the database to `runtime/commerce.duckdb`. Start the workbench and check that the overview identifies Olist v2 with 99,441 orders. The built-in analyses require no API key.
-
-To import existing Olist v2 CSVs, run `.\.venv\Scripts\python.exe -m commerce.cli import "C:\path\to\olist-csvs"` with the path to the extracted files. To try the UI with a small synthetic dataset, run `.\.venv\Scripts\python.exe -m commerce.cli demo`.
-
-### Troubleshooting
-
-- **Port 8731 is in use.** Open the workbench URL to see if it is already running. If another app uses the port, start Uvicorn with `--port 8732` and open [the alternate workbench URL](http://127.0.0.1:8732).
-- **Frontend changes are missing.** Run `npm.cmd run build` in `frontend`. If dependencies changed, run `npm.cmd ci --no-audit --no-fund` first. If Node.js is installed under `runtime/tools/node`, add the directory containing `node.exe` and `npm.cmd` to the current terminal's `PATH`.
-- **The virtual environment or database is missing.** Repeat the relevant first-time setup steps. The `data_ready` field in the [health endpoint](http://127.0.0.1:8731/api/health) indicates whether the database file exists.
 
 ## Run the course dataset locally
 
