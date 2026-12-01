@@ -156,33 +156,25 @@ From the project root with the native environment installed:
 
 The application suite checks imports, statistics, query restrictions, model-adapter contracts and HTTP behavior. The 15 Kaggle acceptance cases run a real local API against a fresh snapshot and compare it to calculations from the original CSVs. The separate 55-question real-model benchmark compares direct SQL with structured plans. Run `python -m commerce.cli evaluate --mode model` with a configured provider. The benchmark and its human review are pending. [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md) · [Runnable test package](evaluation/kaggle_olist/olist-kaggle-acceptance.zip)
 
+
 ## Code check-in
 
-### Progress against the spec
+### Validation results
 
-The implementation status below reflects the project materials. The six selected tests have written expectations in the spec. Their pass/fail outcomes were unavailable for this check-in. The separate Kaggle acceptance cases and worked examples have their own reports and do not establish the outcome of a selected spec test.
+**Independent ground truth.** Of 99,441 orders, 96,478 were delivered with BRL 13,221,498.11 in item revenue, matching an independent pass over the CSVs. Among 95,824 eligible reviewed orders, 4,142 of 7,661 late orders (54.07%) and 8,130 of 88,163 on-time orders (9.22%) scored 1–2 stars by timestamp; by calendar date the rates are 62.42% and 9.27%. The timestamp risk difference is 44.84 points (95% interval 43.71 to 45.97), an association rather than a causal effect.
 
-| Requirement | Check-in status | Verification in the spec |
-|---|---|---|
-| FR-01 · Filtered sales and matching grouped charts | **Reported implemented.** Sales answers include tables and grouped charts using defined metrics and purchase filters. | UT-01, FT-01 · pass/fail unverified |
-| FR-02 · Delivery comparison | **Reported implemented.** The investigation exposes both lateness definitions, group counts and rates, inference and exclusions. | UT-03, FT-02 · pass/fail unverified |
-| FR-03 · Run retrieval and outcomes | **Reported implemented.** Run history preserves available evidence by run ID. The spec defines separate outcomes for empty results and failures. | FT-01 through FT-03 · pass/fail unverified |
-| NFR-01 · Read-only query boundary | **Controls reported implemented.** The spec requires a bounded, read-only worker and zero accepted prohibited cases in the supplied suite. | UT-02, FT-03 · pass/fail unverified |
-| NFR-02 · Snapshot reproducibility and model accuracy | **In progress.** Snapshot IDs are designed to match across identical imports. The real-model targets are at least 90% result accuracy on answerable questions and 95% SQL success. | UT-01 · pass/fail unverified. The 55-question model benchmark and human review are pending. |
-| NFR-03 · SQL performance and bounds | **In progress.** The spec sets a 15-second SQL deadline, a 1,000-row return cap, one DuckDB query thread and a 128 MB worker memory setting. Local SQL p95 must be below 2 seconds on the fixed Olist v2 suite, with hardware recorded and model latency measured separately. | FT-03 and timed reference suite · outcomes unverified. |
+**57-question natural-language suite.** We asked 57 Chinese business questions with a live model and checked every table against our own SQL over the raw CSVs. It exposed two defects we fixed: a January cohort that dropped January 31, and procedures that refused Chinese questions. Now 56 of 57 match; the last depends on an open definition (whether a planning cutoff counts only orders delivered before August 1).
 
-The selected test expectations and their full fixtures, steps and postconditions are in the [project spec](docs/course/project-update-spec.pdf).
+### Progress against the requirements
 
-| Selected test | Expected behavior | Pass/fail |
-|---|---|---|
-| UT-01 · Join grain | The fixture produces one order and BRL 30 each in item revenue, payments and average order value. Reimporting produces the same snapshot ID. | Unverified |
-| UT-02 · Query boundary | All prohibited cases are rejected. The allowed aggregate returns BRL 30, with the snapshot hash and external marker intact. | Unverified |
-| UT-03 · Inference | The populated fixture yields negative-review rates of 50% and 10%, a difference of 40 percentage points and a 95% interval of about [0.116, 0.613]. An empty group yields a null p-value. | Unverified |
-| FT-01 · Sales and history | The 2018 top-ten category ranking matches the reference, the chart matches the table and retrieval returns the original evidence. | Unverified |
-| FT-02 · Delivery sensitivity | A same-day late delivery becomes on time under calendar-day comparison. The eligible count stays fixed and both runs show uncertainty and exclusions. | Unverified |
-| FT-03 · Bounds and recovery | Empty, rejected and timed-out requests have distinct outcomes. Large results are capped at 1,000 rows with truncation reported. A later valid request succeeds and the previous run remains retrievable. | Unverified |
+| Requirement | Status and evidence |
+|---|---|
+| FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval pass in the 57-question suite and 15 acceptance cases. |
+| NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
+| NFR-02 | In progress. Repeat import passes. The 55-question direct-SQL versus full-plan benchmark with a real model is pending. |
+| NFR-03 | Met locally. SQL p95 was 16.68 ms over 50 reference queries. Timeout recovery and the 1,000-row cap pass. |
 
-**Spec changes suggested by implementation.** The spec records a January planning bug caused by using January 31 as the exclusive end date. Make the rule concrete with a January example that uses February 1 as the exclusive end and checks that January 31 purchases are included. Before fixing the remaining regression expectations, settle Q15's delivery cutoff, Q12/Q30's ranking size, Q27's seller attribution and benchmark population, and Q38's duration grain and percentile method. Record the test machine and the benchmark provider and model with the results.
+**Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 83 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
 
 ### Code reflection — student-authored only
 
