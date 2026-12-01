@@ -99,7 +99,7 @@ The browser workbench sends a question or selected skill and an optional purchas
 
 The Olist v2 snapshot keeps orders, items, payments, reviews, customers, products, sellers and category translations in separate relations. Items and payments each have their own sequence within an order. Reviews can have repeated IDs. The import manifest records source file hashes and row counts, including an audit of the geolocation CSV. Purchase windows include the start and exclude the end. Timestamps are treated as local, with an unspecified time zone.
 
-The project spec includes three UML diagrams on page 3. The **component diagram** shows what crosses the provider boundary and where SQL is isolated. The **sequence diagram** shows planning, validation, execution and history writes in order, including how an exclusive end date reaches the query. The **state machine** shows the single repair path and the terminal outcomes, including insufficient data and clarification required. [Project spec and UML diagrams](docs/course/project-update.pdf)
+The project spec includes three UML diagrams on page 3. The **component diagram** shows what crosses the provider boundary and where SQL is isolated. The **sequence diagram** shows planning, validation, execution and history writes in order, including how an exclusive end date reaches the query. The **state machine** shows the single repair path and the terminal outcomes, including insufficient data and clarification required. [Project spec and UML diagrams](docs/course/project-update-spec.pdf)
 
 ## Run an analysis skill
 
@@ -154,7 +154,7 @@ From the project root with the native environment installed:
 .venv/bin/python -m commerce.cli evaluate --mode demo --output runtime/demo-report
 ```
 
-The application suite checks imports, statistics, query restrictions, model-adapter contracts and HTTP behavior. The 15 Kaggle acceptance cases run a real local API against a fresh snapshot and compare it to calculations from the original CSVs. The separate 55-question real-model benchmark compares direct SQL with structured plans. Run `python -m commerce.cli evaluate --mode model` with a configured provider. The benchmark and its human review are pending. [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md) · [Runnable test package](evaluation/kaggle_olist/olist-kaggle-acceptance.zip) · [Recorded K03 test (MP4)](https://raw.githubusercontent.com/Romanticjojo/ecommerce-operations-agent/main/evaluation/kaggle_olist/media/K03-revenue.mp4)
+The application suite checks imports, statistics, query restrictions, model-adapter contracts and HTTP behavior. The 15 Kaggle acceptance cases run a real local API against a fresh snapshot and compare it to calculations from the original CSVs. The separate 55-question real-model benchmark compares direct SQL with structured plans. Run `python -m commerce.cli evaluate --mode model` with a configured provider. The benchmark and its human review are pending. [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md) · [Runnable test package](evaluation/kaggle_olist/olist-kaggle-acceptance.zip)
 
 ## Code check-in
 
@@ -171,7 +171,7 @@ The implementation status below reflects the project materials. The six selected
 | NFR-02 · Snapshot reproducibility and model accuracy | **In progress.** Snapshot IDs are designed to match across identical imports. The real-model targets are at least 90% result accuracy on answerable questions and 95% SQL success. | UT-01 · pass/fail unverified. The 55-question model benchmark and human review are pending. |
 | NFR-03 · SQL performance and bounds | **In progress.** The spec sets a 15-second SQL deadline, a 1,000-row return cap, one DuckDB query thread and a 128 MB worker memory setting. Local SQL p95 must be below 2 seconds on the fixed Olist v2 suite, with hardware recorded and model latency measured separately. | FT-03 and timed reference suite · outcomes unverified. |
 
-The selected test expectations and their full fixtures, steps and postconditions are in the [project spec](docs/course/project-update.pdf).
+The selected test expectations and their full fixtures, steps and postconditions are in the [project spec](docs/course/project-update-spec.pdf).
 
 | Selected test | Expected behavior | Pass/fail |
 |---|---|---|
