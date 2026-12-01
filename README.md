@@ -93,13 +93,6 @@ The **Brazilian E-Commerce Public Dataset by Olist** contains anonymized marketp
 
 The primary review analysis selects one eligible review per delivered order and requires valid scores plus actual and estimated delivery times. Group denominators, the 95% confidence interval and exclusions are available in the investigation. The dataset does not establish why an individual customer gave a low score. Live storefront actions, causal estimates and automated interventions are outside this course project.
 
-## Architecture
-
-The browser workbench sends a question or selected skill and an optional purchase window to the FastAPI backend. In offline mode, the backend uses local analysis logic. With a provider configured, it sends planning inputs, validates the returned JSON plan and compiles it into SQL. A separate, bounded, read-only DuckDB worker queries a snapshot pinned to the run. Raw review comments and query results stay local. SQLite stores run history separately from the analytical snapshot. Run details and JSON exports preserve the available SQL, filters, snapshot, metric definitions, timing and outcome.
-
-The Olist v2 snapshot keeps orders, items, payments, reviews, customers, products, sellers and category translations in separate relations. Items and payments each have their own sequence within an order. Reviews can have repeated IDs. The import manifest records source file hashes and row counts, including an audit of the geolocation CSV. Purchase windows include the start and exclude the end. Timestamps are treated as local, with an unspecified time zone.
-
-The project spec includes three UML diagrams on page 3. The **component diagram** shows what crosses the provider boundary and where SQL is isolated. The **sequence diagram** shows planning, validation, execution and history writes in order, including how an exclusive end date reaches the query. The **state machine** shows the single repair path and the terminal outcomes, including insufficient data and clarification required. [Project spec and UML diagrams](docs/course/project-update-spec.pdf)
 
 ## Run an analysis skill
 
