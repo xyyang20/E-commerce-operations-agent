@@ -5,7 +5,7 @@ Commerce Lens is the local workbench for the *E-commerce Operations Agent*. Ask 
 
 **The default is offline demo mode.** With the course dataset imported, all nine analysis skills run on real Olist records with no API key. A configured compatible model plans both free-form questions and skills selected in the workbench. The workbench identifies whether a particular run used a local skill or a provider.
 
-[Download the current complete project ZIP](https://github.com/Romanticjojo/ecommerce-operations-agent/releases/latest/download/commerce-lens.zip) · [Four-page course project update (PDF)](docs/course/project-update.pdf) · [Original v1.0 walkthrough (MP4)](https://raw.githubusercontent.com/Romanticjojo/ecommerce-operations-agent/main/docs/media/K03-workbench.mp4)
+[Download the current complete project ZIP](https://github.com/Romanticjojo/ecommerce-operations-agent/releases/latest/download/commerce-lens.zip) · [Four-page course project update (PDF)](docs/course/project-update-spec.pdf) · [Original v1.0 walkthrough (MP4)](https://raw.githubusercontent.com/Romanticjojo/ecommerce-operations-agent/main/docs/media/K03-workbench.mp4)
 
 ![The English question workspace showing the skill directory and merchant scorecard scope](docs/images/analysis-skills.png)
 
