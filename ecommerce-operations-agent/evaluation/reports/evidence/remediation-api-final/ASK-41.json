@@ -1,0 +1,151 @@
+{
+  "case_id": "ASK-41",
+  "question": "2018 年 7 月发往 RJ 州的订单中，实际比预计晚到至少 7 个自然日的有哪些？按延迟天数列出最严重的 10 笔和对应评分。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 7 rows for the requested analysis.",
+    "table": [
+      {
+        "order_id": "fd3fbd86a0ccdf3ae7981fcb539cf942",
+        "purchased_at": "2018-07-03T15:49:51",
+        "delivered_on": "2018-08-10",
+        "estimated_on": "2018-07-26",
+        "days_late": 15,
+        "rank": 1,
+        "review_score": 4,
+        "has_valid_rating": true
+      },
+      {
+        "order_id": "a6a81ef0cba0e11e230b4d19a6e8c559",
+        "purchased_at": "2018-07-12T01:27:52",
+        "delivered_on": "2018-08-06",
+        "estimated_on": "2018-07-24",
+        "days_late": 13,
+        "rank": 2,
+        "review_score": 1,
+        "has_valid_rating": true
+      },
+      {
+        "order_id": "efb4d60fb4f120700df27e9032a18b54",
+        "purchased_at": "2018-07-24T12:45:42",
+        "delivered_on": "2018-09-03",
+        "estimated_on": "2018-08-22",
+        "days_late": 12,
+        "rank": 3,
+        "review_score": 4,
+        "has_valid_rating": true
+      },
+      {
+        "order_id": "e1320973675a5fc37fab54cb22c582ab",
+        "purchased_at": "2018-07-16T16:56:04",
+        "delivered_on": "2018-08-17",
+        "estimated_on": "2018-08-07",
+        "days_late": 10,
+        "rank": 4,
+        "review_score": 1,
+        "has_valid_rating": true
+      },
+      {
+        "order_id": "f92b34d1e66d16dfe85adfbf914dee86",
+        "purchased_at": "2018-07-23T14:27:40",
+        "delivered_on": "2018-08-22",
+        "estimated_on": "2018-08-13",
+        "days_late": 9,
+        "rank": 5,
+        "review_score": 1,
+        "has_valid_rating": true
+      },
+      {
+        "order_id": "20512b4674a770930ecdcd3634e64cbe",
+        "purchased_at": "2018-07-24T10:05:08",
+        "delivered_on": "2018-08-10",
+        "estimated_on": "2018-08-02",
+        "days_late": 8,
+        "rank": 6,
+        "review_score": 3,
+        "has_valid_rating": true
+      },
+      {
+        "order_id": "87bad102fdebff40d7f35773874f5c5d",
+        "purchased_at": "2018-07-05T01:52:06",
+        "delivered_on": "2018-08-03",
+        "estimated_on": "2018-07-27",
+        "days_late": 7,
+        "rank": 7,
+        "review_score": 1,
+        "has_valid_rating": true
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH latest_reviews AS (SELECT order_id, review_score FROM order_reviews\n    WHERE review_score BETWEEN 1 AND 5\n    QUALIFY row_number() OVER (\n        PARTITION BY order_id ORDER BY review_answer_timestamp DESC NULLS LAST,\n        review_creation_date DESC NULLS LAST, review_id ASC NULLS LAST, source_row ASC\n    ) = 1), delivery AS (\n        SELECT order_id, order_purchase_timestamp AS purchased_at,\n               order_delivered_customer_date::DATE AS delivered_on,\n               order_estimated_delivery_date::DATE AS estimated_on,\n               delivered_on - estimated_on AS days_late\n        FROM orders JOIN customers USING (customer_id)\n        WHERE order_status = 'delivered' AND customer_state = 'RJ'\n          AND order_purchase_timestamp >= DATE '2018-07-01' AND order_purchase_timestamp < DATE '2018-08-01'\n    ), ranked AS (\n        SELECT *, row_number() OVER (ORDER BY days_late DESC, order_id) AS rank\n        FROM delivery WHERE days_late >= 7\n        ORDER BY rank LIMIT 10\n    )\n    SELECT ranked.*, review_score, review_score IS NOT NULL AS has_valid_rating\n    FROM ranked LEFT JOIN latest_reviews USING (order_id) ORDER BY rank) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "late_order_details",
+        "limit": 10,
+        "state": "RJ",
+        "minimum_days": 7,
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "delivered order",
+      "row_count": 7,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Promised and actual dates use calendar days. Unrated orders remain eligible."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 7595.94,
+      "sql_ms": 433.53,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "b5b625bf0207e6e25aabd5dd5e199bd5",
+          "outcome": "ok",
+          "elapsed_ms": 7595.94
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "late_order_details",
+        "arguments": {
+          "state": "RJ",
+          "minimum_days": 7,
+          "limit": 10
+        }
+      },
+      "units": {
+        "days_late": "calendar days"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2254,
+      "completion_tokens": 354,
+      "total_tokens": 2608
+    },
+    "timing_ms": 8094.0,
+    "estimated_cost_usd": null,
+    "request_id": "7a33c6cf-c755-40ee-8c4b-4942c7a34800",
+    "question": "2018 年 7 月发往 RJ 州的订单中，实际比预计晚到至少 7 个自然日的有哪些？按延迟天数列出最严重的 10 笔和对应评分。",
+    "created_at": "2026-11-23T06:39:33.185800+00:00"
+  },
+  "history_matches": true
+}

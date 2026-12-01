@@ -1,0 +1,121 @@
+{
+    "id":  "ASK-02",
+    "original_input":  "商品总成交额是多少？",
+    "started_utc":  "2026-11-22T05:21:39.1860583+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "商品总成交额是多少？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Item revenue is BRL 13,221,498.11.",
+                     "table":  [
+                                   {
+                                       "item_revenue":  13221498.11
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001",
+                                      "filters":  {
+                                                      "status":  "delivered",
+                                                      "start":  null,
+                                                      "end":  null
+                                                  },
+                                      "metric_ids":  [
+                                                         "item_revenue"
+                                                     ],
+                                      "grain":  "total",
+                                      "row_count":  1,
+                                      "truncated":  false,
+                                      "generated_sql":  true,
+                                      "sql_success":  true,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  5369.03,
+                                      "sql_ms":  458.69,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "sales",
+                                                   "metric":  "item_revenue",
+                                                   "dimension":  "total",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "currency":  "BRL",
+                                      "metric_definitions":  {
+                                                                 "item_revenue":  "Sum of delivered item prices, excluding freight."
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1065,
+                                   "completion_tokens":  157,
+                                   "total_tokens":  1222
+                               },
+                     "timing_ms":  5875.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "157369bf-b44d-410d-9af2-5a2106c60b28",
+                     "question":  "商品总成交额是多少？",
+                     "created_at":  "2026-11-22T05:21:45.071206+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\n5,875 ms"
+                          ],
+               "answer":  [
+                              "Item revenue is BRL 13,221,498.11."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Query data",
+                                  "head":  [
+                                               "Item revenue (BRL)"
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "13221498.11"
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\n5,875 ms\n\nItem revenue is BRL 13,221,498.11.\n\nQuery data\nQuery data\nItem revenue (BRL)\n13221498.11\nQuery evidence and SQL"
+           },
+    "request_id":  "157369bf-b44d-410d-9af2-5a2106c60b28",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nSELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001\nMetrics, filters, and execution details\nRequest ID\n157369bf-b44d-410d-9af2-5a2106c60b28\nFilters\nStatus\ndelivered\nStart date\n—\nEnd date (exclusive)\n—\nMetric IDs\nitem_revenue\nGrain\ntotal\nRows returned\n1\nResult truncated\nNo\nSQL generated\nYes\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n5369.03\nSQL time (ms)\n458.69\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nsales\nMetric\nitem_revenue\nGrouping\ntotal\nStatus\ndelivered\nGrain\ntimestamp\nCurrency\nBRL\nMetric definitions\nItem revenue (BRL)\nSum of delivered item prices, excluding freight.\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:21:45.1445539+00:00"
+}

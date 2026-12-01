@@ -1,0 +1,124 @@
+{
+    "id":  "ASK-49",
+    "original_input":  "2018 年收货地为 RJ 州的已交付订单商品成交额是多少？",
+    "started_utc":  "2026-11-22T05:26:04.4195979+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年收货地为 RJ 州的已交付订单商品成交额是多少？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Item revenue is BRL 874,934.14.",
+                     "table":  [
+                                   {
+                                       "item_revenue":  874934.14
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) AND state = \u0027RJ\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001",
+                                      "filters":  {
+                                                      "status":  "delivered",
+                                                      "start":  "2018-01-01",
+                                                      "end":  "2019-01-01",
+                                                      "state":  "RJ"
+                                                  },
+                                      "metric_ids":  [
+                                                         "item_revenue"
+                                                     ],
+                                      "grain":  "total",
+                                      "row_count":  1,
+                                      "truncated":  false,
+                                      "generated_sql":  true,
+                                      "sql_success":  true,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  5373.84,
+                                      "sql_ms":  413.73,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "sales",
+                                                   "metric":  "item_revenue",
+                                                   "dimension":  "total",
+                                                   "year":  2018,
+                                                   "state":  "RJ",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "currency":  "BRL",
+                                      "metric_definitions":  {
+                                                                 "item_revenue":  "Sum of delivered item prices, excluding freight."
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1076,
+                                   "completion_tokens":  174,
+                                   "total_tokens":  1250
+                               },
+                     "timing_ms":  5828.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "0c128126-80f4-45f0-800b-e91a44f97dc8",
+                     "question":  "2018 年收货地为 RJ 州的已交付订单商品成交额是多少？",
+                     "created_at":  "2026-11-22T05:26:10.262396+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\n5,828 ms"
+                          ],
+               "answer":  [
+                              "Item revenue is BRL 874,934.14."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Query data",
+                                  "head":  [
+                                               "Item revenue (BRL)"
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "874934.14"
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\n5,828 ms\n\nItem revenue is BRL 874,934.14.\n\nQuery data\nQuery data\nItem revenue (BRL)\n874934.14\nQuery evidence and SQL"
+           },
+    "request_id":  "0c128126-80f4-45f0-800b-e91a44f97dc8",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) AND state = \u0027RJ\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nSELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) AND state = \u0027RJ\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001\nMetrics, filters, and execution details\nRequest ID\n0c128126-80f4-45f0-800b-e91a44f97dc8\nFilters\nStatus\ndelivered\nStart date\n2018-01-01\nEnd date (exclusive)\n2019-01-01\nCustomer state\nRJ\nMetric IDs\nitem_revenue\nGrain\ntotal\nRows returned\n1\nResult truncated\nNo\nSQL generated\nYes\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n5373.84\nSQL time (ms)\n413.73\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nsales\nMetric\nitem_revenue\nGrouping\ntotal\nYear\n2018\nCustomer state\nRJ\nStatus\ndelivered\nGrain\ntimestamp\nCurrency\nBRL\nMetric definitions\nItem revenue (BRL)\nSum of delivered item prices, excluding freight.\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:26:10.3070296+00:00"
+}

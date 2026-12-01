@@ -1,0 +1,118 @@
+{
+  "utc": "2026-11-22T04:23:48.523616+00:00",
+  "platform": "win32",
+  "python": "3.11.18",
+  "packages": {
+    "duckdb": "2.0.0",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "pytest": "9.2.0",
+    "scipy": "1.17.1",
+    "sqlglot": "30.33.0",
+    "pydantic": "2.14.3"
+  },
+  "configured_model": {
+    "configured": true,
+    "model": "deepseek-v4-pro",
+    "mode": "model"
+  },
+  "key_present": true,
+  "proxy_host": "api.openai-proxy.org",
+  "ui": "http://127.0.0.1:18731/#ask",
+  "isolated_home": "runtime/acceptance-olist-v2",
+  "snapshot_id": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+  "snapshot_source": "olist",
+  "manifest_match": true,
+  "manifest_snapshot_match": true,
+  "sources": {
+    "olist_customers_dataset.csv": {
+      "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "rows": 99441,
+      "bytes": 9033957
+    },
+    "olist_geolocation_dataset.csv": {
+      "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "rows": 1000163,
+      "bytes": 61273883
+    },
+    "olist_order_items_dataset.csv": {
+      "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "rows": 112650,
+      "bytes": 15438671
+    },
+    "olist_order_payments_dataset.csv": {
+      "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "rows": 103886,
+      "bytes": 5777138
+    },
+    "olist_order_reviews_dataset.csv": {
+      "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "rows": 99224,
+      "bytes": 14451670
+    },
+    "olist_orders_dataset.csv": {
+      "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "rows": 99441,
+      "bytes": 17654914
+    },
+    "olist_products_dataset.csv": {
+      "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "rows": 32951,
+      "bytes": 2379446
+    },
+    "olist_sellers_dataset.csv": {
+      "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "rows": 3095,
+      "bytes": 174703
+    },
+    "product_category_name_translation.csv": {
+      "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+      "rows": 71,
+      "bytes": 2613
+    }
+  },
+  "hashes": {
+    "commerce/agent.py": "74f7efc62231ce8517a9fdd9565684ed2ce8209c733f88f3720343eb726815f5",
+    "commerce/api.py": "1d98af21fead0caf032ee5f866323ccf3d5d84eb36c4fa81ffcc4304eb53a74f",
+    "commerce/benchmark.py": "f0211e46fa8bd6f18060b710cdedb478d37036feaa148156b34a81d0120ad5bc",
+    "commerce/cli.py": "73033482ee0828943b3652923d72da4801474f39b1033e00515a0b506704f465",
+    "commerce/data.py": "783ca94b876532f4ea17b1660d0c0af77efeedfa08377541d94d12830e8fdf7b",
+    "commerce/demo.py": "b0837be8281eacc581715fe193398f38f1256d00a994e712366b72decdf1b343",
+    "commerce/history.py": "d72a5f2d0ecfba2744f1c7cf5d8a9a941224ca784db1598521bded811f148de3",
+    "commerce/model.py": "fe0ee4845ebdd0edcca80a1e74bdfa851e701b2852e1b40fca002b619af34183",
+    "commerce/operations_skills.py": "de2d59f1f51638350358a1b505f3c13c3e5d9853fce5be0b28a15eeb18c28385",
+    "commerce/plans.py": "cd2ebdc80f83738cbe0c14339e1173cfe93f282c8a2b12056b6fad6ec0318d1b",
+    "commerce/query_guard.py": "08bf0b115696f65da17e9a2dbdd6704e72dab89c455a52b9830bc0ad43081653",
+    "commerce/query_worker.py": "a0b381645ecdbbe68003778dac08c8b1ce8b97e0964fdd76946d8b98b376c703",
+    "commerce/review_skills.py": "b91622914276525685ea427c3c834198bcc4cd489c1a7d17c5218031a2d0272a",
+    "commerce/schema.py": "fc0f71dc8dd21f32db0809bad037782e74f3c437f91961d3d83b6f7fb42fa30f",
+    "commerce/settings.py": "2a0836a0001703d16506a6df9d51a4b02448726904c83a5f6e3b07c2b7c503eb",
+    "commerce/skills.py": "4ca90068e1b1e8a2ccba8eb217775e26f73f3b618c5c8861c6c96e89564cee09",
+    "commerce/stats.py": "fbeecd20ac85b18efca6220345471bc41b3302e6a8ce4a5a7913a5a2b84322ba",
+    "commerce/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/Analysis.tsx": "ebc63652723fda06439747daf6755963d4bd202a862bc0035c0117668d2a3aac",
+    "frontend/src/Ask.tsx": "a03c15618cefb4a4c71b74d6d047df2a1414d54253a3ebb7f57473f473a44483",
+    "frontend/src/Library.tsx": "6d546d9b48d61211e98fa15f30dd647291702a1dc3bf4131c84859543fdfcdda",
+    "frontend/src/main.tsx": "e966255188c867096174fbb955f9ba3aca543c896c7ae7387872df081e3e587b",
+    "frontend/src/Overview.tsx": "945a5784264877e5248a2248e8c790128f71625e04cfd55e4835ee2795c638bf",
+    "frontend/src/SkillResults.tsx": "42b9845128f4f1a09ce52139199209ee71d01960707b7181406bd41ab84774be",
+    "frontend/src/ui.tsx": "a065c7f6a8bb8eb8cda069d01ef0e51b1c0cd08cae80e19958d7dd9e6766e001",
+    "frontend/src/api.ts": "b2a5c1332310f4ee4ec14c6a0ec8469d0152bf45b99b864455edeaeee47e7a50",
+    "tests/ask_agent_natural_language_query_tests.md": "89b167d15bd589ec42c2800bd84842abdbc04091ca4d473a6d187929898319fb",
+    "tests/ask_agent_natural_language_query_test_cases.md": "998c364fb08d683bb37e98140ae67a6e46b93ce35e98e323f3f4df6c909b4baf",
+    "frontend/dist/assets/index-5Zf-RrJU.css": "720f78a9f66d85ca82dad4f741cd6b25910eb5b8d646c8edfecf89e080ff683a",
+    "frontend/dist/assets/index-D9tgbvYW.js": "3d9eae26cf8368b5e6fdcc45b35a3462170927b9098dcdad1ee028fa7e0a4b94",
+    "frontend/dist/index.html": "97b25b464da01eee9d98936e165eeec63d216b6c9aef190071f775724f90d1cb"
+  },
+  "initial_persistent_database_sha256": "0d83e856e255ff4c99bad4638d14027482ede29225eb35766d70922373f6cc5a",
+  "initial_persistent_history_sha256": "dfd5cee97730879720f683c169505b82ce88208f5814b7fd9320f96b8a18fe68",
+  "isolated_database_sha256": "0d83e856e255ff4c99bad4638d14027482ede29225eb35766d70922373f6cc5a",
+  "provider_environment_flags": {
+    "HTTP_PROXY": false,
+    "HTTPS_PROXY": false,
+    "ALL_PROXY": false,
+    "NO_PROXY": false,
+    "SSL_CERT_FILE": false
+  }
+}

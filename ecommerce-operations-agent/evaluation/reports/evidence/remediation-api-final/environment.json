@@ -1,0 +1,33 @@
+{
+  "mode": {
+    "configured": true,
+    "model": "deepseek-v4-pro",
+    "mode": "model"
+  },
+  "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+  "transport": "api_only",
+  "workers": 4,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "advanced_analytics.py": "437319736c0fc51d32ac9889ac47e0cb2a56a0fd62de65f344d6b85300ccbfde",
+    "agent.py": "9892dd14805a68e2762372518aef6d3c3f1c5f4218403113c027e2d336f6e7a6",
+    "analytical_queries.py": "8c32c08aff54406a78512df8582eefb6c08d7e908c47f2aa17a8130d312bb3c8",
+    "api.py": "d8c03011d815e372721b4d56aa4f090aeabdeaefba091b033dfdcad120003573",
+    "benchmark.py": "f0211e46fa8bd6f18060b710cdedb478d37036feaa148156b34a81d0120ad5bc",
+    "clarifications.py": "ea59f194fdb2b708e67f999ef468f5d2d3022d7856ee799bd43be28b6cc1a42b",
+    "cli.py": "73033482ee0828943b3652923d72da4801474f39b1033e00515a0b506704f465",
+    "data.py": "783ca94b876532f4ea17b1660d0c0af77efeedfa08377541d94d12830e8fdf7b",
+    "demo.py": "b0837be8281eacc581715fe193398f38f1256d00a994e712366b72decdf1b343",
+    "history.py": "d72a5f2d0ecfba2744f1c7cf5d8a9a941224ca784db1598521bded811f148de3",
+    "model.py": "f6511050632552f5375b6e25f9b0400dab58c510f47c4e4707a27990aba719bd",
+    "operations_skills.py": "a9fd4d12dc8554709d3069cf8304cfae3ac4a96e8091355934a0275032c6ee9d",
+    "plans.py": "66d3e3434e02715b3c585756f9751e5a637275c0f5406798627796ff1508f851",
+    "query_guard.py": "ad17c8ade54babed57e628e350d14f5ce64686bf447387d7e3e302ffef39371b",
+    "query_worker.py": "57ce7ffbb323ef5c8cb372d6d0f41135091f13c245ec863102caeb2f92331fd6",
+    "review_skills.py": "63ddb68c6a46521852938797cba20bdbdb7a65c57876f2e756abf066ed5ad77a",
+    "schema.py": "fc0f71dc8dd21f32db0809bad037782e74f3c437f91961d3d83b6f7fb42fa30f",
+    "settings.py": "2a0836a0001703d16506a6df9d51a4b02448726904c83a5f6e3b07c2b7c503eb",
+    "skills.py": "6d57bc6a8ec982d5ad6416c36d84933cd7861db68febb6a0a8531d3b7474cf4e",
+    "stats.py": "fbeecd20ac85b18efca6220345471bc41b3302e6a8ce4a5a7913a5a2b84322ba"
+  }
+}

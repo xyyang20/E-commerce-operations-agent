@@ -1,0 +1,155 @@
+{
+  "case_id": "ASK-50",
+  "question": "把 2018 年 SP 州和 RJ 州的已交付订单商品成交额按下单月放在同一张表里，每月一行、每州一列。月份没有成交时也保留这一行。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 12 rows for the requested analysis.",
+    "table": [
+      {
+        "month": "2018-01-01",
+        "sp": 368611.43,
+        "rj": 117268.05
+      },
+      {
+        "month": "2018-02-01",
+        "sp": 307829.15,
+        "rj": 110517.97
+      },
+      {
+        "month": "2018-03-01",
+        "sp": 377034.34,
+        "rj": 113062.84
+      },
+      {
+        "month": "2018-04-01",
+        "sp": 391246.99,
+        "rj": 119055.34
+      },
+      {
+        "month": "2018-05-01",
+        "sp": 424628.36,
+        "rj": 124102.1
+      },
+      {
+        "month": "2018-06-01",
+        "sp": 340596.94,
+        "rj": 100123.89
+      },
+      {
+        "month": "2018-07-01",
+        "sp": 321647.25,
+        "rj": 97033.4
+      },
+      {
+        "month": "2018-08-01",
+        "sp": 387733.71,
+        "rj": 93770.55
+      },
+      {
+        "month": "2018-09-01",
+        "sp": 0.0,
+        "rj": 0.0
+      },
+      {
+        "month": "2018-10-01",
+        "sp": 0.0,
+        "rj": 0.0
+      },
+      {
+        "month": "2018-11-01",
+        "sp": 0.0,
+        "rj": 0.0
+      },
+      {
+        "month": "2018-12-01",
+        "sp": 0.0,
+        "rj": 0.0
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH calendar AS (SELECT month::DATE AS month FROM generate_series(\n        date_trunc('month', DATE '2018-01-01'),\n        date_trunc('month', DATE '2019-01-01' - 1), INTERVAL '1 month') AS months(month)), facts AS (\n        SELECT state, item_revenue, date_trunc('month', purchased_at)::DATE AS month\n        FROM order_summary WHERE status = 'delivered' AND purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2019-01-01')\n        SELECT calendar.month, coalesce(sum(facts.item_revenue) FILTER (WHERE facts.state = 'SP'), 0) AS \"sp\" , coalesce(sum(facts.item_revenue) FILTER (WHERE facts.state = 'RJ'), 0) AS \"rj\" \n        FROM calendar LEFT JOIN facts USING (month) GROUP BY calendar.month ORDER BY calendar.month) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "state_monthly",
+        "states": [
+          "SP",
+          "RJ"
+        ],
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "purchase month by destination state",
+      "row_count": 12,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 14432.64,
+      "sql_ms": 416.73,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "053488f5a106e7db26f632772b35c8e6",
+          "outcome": "ok",
+          "elapsed_ms": 14432.64
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "year": 2018,
+        "operation": "state_monthly",
+        "arguments": {
+          "states": [
+            "SP",
+            "RJ"
+          ]
+        }
+      },
+      "units": {
+        "sp": "BRL",
+        "rj": "BRL"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2253,
+      "completion_tokens": 555,
+      "total_tokens": 2808
+    },
+    "charts": [
+      {
+        "type": "line",
+        "x": "month",
+        "y": "sp",
+        "unit": "BRL"
+      },
+      {
+        "type": "line",
+        "x": "month",
+        "y": "rj",
+        "unit": "BRL"
+      }
+    ],
+    "timing_ms": 14891.0,
+    "estimated_cost_usd": null,
+    "request_id": "36e12cf9-8d1b-41ea-b712-8abc4771a3cf",
+    "question": "把 2018 年 SP 州和 RJ 州的已交付订单商品成交额按下单月放在同一张表里，每月一行、每州一列。月份没有成交时也保留这一行。",
+    "created_at": "2026-11-23T06:40:02.991042+00:00"
+  },
+  "history_matches": true
+}

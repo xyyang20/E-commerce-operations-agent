@@ -1,0 +1,124 @@
+{
+    "id":  "ASK-48",
+    "original_input":  "2018 年收货地为 SP 州的已交付订单商品成交额是多少？",
+    "started_utc":  "2026-11-22T05:25:56.9001795+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年收货地为 SP 州的已交付订单商品成交额是多少？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Item revenue is BRL 2,919,328.17.",
+                     "table":  [
+                                   {
+                                       "item_revenue":  2919328.17
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) AND state = \u0027SP\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001",
+                                      "filters":  {
+                                                      "status":  "delivered",
+                                                      "start":  "2018-01-01",
+                                                      "end":  "2019-01-01",
+                                                      "state":  "SP"
+                                                  },
+                                      "metric_ids":  [
+                                                         "item_revenue"
+                                                     ],
+                                      "grain":  "total",
+                                      "row_count":  1,
+                                      "truncated":  false,
+                                      "generated_sql":  true,
+                                      "sql_success":  true,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  6904.63,
+                                      "sql_ms":  448.91,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "sales",
+                                                   "metric":  "item_revenue",
+                                                   "dimension":  "total",
+                                                   "year":  2018,
+                                                   "state":  "SP",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "currency":  "BRL",
+                                      "metric_definitions":  {
+                                                                 "item_revenue":  "Sum of delivered item prices, excluding freight."
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1076,
+                                   "completion_tokens":  398,
+                                   "total_tokens":  1474
+                               },
+                     "timing_ms":  7391.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "9e94ab9f-5471-408c-a674-f741ae2e786f",
+                     "question":  "2018 年收货地为 SP 州的已交付订单商品成交额是多少？",
+                     "created_at":  "2026-11-22T05:26:04.371836+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\n7,391 ms"
+                          ],
+               "answer":  [
+                              "Item revenue is BRL 2,919,328.17."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Query data",
+                                  "head":  [
+                                               "Item revenue (BRL)"
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "2919328.17"
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\n7,391 ms\n\nItem revenue is BRL 2,919,328.17.\n\nQuery data\nQuery data\nItem revenue (BRL)\n2919328.17\nQuery evidence and SQL"
+           },
+    "request_id":  "9e94ab9f-5471-408c-a674-f741ae2e786f",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) AND state = \u0027SP\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nSELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) AND state = \u0027SP\u0027 HAVING COUNT(*) \u003e 0) AS result LIMIT 1001\nMetrics, filters, and execution details\nRequest ID\n9e94ab9f-5471-408c-a674-f741ae2e786f\nFilters\nStatus\ndelivered\nStart date\n2018-01-01\nEnd date (exclusive)\n2019-01-01\nCustomer state\nSP\nMetric IDs\nitem_revenue\nGrain\ntotal\nRows returned\n1\nResult truncated\nNo\nSQL generated\nYes\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n6904.63\nSQL time (ms)\n448.91\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nsales\nMetric\nitem_revenue\nGrouping\ntotal\nYear\n2018\nCustomer state\nSP\nStatus\ndelivered\nGrain\ntimestamp\nCurrency\nBRL\nMetric definitions\nItem revenue (BRL)\nSum of delivered item prices, excluding freight.\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:26:04.4153412+00:00"
+}

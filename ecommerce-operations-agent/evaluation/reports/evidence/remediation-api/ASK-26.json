@@ -1,0 +1,95 @@
+{
+  "case_id": "ASK-26",
+  "question": "2018 年 7 月，前 10 个卖家的商品成交额合计占平台多少？和 2018 年 6 月前 10 个卖家的占比相比，成交额有没有更集中？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 2 rows for the requested analysis.",
+    "table": [
+      {
+        "month": "2018-06-01",
+        "selected_sellers": 10,
+        "top_seller_revenue": 128163.14,
+        "market_revenue": 856077.86,
+        "share": 0.1497096771081079,
+        "share_change_pp": null
+      },
+      {
+        "month": "2018-07-01",
+        "selected_sellers": 10,
+        "top_seller_revenue": 122774.48,
+        "market_revenue": 867953.46,
+        "share": 0.14145283780538187,
+        "share_change_pp": -0.8256839302726027
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH seller_sales AS (\n        SELECT date_trunc('month', purchased_at)::DATE AS month, seller_id, sum(item_revenue) AS seller_revenue\n        FROM category_sales WHERE purchased_at >= DATE '2018-06-01' AND purchased_at < DATE '2018-08-01'\n        GROUP BY month, seller_id\n    ), market AS (\n        SELECT month, sum(seller_revenue) AS market_revenue FROM seller_sales GROUP BY month\n    ), ranked AS (\n        SELECT *, row_number() OVER (PARTITION BY month ORDER BY seller_revenue DESC, seller_id) AS rank\n        FROM seller_sales JOIN sellers USING (seller_id)\n    ), top_sellers AS (\n        SELECT month, sum(seller_revenue) AS top_seller_revenue, count(*) AS selected_sellers\n        FROM ranked WHERE rank <= 10 GROUP BY month\n    ), monthly AS (\n        SELECT month, coalesce(selected_sellers, 0) AS selected_sellers,\n               coalesce(top_seller_revenue, 0) AS top_seller_revenue, market_revenue,\n               coalesce(top_seller_revenue, 0) / nullif(market_revenue, 0) AS share\n        FROM market LEFT JOIN top_sellers USING (month)\n    )\n    SELECT *, 100 * (share - lag(share) OVER (ORDER BY month)) AS share_change_pp\n    FROM monthly ORDER BY month) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-06-01",
+        "end": "2018-08-01",
+        "operation": "seller_concentration",
+        "limit": 10
+      },
+      "metric_ids": [],
+      "grain": "purchase month",
+      "row_count": 2,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Each month ranks sellers independently. The denominator is that month's platform delivered item revenue."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 10019.13,
+      "sql_ms": 389.17,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "8409f1c3c894fdff94d1ffab026af0b9",
+          "outcome": "ok",
+          "elapsed_ms": 10019.13
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-06-01",
+        "end": "2018-08-01",
+        "operation": "seller_concentration",
+        "arguments": {
+          "limit": 10
+        }
+      },
+      "units": {
+        "top_seller_revenue": "BRL",
+        "market_revenue": "BRL",
+        "share": "fraction",
+        "share_change_pp": "percentage points"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2258,
+      "completion_tokens": 625,
+      "total_tokens": 2883
+    },
+    "timing_ms": 10469.0,
+    "estimated_cost_usd": null,
+    "request_id": "4999d706-a627-4e29-9675-7616b3c26022",
+    "question": "2018 年 7 月，前 10 个卖家的商品成交额合计占平台多少？和 2018 年 6 月前 10 个卖家的占比相比，成交额有没有更集中？",
+    "created_at": "2026-11-23T05:32:02.763808+00:00"
+  },
+  "history_matches": true
+}

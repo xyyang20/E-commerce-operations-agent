@@ -1,0 +1,57 @@
+{
+  "all_match": true,
+  "files": {
+    "tests/ask_agent_natural_language_query_tests.md": {
+      "sha256": "89b167d15bd589ec42c2800bd84842abdbc04091ca4d473a6d187929898319fb",
+      "matches_baseline": true
+    },
+    "tests/ask_agent_natural_language_query_test_cases.md": {
+      "sha256": "998c364fb08d683bb37e98140ae67a6e46b93ce35e98e323f3f4df6c909b4baf",
+      "matches_baseline": true
+    },
+    "runtime/commerce.duckdb": {
+      "sha256": "0d83e856e255ff4c99bad4638d14027482ede29225eb35766d70922373f6cc5a",
+      "matches_baseline": true
+    },
+    "runtime/history.sqlite": {
+      "sha256": "dfd5cee97730879720f683c169505b82ce88208f5814b7fd9320f96b8a18fe68",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_customers_dataset.csv": {
+      "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_geolocation_dataset.csv": {
+      "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_order_items_dataset.csv": {
+      "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_order_payments_dataset.csv": {
+      "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_order_reviews_dataset.csv": {
+      "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_orders_dataset.csv": {
+      "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_products_dataset.csv": {
+      "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/olist_sellers_dataset.csv": {
+      "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "matches_baseline": true
+    },
+    "runtime/olist-v2/product_category_name_translation.csv": {
+      "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+      "matches_baseline": true
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+    "id":  "ASK-11",
+    "original_input":  "2018 年 7 月有哪些品类比 6 月销量上涨、成交额却下降？列出两个月各自的销量、成交额和件均成交价。",
+    "started_utc":  "2026-11-22T05:24:31.4208178+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年 7 月有哪些品类比 6 月销量上涨、成交额却下降？列出两个月各自的销量、成交额和件均成交价。",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "error",
+                     "mode":  "model",
+                     "answer":  "The model request timed out. Try again later.",
+                     "table":  [
+
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  null,
+                                      "filters":  {
+                                                      "start":  null,
+                                                      "end":  null
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  0,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  false,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  60077.35,
+                                      "sql_ms":  null,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "error_code":  "model_timeout",
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  null,
+                     "timing_ms":  60125.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "98196172-57b1-42d4-ae4d-2b86551e3e32",
+                     "question":  "2018 年 7 月有哪些品类比 6 月销量上涨、成交额却下降？列出两个月各自的销量、成交额和件均成交价。",
+                     "created_at":  "2026-11-22T05:25:31.560382+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Execution failed\nLive model\n60,125 ms"
+                          ],
+               "answer":  [
+                              "The model request timed out. Try again later."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+
+                          ],
+               "visible":  "Analysis result\nExport result\nExecution failed\nLive model\n60,125 ms\n\nThe model request timed out. Try again later.\n\nQuery evidence and SQL"
+           },
+    "request_id":  "98196172-57b1-42d4-ae4d-2b86551e3e32",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  null,
+                        "details":  "Query evidence and SQL\nMetrics, filters, and execution details\nRequest ID\n98196172-57b1-42d4-ae4d-2b86551e3e32\nFilters\nStart date\n—\nEnd date (exclusive)\n—\nMetric IDs\nNone\nGrain\n—\nRows returned\n0\nResult truncated\nNo\nSQL generated\nNo\nSQL succeeded\nNo\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n60077.35\nSQL time (ms)\n—\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nError code\nmodel_timeout\nMetric definitions\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:25:31.5966799+00:00"
+}

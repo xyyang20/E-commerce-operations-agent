@@ -1,0 +1,223 @@
+{
+  "case_id": "ASK-30",
+  "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的商品成交额比 6 月多了多少？哪些商品贡献了最多增量？列出商品 ID、两个月各自的成交额和差额。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 17 rows for the requested analysis.",
+    "table": [
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "4bf69d3613878eefeaff2e9ab865e468",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 77.78,
+        "revenue_change": 77.78,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "386cb36cffc83f379c65f1329bd66508",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 69.89,
+        "revenue_change": 69.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "a87fad1596f3e388977b694287a228b3",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 64.89,
+        "revenue_change": 64.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "ba18adc40ca44b32fa25f2dd031e1d6c",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 59.89,
+        "revenue_change": 59.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "b4fc0d6b032cae000a5af2cea4d4b9b4",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 50.89,
+        "revenue_change": 50.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "35b951a4450662e330e5a1cb60fa11ff",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 46.89,
+        "revenue_change": 46.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "16cc7a098d176187b6d8e9519fa81585",
+        "prior_item_revenue": 84.89,
+        "item_revenue": 119.78,
+        "revenue_change": 34.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "b4bbe69ef82d98f932d5c94987c42938",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 34.89,
+        "revenue_change": 34.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "19f27a3b9d40e71e14679fe2f75bd41a",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 33.89,
+        "revenue_change": 33.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "ee08e2b1f2f38ce754c804780c6a048c",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 33.89,
+        "revenue_change": 33.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "c450c2e066134b9a836264ba72586ff6",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 29.78,
+        "revenue_change": 29.78,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "4c9fe5b97b8b7d5cd486f28a95cbc5df",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 27.89,
+        "revenue_change": 27.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "bdc3291ab242ec1effc8eb0987850268",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 25.89,
+        "revenue_change": 25.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "3014e35fd70fce29095ced5cdc89f4ce",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 24.89,
+        "revenue_change": 24.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "4834f24983a4f056e5ae64265f723aaf",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 24.89,
+        "revenue_change": 24.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "7025f57a2ecff2fe2941c0bd9baccb2e",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 18.89,
+        "revenue_change": 18.89,
+        "seller_revenue_change": 278.12
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "335edc5cba9d15209ff0a3bca20d1ab4",
+        "prior_item_revenue": 0.0,
+        "item_revenue": 17.89,
+        "revenue_change": 17.89,
+        "seller_revenue_change": 278.12
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH product_sales AS (\n            SELECT product_id,\n                   coalesce(sum(item_revenue) FILTER (WHERE purchased_at >= DATE '2018-06-01' AND purchased_at < DATE '2018-07-01'), 0) AS prior_item_revenue,\n                   coalesce(sum(item_revenue) FILTER (WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01'), 0) AS item_revenue\n            FROM category_sales WHERE seller_id = '5656537e588803a555b8eb41f07a944b' AND ((purchased_at >= DATE '2018-06-01' AND purchased_at < DATE '2018-07-01') OR (purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01'))\n            GROUP BY product_id\n        ), changes AS (\n            SELECT *, item_revenue - prior_item_revenue AS revenue_change,\n                   sum(item_revenue) OVER () - sum(prior_item_revenue) OVER () AS seller_revenue_change\n            FROM product_sales\n        ), positive AS (\n            SELECT * FROM changes\n            WHERE product_id IN (SELECT product_id FROM products) AND revenue_change > 0\n            ORDER BY revenue_change DESC, product_id \n        ), result AS (\n            SELECT * FROM positive\n            UNION ALL\n            SELECT NULL AS product_id, sum(prior_item_revenue), sum(item_revenue), NULL,\n                   max(seller_revenue_change)\n            FROM changes WHERE NOT EXISTS (SELECT 1 FROM positive) HAVING count(*) > 0\n        )\n        SELECT '5656537e588803a555b8eb41f07a944b' AS seller_id, *\n        FROM result ORDER BY revenue_change DESC, product_id) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-06-01",
+        "end": "2018-08-01",
+        "operation": "seller_product_mix",
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "mode": "contribution"
+      },
+      "metric_ids": [],
+      "grain": "seller and product",
+      "row_count": 17,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Only positive product contributions are listed. The seller's net change includes all product lines and is shown even when no individual product gained revenue."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 34899.43,
+      "sql_ms": 400.35,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "b803cf91315d39191d62db2a64a951a4",
+          "outcome": "ok",
+          "elapsed_ms": 34899.43
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-06-01",
+        "end": "2018-08-01",
+        "operation": "seller_product_mix",
+        "arguments": {
+          "seller_id": "5656537e588803a555b8eb41f07a944b",
+          "mode": "contribution"
+        }
+      },
+      "units": {
+        "item_revenue": "BRL",
+        "prior_item_revenue": "BRL",
+        "revenue_change": "BRL",
+        "seller_revenue_change": "BRL"
+      },
+      "comparison_periods": {
+        "prior_start": "2018-06-01",
+        "prior_end": "2018-07-01",
+        "current_start": "2018-07-01",
+        "current_end": "2018-08-01"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2268,
+      "completion_tokens": 2306,
+      "total_tokens": 4574
+    },
+    "timing_ms": 35343.0,
+    "estimated_cost_usd": null,
+    "request_id": "4b2090c7-db9b-4914-9cc6-c39ac4d2b2f6",
+    "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的商品成交额比 6 月多了多少？哪些商品贡献了最多增量？列出商品 ID、两个月各自的成交额和差额。",
+    "created_at": "2026-11-23T05:32:40.032522+00:00"
+  },
+  "history_matches": true
+}

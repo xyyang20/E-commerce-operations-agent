@@ -1,0 +1,86 @@
+{
+  "case_id": "ASK-01",
+  "question": "平台一共有多少笔订单？其中已交付和已取消的各有多少笔？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 1 rows for the requested analysis.",
+    "table": [
+      {
+        "total_orders": 99441,
+        "delivered_orders": 96478,
+        "canceled_orders": 625,
+        "cancel_rate": 0.006285133898492574,
+        "first_observed": "2016-09-04",
+        "last_observed": "2018-10-17"
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT count(*) AS total_orders,\n        count(*) FILTER (WHERE status = 'delivered') AS delivered_orders,\n        count(*) FILTER (WHERE status = 'canceled') AS canceled_orders,\n        canceled_orders / nullif(total_orders, 0) AS cancel_rate,\n        min(purchased_at)::DATE AS first_observed, max(purchased_at)::DATE AS last_observed\n        FROM order_summary WHERE TRUE) AS result LIMIT 1001",
+      "filters": {
+        "start": null,
+        "end": null,
+        "operation": "order_status",
+        "dimension": "total",
+        "status": "all"
+      },
+      "metric_ids": [],
+      "grain": "total",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Cancellation rate divides recorded canceled orders by all recorded orders in each purchase period. First and last observed purchases help identify partial or sparse months."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 10313.76,
+      "sql_ms": 486.14,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "568712a36e5036330fceaf8c710c45c4",
+          "outcome": "ok",
+          "elapsed_ms": 10313.76
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "operation": "order_status",
+        "arguments": {
+          "dimension": "total"
+        }
+      },
+      "units": {
+        "total_orders": "orders",
+        "delivered_orders": "orders",
+        "canceled_orders": "orders",
+        "cancel_rate": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2224,
+      "completion_tokens": 349,
+      "total_tokens": 2573
+    },
+    "timing_ms": 10906.0,
+    "estimated_cost_usd": null,
+    "request_id": "df329079-913a-4362-ad1f-e1b62d3f1178",
+    "question": "平台一共有多少笔订单？其中已交付和已取消的各有多少笔？",
+    "created_at": "2026-11-23T06:37:08.519198+00:00"
+  },
+  "history_matches": true
+}

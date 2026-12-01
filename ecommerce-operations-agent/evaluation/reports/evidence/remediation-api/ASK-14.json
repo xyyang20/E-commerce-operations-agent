@@ -1,0 +1,113 @@
+{
+  "case_id": "ASK-14",
+  "question": "同一个商品在相邻两个月的平均成交单价上涨或下降时，销量通常怎么变？按涨价、降价和价格持平分组，给出样本数。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Across matched consecutive SKU-months, unchanged prices: +0 median units (1,561 pairs), higher prices: +0 median units (535 pairs), lower prices: +0 median units (487 pairs). Use these associations to select products for a pricing test.",
+    "table": [
+      {
+        "price_direction": "Unchanged",
+        "sku_month_pairs": 1561,
+        "distinct_products": 724,
+        "median_price_change_pct": 0.0,
+        "median_unit_change": 0.0,
+        "pairs_with_unit_growth_pct": 44.07431133888533,
+        "from_month": "2017-01-01",
+        "through_month": "2018-07-01"
+      },
+      {
+        "price_direction": "Higher",
+        "sku_month_pairs": 535,
+        "distinct_products": 361,
+        "median_price_change_pct": 5.224144016943177,
+        "median_unit_change": 0.0,
+        "pairs_with_unit_growth_pct": 41.308411214953274,
+        "from_month": "2017-01-01",
+        "through_month": "2018-07-01"
+      },
+      {
+        "price_direction": "Lower",
+        "sku_month_pairs": 487,
+        "distinct_products": 267,
+        "median_price_change_pct": -3.9791744142804064,
+        "median_unit_change": 0.0,
+        "pairs_with_unit_growth_pct": 48.6652977412731,
+        "from_month": "2017-01-01",
+        "through_month": "2018-07-01"
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = 'delivered'\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc('month', day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month >= greatest(first_day, DATE '-infinity')\n       AND last_day(month) <= last_day AND last_day(month) < DATE 'infinity'\n       AND min(day) <= month + 6 AND max(day) >= last_day(month) - 6\n), sku_month AS (\n    SELECT month, product_id, count(*) AS units, round(avg(item_revenue), 2) AS price\n    FROM category_sales JOIN covered ON date_trunc('month', purchased_at) = month\n    WHERE product_id IS NOT NULL AND item_revenue > 0 GROUP BY month, product_id HAVING units >= 3\n), pairs AS (\n    SELECT c.product_id, c.month, p.month AS previous_month, c.units - p.units AS unit_change,\n           100.0 * (c.price / p.price - 1) AS price_pct,\n           CASE WHEN c.price > p.price THEN 'Higher' WHEN c.price < p.price THEN 'Lower' ELSE 'Unchanged' END AS price_direction\n    FROM sku_month c JOIN sku_month p ON c.product_id = p.product_id AND p.month = c.month - INTERVAL '1 month'\n)\nSELECT price_direction, count(*) AS sku_month_pairs, count(DISTINCT product_id) AS distinct_products,\n       median(price_pct) AS median_price_change_pct, median(unit_change) AS median_unit_change,\n       100.0 * avg((unit_change > 0)::INT) AS pairs_with_unit_growth_pct,\n       min(previous_month) AS from_month, max(month) AS through_month\nFROM pairs GROUP BY price_direction ORDER BY sku_month_pairs DESC, price_direction",
+      "filters": {
+        "start": null,
+        "end": null,
+        "status": "delivered",
+        "date_basis": "purchase date"
+      },
+      "metric_ids": [],
+      "grain": "Price direction across matched adjacent product-month pairs",
+      "row_count": 3,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+        "Promotion assignments, observed inventory, exposure and a credible comparison group are unavailable. These associations cannot establish the effect of a price change.",
+        "Adjacent covered months with at least three priced units per SKU in both months. Pricing decisions require a controlled test."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 7025.01,
+      "sql_ms": 321.54,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "42e7cfe783af2de877b73a3a89c3e8f4",
+          "outcome": "ok",
+          "elapsed_ms": 7025.01
+        }
+      ],
+      "plan": {
+        "intent": "skill",
+        "skill_id": "price-volume"
+      },
+      "skill_id": "price-volume",
+      "scope": "Adjacent covered months with at least three priced units per SKU in both months. Pricing decisions require a controlled test.",
+      "steps": [
+        "Measure monthly units and realized unit price per SKU.",
+        "Match the same SKU across consecutive months.",
+        "Compare median unit changes for price increases, decreases and unchanged prices."
+      ],
+      "execution": "local_skill",
+      "skill_version": "1.1",
+      "units": {
+        "median_price_change_pct": "%",
+        "median_unit_change": "units sold",
+        "pairs_with_unit_growth_pct": "%"
+      },
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2240,
+      "completion_tokens": 296,
+      "total_tokens": 2536
+    },
+    "timing_ms": 7390.0,
+    "estimated_cost_usd": null,
+    "request_id": "7d0cc4c7-7bac-41c9-a578-ec92aa0b8719",
+    "question": "同一个商品在相邻两个月的平均成交单价上涨或下降时，销量通常怎么变？按涨价、降价和价格持平分组，给出样本数。",
+    "created_at": "2026-11-23T05:31:00.458192+00:00"
+  },
+  "history_matches": true
+}

@@ -1,0 +1,432 @@
+{
+    "id":  "ASK-12",
+    "original_input":  "2018 年 7 月，哪些品类的销量比 6 月掉得最多？这些品类 7 月各有多少个卖家出单？",
+    "started_utc":  "2026-11-22T05:25:31.5986294+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年 7 月，哪些品类的销量比 6 月掉得最多？这些品类 7 月各有多少个卖家出单？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Comparing 2018-06 with 2018-07, bed_bath_table had the largest absolute unit change (764 to 617). It had 87 active sellers in 2018-07. Check seller capacity and current stock before changing the assortment.",
+                     "table":  [
+                                   {
+                                       "category":  "bed_bath_table",
+                                       "previous_units":  764,
+                                       "latest_units":  617,
+                                       "unit_change":  -147,
+                                       "active_sellers":  87,
+                                       "active_products":  372,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "health_beauty",
+                                       "previous_units":  875,
+                                       "latest_units":  770,
+                                       "unit_change":  -105,
+                                       "active_sellers":  169,
+                                       "active_products":  387,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "auto",
+                                       "previous_units":  295,
+                                       "latest_units":  341,
+                                       "unit_change":  46,
+                                       "active_sellers":  112,
+                                       "active_products":  247,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "watches_gifts",
+                                       "previous_units":  477,
+                                       "latest_units":  521,
+                                       "unit_change":  44,
+                                       "active_sellers":  36,
+                                       "active_products":  203,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "sports_leisure",
+                                       "previous_units":  419,
+                                       "latest_units":  460,
+                                       "unit_change":  41,
+                                       "active_sellers":  147,
+                                       "active_products":  302,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "electronics",
+                                       "previous_units":  191,
+                                       "latest_units":  151,
+                                       "unit_change":  -40,
+                                       "active_sellers":  43,
+                                       "active_products":  93,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "food",
+                                       "previous_units":  24,
+                                       "latest_units":  64,
+                                       "unit_change":  40,
+                                       "active_sellers":  19,
+                                       "active_products":  24,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "toys",
+                                       "previous_units":  190,
+                                       "latest_units":  154,
+                                       "unit_change":  -36,
+                                       "active_sellers":  75,
+                                       "active_products":  124,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "furniture_decor",
+                                       "previous_units":  402,
+                                       "latest_units":  436,
+                                       "unit_change":  34,
+                                       "active_sellers":  106,
+                                       "active_products":  260,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "furniture_living_room",
+                                       "previous_units":  29,
+                                       "latest_units":  54,
+                                       "unit_change":  25,
+                                       "active_sellers":  15,
+                                       "active_products":  23,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "unknown",
+                                       "previous_units":  23,
+                                       "latest_units":  47,
+                                       "unit_change":  24,
+                                       "active_sellers":  19,
+                                       "active_products":  33,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "stationery",
+                                       "previous_units":  167,
+                                       "latest_units":  190,
+                                       "unit_change":  23,
+                                       "active_sellers":  68,
+                                       "active_products":  134,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "pet_shop",
+                                       "previous_units":  178,
+                                       "latest_units":  158,
+                                       "unit_change":  -20,
+                                       "active_sellers":  45,
+                                       "active_products":  102,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "luggage_accessories",
+                                       "previous_units":  36,
+                                       "latest_units":  54,
+                                       "unit_change":  18,
+                                       "active_sellers":  25,
+                                       "active_products":  39,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "category":  "agro_industry_and_commerce",
+                                       "previous_units":  10,
+                                       "latest_units":  27,
+                                       "unit_change":  17,
+                                       "active_sellers":  15,
+                                       "active_products":  22,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-01-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272019-01-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 \n    ORDER BY latest DESC LIMIT 1\n)\nSELECT category, count(*) FILTER (WHERE purchased_at \u003c latest) AS previous_units,\n       count(*) FILTER (WHERE purchased_at \u003e= latest) AS latest_units,\n       latest_units - previous_units AS unit_change,\n       count(DISTINCT seller_id) FILTER (WHERE purchased_at \u003e= latest) AS active_sellers,\n       count(DISTINCT product_id) FILTER (WHERE purchased_at \u003e= latest) AS active_products,\n       previous AS previous_month, latest AS latest_month\nFROM category_sales CROSS JOIN window_months\nWHERE purchased_at \u003e= previous AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\nGROUP BY category, previous, latest ORDER BY abs(unit_change) DESC, category LIMIT 15",
+                                      "filters":  {
+                                                      "start":  "2018-01-01",
+                                                      "end":  "2019-01-01"
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  15,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  true,
+                                      "warnings":  [
+                                                       "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                                                       "Two consecutive covered months. Delivered units and active sellers are observable. Stock and page views are unavailable."
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  7750.15,
+                                      "sql_ms":  166.32,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "skill",
+                                                   "skill_id":  "assortment",
+                                                   "dimension":  "total",
+                                                   "year":  2018,
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "skill_id":  "assortment",
+                                      "scope":  "Two consecutive covered months. Delivered units and active sellers are observable. Stock and page views are unavailable.",
+                                      "steps":  [
+                                                    "Count delivered item lines by category and month.",
+                                                    "Keep categories entering or leaving the observed assortment.",
+                                                    "Rank by absolute unit change and inspect active sellers and products."
+                                                ],
+                                      "execution":  "local_skill",
+                                      "skill_version":  "1.1",
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1094,
+                                   "completion_tokens":  406,
+                                   "total_tokens":  1500
+                               },
+                     "timing_ms":  7953.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "4f56a5dc-b2c6-44ce-8a64-b6731d18c585",
+                     "question":  "2018 年 7 月，哪些品类的销量比 6 月掉得最多？这些品类 7 月各有多少个卖家出单？",
+                     "created_at":  "2026-11-22T05:25:39.568830+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\nLocal analysis skill\n7,953 ms"
+                          ],
+               "answer":  [
+                              "Comparing 2018-06 with 2018-07, bed_bath_table had the largest absolute unit change (764 to 617). It had 87 active sellers in 2018-07. Check seller capacity and current stock before changing the assortment."
+                          ],
+               "notes":  [
+                             "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                             "Two consecutive covered months. Delivered units and active sellers are observable. Stock and page views are unavailable."
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Query data",
+                                  "head":  [
+                                               "Product category",
+                                               "Previous units",
+                                               "Latest units",
+                                               "Unit change",
+                                               "Active sellers",
+                                               "Active products",
+                                               "Previous month",
+                                               "Latest month"
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "bed_bath_table",
+                                                   "764",
+                                                   "617",
+                                                   "-147",
+                                                   "87",
+                                                   "372",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "health_beauty",
+                                                   "875",
+                                                   "770",
+                                                   "-105",
+                                                   "169",
+                                                   "387",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "auto",
+                                                   "295",
+                                                   "341",
+                                                   "46",
+                                                   "112",
+                                                   "247",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "watches_gifts",
+                                                   "477",
+                                                   "521",
+                                                   "44",
+                                                   "36",
+                                                   "203",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "sports_leisure",
+                                                   "419",
+                                                   "460",
+                                                   "41",
+                                                   "147",
+                                                   "302",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "electronics",
+                                                   "191",
+                                                   "151",
+                                                   "-40",
+                                                   "43",
+                                                   "93",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "food",
+                                                   "24",
+                                                   "64",
+                                                   "40",
+                                                   "19",
+                                                   "24",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "toys",
+                                                   "190",
+                                                   "154",
+                                                   "-36",
+                                                   "75",
+                                                   "124",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "furniture_decor",
+                                                   "402",
+                                                   "436",
+                                                   "34",
+                                                   "106",
+                                                   "260",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "furniture_living_room",
+                                                   "29",
+                                                   "54",
+                                                   "25",
+                                                   "15",
+                                                   "23",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "unknown",
+                                                   "23",
+                                                   "47",
+                                                   "24",
+                                                   "19",
+                                                   "33",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "stationery",
+                                                   "167",
+                                                   "190",
+                                                   "23",
+                                                   "68",
+                                                   "134",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "pet_shop",
+                                                   "178",
+                                                   "158",
+                                                   "-20",
+                                                   "45",
+                                                   "102",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "luggage_accessories",
+                                                   "36",
+                                                   "54",
+                                                   "18",
+                                                   "25",
+                                                   "39",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "agro_industry_and_commerce",
+                                                   "10",
+                                                   "27",
+                                                   "17",
+                                                   "15",
+                                                   "22",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\nLocal analysis skill\n7,953 ms\n\nComparing 2018-06 with 2018-07, bed_bath_table had the largest absolute unit change (764 to 617). It had 87 active sellers in 2018-07. Check seller capacity and current stock before changing the assortment.\n\nReading the result\nOnly whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.\nTwo consecutive covered months. Delivered units and active sellers are observable. Stock and page views are unavailable.\nQuery data\nQuery data\nProduct category\tPrevious units\tLatest units\tUnit change\tActive sellers\tActive products\tPrevious month\tLatest month\nbed_bath_table\t764\t617\t-147\t87\t372\t2018-06-01\t2018-07-01\nhealth_beauty\t875\t770\t-105\t169\t387\t2018-06-01\t2018-07-01\nauto\t295\t341\t46\t112\t247\t2018-06-01\t2018-07-01\nwatches_gifts\t477\t521\t44\t36\t203\t2018-06-01\t2018-07-01\nsports_leisure\t419\t460\t41\t147\t302\t2018-06-01\t2018-07-01\nelectronics\t191\t151\t-40\t43\t93\t2018-06-01\t2018-07-01\nfood\t24\t64\t40\t19\t24\t2018-06-01\t2018-07-01\ntoys\t190\t154\t-36\t75\t124\t2018-06-01\t2018-07-01\nfurniture_decor\t402\t436\t34\t106\t260\t2018-06-01\t2018-07-01\nfurniture_living_room\t29\t54\t25\t15\t23\t2018-06-01\t2018-07-01\nunknown\t23\t47\t24\t19\t33\t2018-06-01\t2018-07-01\nstationery\t167\t190\t23\t68\t134\t2018-06-01\t2018-07-01\npet_shop\t178\t158\t-20\t45\t102\t2018-06-01\t2018-07-01\nluggage_accessories\t36\t54\t18\t25\t39\t2018-06-01\t2018-07-01\nagro_industry_and_commerce\t10\t27\t17\t15\t22\t2018-06-01\t2018-07-01\nQuery evidence and SQL"
+           },
+    "request_id":  "4f56a5dc-b2c6-44ce-8a64-b6731d18c585",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-01-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272019-01-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 \n    ORDER BY latest DESC LIMIT 1\n)\nSELECT category, count(*) FILTER (WHERE purchased_at \u003c latest) AS previous_units,\n       count(*) FILTER (WHERE purchased_at \u003e= latest) AS latest_units,\n       latest_units - previous_units AS unit_change,\n       count(DISTINCT seller_id) FILTER (WHERE purchased_at \u003e= latest) AS active_sellers,\n       count(DISTINCT product_id) FILTER (WHERE purchased_at \u003e= latest) AS active_products,\n       previous AS previous_month, latest AS latest_month\nFROM category_sales CROSS JOIN window_months\nWHERE purchased_at \u003e= previous AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\nGROUP BY category, previous, latest ORDER BY abs(unit_change) DESC, category LIMIT 15",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nWITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-01-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272019-01-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 \n    ORDER BY latest DESC LIMIT 1\n)\nSELECT category, count(*) FILTER (WHERE purchased_at \u003c latest) AS previous_units,\n       count(*) FILTER (WHERE purchased_at \u003e= latest) AS latest_units,\n       latest_units - previous_units AS unit_change,\n       count(DISTINCT seller_id) FILTER (WHERE purchased_at \u003e= latest) AS active_sellers,\n       count(DISTINCT product_id) FILTER (WHERE purchased_at \u003e= latest) AS active_products,\n       previous AS previous_month, latest AS latest_month\nFROM category_sales CROSS JOIN window_months\nWHERE purchased_at \u003e= previous AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\nGROUP BY category, previous, latest ORDER BY abs(unit_change) DESC, category LIMIT 15\nMetrics, filters, and execution details\nRequest ID\n4f56a5dc-b2c6-44ce-8a64-b6731d18c585\nFilters\nStart date\n2018-01-01\nEnd date (exclusive)\n2019-01-01\nMetric IDs\nNone\nGrain\n—\nRows returned\n15\nResult truncated\nNo\nSQL generated\nNo\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n7750.15\nSQL time (ms)\n166.32\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nskill\nSkill id\nassortment\nGrouping\ntotal\nYear\n2018\nStatus\ndelivered\nGrain\ntimestamp\nSkill id\nassortment\nScope\nTwo consecutive covered months. Delivered units and active sellers are observable. Stock and page views are unavailable.\nSteps\nCount delivered item lines by category and month.\nKeep categories entering or leaving the observed assortment.\nRank by absolute unit change and inspect active sellers and products.\nExecution\nlocal_skill\nSkill version\n1.1\nMetric definitions\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:25:39.6190812+00:00"
+}

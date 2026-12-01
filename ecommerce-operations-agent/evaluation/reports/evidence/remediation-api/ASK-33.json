@@ -1,0 +1,92 @@
+{
+  "case_id": "ASK-33",
+  "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的单卖家已交付订单中，有多少笔实际送达日超过了预计送达日？有评分的订单里有多少笔是 1～2 星？分别列出分母和比率。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 1 rows for the requested analysis.",
+    "table": [
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "delivered_orders": 24,
+        "timed_orders": 24,
+        "late_orders": 1,
+        "rated_orders": 24,
+        "low_ratings": 6,
+        "late_rate": 0.041666666666666664,
+        "low_rating_rate": 0.25
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH latest_reviews AS (SELECT order_id, review_score FROM order_reviews\n    WHERE review_score BETWEEN 1 AND 5\n    QUALIFY row_number() OVER (\n        PARTITION BY order_id ORDER BY review_answer_timestamp DESC NULLS LAST,\n        review_creation_date DESC NULLS LAST, review_id ASC NULLS LAST, source_row ASC\n    ) = 1), sample AS (\n        SELECT order_id, order_delivered_customer_date::DATE > order_estimated_delivery_date::DATE AS is_late,\n               review_score\n        FROM orders LEFT JOIN latest_reviews USING (order_id)\n        WHERE order_status = 'delivered' AND order_purchase_timestamp >= DATE '2018-07-01' AND order_purchase_timestamp < DATE '2018-08-01'\n    ), attributed AS (SELECT order_id, min(order_items.seller_id) AS seller_id\n        FROM order_items JOIN sample USING (order_id) LEFT JOIN sellers USING (seller_id)\n        GROUP BY order_id\n        HAVING count(*) = count(sellers.seller_id) AND count(DISTINCT order_items.seller_id) = 1), seller_metrics AS (\n        SELECT seller_id, count(*) AS delivered_orders, count(is_late) AS timed_orders,\n    count(*) FILTER (WHERE is_late) AS late_orders, count(review_score) AS rated_orders,\n    count(*) FILTER (WHERE review_score <= 2) AS low_ratings,\n    late_orders / nullif(timed_orders, 0) AS late_rate,\n    low_ratings / nullif(rated_orders, 0) AS low_rating_rate\n        FROM attributed JOIN sample USING (order_id)\n        GROUP BY seller_id\n    )\n        SELECT * FROM seller_metrics WHERE seller_id = '5656537e588803a555b8eb41f07a944b') AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "seller_service",
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "benchmark": false,
+        "attribution": "single_seller"
+      },
+      "metric_ids": [],
+      "grain": "seller",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Seller attribution: single seller.",
+        "Late means actual delivery calendar date after estimated delivery date, among deliveries with both dates.",
+        "Low ratings are 1–2 stars from the latest valid review per order. Each rate uses its own eligible denominator."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 18515.56,
+      "sql_ms": 456.81,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "529ea609c2d2c87f5109f1bce0559c25",
+          "outcome": "ok",
+          "elapsed_ms": 18515.56
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "seller_service",
+        "arguments": {
+          "seller_id": "5656537e588803a555b8eb41f07a944b",
+          "attribution": "single_seller"
+        }
+      },
+      "units": {
+        "low_rating_rate": "fraction",
+        "late_rate": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2277,
+      "completion_tokens": 1045,
+      "total_tokens": 3322
+    },
+    "timing_ms": 19000.0,
+    "estimated_cost_usd": null,
+    "request_id": "a739ff9c-ac7b-4dff-9224-d3b23a57bb41",
+    "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的单卖家已交付订单中，有多少笔实际送达日超过了预计送达日？有评分的订单里有多少笔是 1～2 星？分别列出分母和比率。",
+    "created_at": "2026-11-23T05:32:32.425694+00:00"
+  },
+  "history_matches": true
+}

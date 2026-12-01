@@ -1,0 +1,70 @@
+{
+  "case_id": "ASK-55",
+  "question": "2025 年 1 月的商品成交额是多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "insufficient_data",
+    "mode": "model",
+    "answer": "The requested dates fall outside this snapshot's observed purchases (2016-09-04 to 2018-10-17, inclusive).",
+    "table": [],
+    "chart": null,
+    "evidence": {
+      "sql": null,
+      "filters": {
+        "start": "2025-01-01",
+        "end": "2025-02-01"
+      },
+      "metric_ids": [],
+      "grain": null,
+      "row_count": 0,
+      "truncated": false,
+      "generated_sql": false,
+      "sql_success": false,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 14371.38,
+      "sql_ms": null,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "110792791b56ee4e3fe928090038178d",
+          "outcome": "ok",
+          "elapsed_ms": 14371.38
+        }
+      ],
+      "plan": {
+        "intent": "sales",
+        "metric": "item_revenue",
+        "dimension": "month",
+        "start": "2025-01-01",
+        "end": "2025-02-01"
+      },
+      "scope_reason": "outside_snapshot",
+      "snapshot_purchase_coverage": {
+        "start": "2016-09-04",
+        "end": "2018-10-17"
+      },
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2221,
+      "completion_tokens": 403,
+      "total_tokens": 2624
+    },
+    "timing_ms": 14406.0,
+    "estimated_cost_usd": null,
+    "request_id": "5793f2e4-94a6-44b7-a597-b8b0fc651557",
+    "question": "2025 年 1 月的商品成交额是多少？",
+    "created_at": "2026-11-23T05:33:59.775447+00:00"
+  },
+  "history_matches": true
+}

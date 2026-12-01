@@ -1,0 +1,106 @@
+{
+    "id":  "ASK-13",
+    "original_input":  "2018 年 7 月，哪些品类超过一半的成交额来自同一个卖家？列出品类、头部卖家 ID 和成交额占比。",
+    "started_utc":  "2026-11-22T05:25:39.6226927+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年 7 月，哪些品类超过一半的成交额来自同一个卖家？列出品类、头部卖家 ID 和成交额占比。",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "clarification_required",
+                     "mode":  "model",
+                     "answer":  "Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.",
+                     "table":  [
+
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  null,
+                                      "filters":  {
+                                                      "start":  null,
+                                                      "end":  null
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  0,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  false,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  16394.8,
+                                      "sql_ms":  null,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "clarification_required",
+                                                   "dimension":  "total",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1091,
+                                   "completion_tokens":  841,
+                                   "total_tokens":  1932
+                               },
+                     "timing_ms":  16438.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "c470105c-9bbd-46c6-b14d-217c92b20115",
+                     "question":  "2018 年 7 月，哪些品类超过一半的成交额来自同一个卖家？列出品类、头部卖家 ID 和成交额占比。",
+                     "created_at":  "2026-11-22T05:25:56.080945+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Clarification needed\nLive model\n16,438 ms"
+                          ],
+               "answer":  [
+                              "Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+
+                          ],
+               "visible":  "Analysis result\nExport result\nClarification needed\nLive model\n16,438 ms\n\nPlease specify a supported metric, grouping and date range. In demo mode, try one of the example questions.\n\nQuery evidence and SQL"
+           },
+    "request_id":  "c470105c-9bbd-46c6-b14d-217c92b20115",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  null,
+                        "details":  "Query evidence and SQL\nMetrics, filters, and execution details\nRequest ID\nc470105c-9bbd-46c6-b14d-217c92b20115\nFilters\nStart date\n—\nEnd date (exclusive)\n—\nMetric IDs\nNone\nGrain\n—\nRows returned\n0\nResult truncated\nNo\nSQL generated\nNo\nSQL succeeded\nNo\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n16394.8\nSQL time (ms)\n—\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nclarification_required\nGrouping\ntotal\nStatus\ndelivered\nGrain\ntimestamp\nMetric definitions\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:25:56.1317087+00:00"
+}

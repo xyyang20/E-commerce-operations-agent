@@ -1,0 +1,68 @@
+{
+  "method": "supplemental API control",
+  "url": "http://127.0.0.1:18732/api/query",
+  "input": {
+    "question": "What is total item revenue?",
+    "language": "en"
+  },
+  "http_status": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Item revenue is BRL 13,221,498.11.",
+    "table": [
+      {
+        "item_revenue": 13221498.11
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = 'delivered' HAVING COUNT(*) > 0) AS result LIMIT 1001",
+      "filters": {
+        "status": "delivered",
+        "start": null,
+        "end": null
+      },
+      "metric_ids": [
+        "item_revenue"
+      ],
+      "grain": "total",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 8331.48,
+      "sql_ms": 499.06,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-3",
+      "plan": {
+        "intent": "sales",
+        "metric": "item_revenue",
+        "dimension": "total",
+        "status": "delivered",
+        "grain": "timestamp"
+      },
+      "currency": "BRL",
+      "metric_definitions": {
+        "item_revenue": "Sum of delivered item prices, excluding freight."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 1064,
+      "completion_tokens": 278,
+      "total_tokens": 1342
+    },
+    "timing_ms": 8907.0,
+    "estimated_cost_usd": null,
+    "request_id": "781ddefc-041b-4e7b-bb0b-5129e603f4dd",
+    "question": "What is total item revenue?",
+    "created_at": "2026-11-22T05:13:14.506203+00:00"
+  },
+  "elapsed_seconds": 8.921999999787658
+}

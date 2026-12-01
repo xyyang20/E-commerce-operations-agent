@@ -1,0 +1,122 @@
+{
+  "case_id": "ASK-53",
+  "question": "2018 年 7 月，`watches_gifts`（钟表与礼品）品类中，哪些卖家卖出的件数最多？按已交付件数列出前 5 个卖家和各自的品类销量占比。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 5 rows for the requested analysis.",
+    "table": [
+      {
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+        "units": 185,
+        "category_units": 521,
+        "share": 0.3550863723608445,
+        "rank": 1
+      },
+      {
+        "seller_id": "2eb70248d66e0e3ef83659f71b244378",
+        "units": 61,
+        "category_units": 521,
+        "share": 0.11708253358925144,
+        "rank": 2
+      },
+      {
+        "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "units": 45,
+        "category_units": 521,
+        "share": 0.08637236084452975,
+        "rank": 3
+      },
+      {
+        "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94",
+        "units": 37,
+        "category_units": 521,
+        "share": 0.0710172744721689,
+        "rank": 4
+      },
+      {
+        "seller_id": "7d13fca15225358621be4086e1eb0964",
+        "units": 27,
+        "category_units": 521,
+        "share": 0.05182341650671785,
+        "rank": 5
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH item_lines AS (\n        SELECT seller_id, category, count(*) OVER () AS category_units FROM category_sales WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01' AND category IN ('watches_gifts')\n    ), totals AS (\n        SELECT seller_id, count(*) AS units, max(category_units) AS category_units\n        FROM item_lines JOIN sellers AS known USING (seller_id)\n        GROUP BY seller_id\n    ), ranked AS (\n        SELECT *, units / nullif(category_units, 0) AS share,\n               row_number() OVER (ORDER BY units DESC, seller_id) AS rank\n        FROM totals\n    )\n    SELECT * FROM ranked WHERE rank <= 5 ORDER BY rank) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "item_unit_rank",
+        "limit": 5,
+        "entity": "seller",
+        "categories": [
+          "watches_gifts"
+        ],
+        "per_category": false
+      },
+      "metric_ids": [],
+      "grain": "seller",
+      "row_count": 5,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Counts delivered item lines. Shares use all matching category lines before ranking."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 14997.98,
+      "sql_ms": 384.27,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "645a1b0dced408a1ef01facdea5105ff",
+          "outcome": "ok",
+          "elapsed_ms": 14997.98
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "item_unit_rank",
+        "arguments": {
+          "entity": "seller",
+          "limit": 5,
+          "categories": [
+            "watches_gifts"
+          ]
+        }
+      },
+      "units": {
+        "units": "units",
+        "category_units": "units",
+        "share": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2258,
+      "completion_tokens": 662,
+      "total_tokens": 2920
+    },
+    "timing_ms": 15406.0,
+    "estimated_cost_usd": null,
+    "request_id": "db36f6f7-995a-4bce-9360-fa3b3991e5ec",
+    "question": "2018 年 7 月，`watches_gifts`（钟表与礼品）品类中，哪些卖家卖出的件数最多？按已交付件数列出前 5 个卖家和各自的品类销量占比。",
+    "created_at": "2026-11-23T05:33:49.266969+00:00"
+  },
+  "history_matches": true
+}

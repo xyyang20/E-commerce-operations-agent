@@ -1,0 +1,90 @@
+{
+  "case_id": "ASK-07",
+  "question": "2018 年一季度的商品成交额比 2017 年同期增长了多少？给我看两期金额、增长额和增长率。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 1 rows for the requested analysis.",
+    "table": [
+      {
+        "comparison_start": "2017-01-01",
+        "comparison_end": "2017-04-01",
+        "current_start": "2018-01-01",
+        "current_end": "2018-04-01",
+        "comparison_revenue": 705220.61,
+        "current_revenue": 2704438.38,
+        "revenue_change": 1999217.77,
+        "revenue_growth": 2.8348827893728177
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT DATE '2017-01-01' AS comparison_start, DATE '2017-04-01' AS comparison_end,\n        DATE '2018-01-01' AS current_start, DATE '2018-04-01' AS current_end,\n        coalesce(sum(item_revenue) FILTER (WHERE purchased_at >= DATE '2017-01-01' AND purchased_at < DATE '2017-04-01'), 0) AS comparison_revenue,\n        coalesce(sum(item_revenue) FILTER (WHERE purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2018-04-01'), 0) AS current_revenue,\n        current_revenue - comparison_revenue AS revenue_change,\n        revenue_change / nullif(comparison_revenue, 0) AS revenue_growth\n        FROM order_summary WHERE status = 'delivered'\n        AND ((purchased_at >= DATE '2017-01-01' AND purchased_at < DATE '2017-04-01') OR (purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2018-04-01')) HAVING count(*) > 0) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2018-04-01",
+        "operation": "period_comparison",
+        "comparison_start": "2017-01-01",
+        "comparison_end": "2017-04-01",
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "two purchase periods",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 13050.96,
+      "sql_ms": 411.37,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "6ebffb64b0d618d19d90b45ea7acfd0b",
+          "outcome": "ok",
+          "elapsed_ms": 13050.96
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-01-01",
+        "end": "2018-04-01",
+        "operation": "period_comparison",
+        "arguments": {
+          "comparison_start": "2017-01-01",
+          "comparison_end": "2017-04-01"
+        }
+      },
+      "units": {
+        "comparison_revenue": "BRL",
+        "current_revenue": "BRL",
+        "revenue_change": "BRL",
+        "revenue_growth": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2239,
+      "completion_tokens": 731,
+      "total_tokens": 2970
+    },
+    "timing_ms": 13531.0,
+    "estimated_cost_usd": null,
+    "request_id": "5975bec7-0b68-40b5-952c-537ccc888d70",
+    "question": "2018 年一季度的商品成交额比 2017 年同期增长了多少？给我看两期金额、增长额和增长率。",
+    "created_at": "2026-11-23T06:37:22.100589+00:00"
+  },
+  "history_matches": true
+}

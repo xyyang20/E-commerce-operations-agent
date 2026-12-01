@@ -1,0 +1,87 @@
+{
+  "case_id": "ASK-04",
+  "question": "全平台已交付订单的客单价是多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Average order value is BRL 137.04 per order (BRL 13,221,498.11 / 96,478 delivered orders).",
+    "table": [
+      {
+        "aov": 137.0415857501192
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT SUM(item_revenue) / NULLIF(COUNT(DISTINCT order_id), 0) AS aov, SUM(item_revenue) AS item_revenue, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = 'delivered' HAVING COUNT(*) > 0) AS result LIMIT 1001",
+      "filters": {
+        "status": "delivered",
+        "start": null,
+        "end": null
+      },
+      "metric_ids": [
+        "aov",
+        "item_revenue",
+        "order_count"
+      ],
+      "grain": "total",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 5848.84,
+      "sql_ms": 436.48,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "4458aa28eb0c0e08fe5c28b802e0587c",
+          "outcome": "ok",
+          "elapsed_ms": 5848.84
+        }
+      ],
+      "plan": {
+        "intent": "sales",
+        "metric": "aov"
+      },
+      "units": {
+        "aov": "BRL/order",
+        "item_revenue": "BRL",
+        "order_count": "orders"
+      },
+      "currency": "BRL",
+      "calculation_inputs": [
+        {
+          "item_revenue": 13221498.11,
+          "order_count": 96478
+        }
+      ],
+      "metric_definitions": {
+        "aov": "Delivered item revenue divided by delivered order count.",
+        "item_revenue": "Sum of delivered item prices, excluding freight.",
+        "order_count": "Distinct delivered orders by purchase date."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2218,
+      "completion_tokens": 95,
+      "total_tokens": 2313
+    },
+    "timing_ms": 6437.0,
+    "estimated_cost_usd": null,
+    "request_id": "c59e1344-4eca-4382-a74a-8b623368b8fe",
+    "question": "全平台已交付订单的客单价是多少？",
+    "created_at": "2026-11-23T06:37:04.056336+00:00"
+  },
+  "history_matches": true
+}

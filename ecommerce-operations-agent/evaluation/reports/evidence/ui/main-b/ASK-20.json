@@ -1,0 +1,106 @@
+{
+    "id":  "ASK-20",
+    "original_input":  "2018 年上半年，平台每月有多少独立买家？其中有多少人是首次在这份数据里完成一笔已交付订单？",
+    "started_utc":  "2026-11-22T05:26:22.6037198+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年上半年，平台每月有多少独立买家？其中有多少人是首次在这份数据里完成一笔已交付订单？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "clarification_required",
+                     "mode":  "model",
+                     "answer":  "Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.",
+                     "table":  [
+
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  null,
+                                      "filters":  {
+                                                      "start":  null,
+                                                      "end":  null
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  0,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  false,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  25221.86,
+                                      "sql_ms":  null,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "clarification_required",
+                                                   "dimension":  "total",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1084,
+                                   "completion_tokens":  1371,
+                                   "total_tokens":  2455
+                               },
+                     "timing_ms":  25266.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "4274b6b4-62e0-4b5c-8ec3-4d889e1721dd",
+                     "question":  "2018 年上半年，平台每月有多少独立买家？其中有多少人是首次在这份数据里完成一笔已交付订单？",
+                     "created_at":  "2026-11-22T05:26:47.879546+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Clarification needed\nLive model\n25,266 ms"
+                          ],
+               "answer":  [
+                              "Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+
+                          ],
+               "visible":  "Analysis result\nExport result\nClarification needed\nLive model\n25,266 ms\n\nPlease specify a supported metric, grouping and date range. In demo mode, try one of the example questions.\n\nQuery evidence and SQL"
+           },
+    "request_id":  "4274b6b4-62e0-4b5c-8ec3-4d889e1721dd",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  null,
+                        "details":  "Query evidence and SQL\nMetrics, filters, and execution details\nRequest ID\n4274b6b4-62e0-4b5c-8ec3-4d889e1721dd\nFilters\nStart date\n—\nEnd date (exclusive)\n—\nMetric IDs\nNone\nGrain\n—\nRows returned\n0\nResult truncated\nNo\nSQL generated\nNo\nSQL succeeded\nNo\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n25221.86\nSQL time (ms)\n—\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nclarification_required\nGrouping\ntotal\nStatus\ndelivered\nGrain\ntimestamp\nMetric definitions\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:26:47.9335168+00:00"
+}

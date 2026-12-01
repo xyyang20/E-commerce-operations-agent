@@ -1,0 +1,19 @@
+{
+  "coverage": 1,
+  "checks": {
+    "match": 1
+  },
+  "statuses": {
+    "ok": 1
+  },
+  "median_ms": 17641.0,
+  "transport": "api_only",
+  "results": {
+    "ASK-24": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "4bc785b1-59c4-4370-aba3-01ceaf2a563d",
+      "detail": ""
+    }
+  }
+}

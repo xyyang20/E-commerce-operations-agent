@@ -1,0 +1,99 @@
+{
+  "case_id": "ASK-03",
+  "question": "已交付订单的商品成交额、运费和实付金额分别是多少？统一用巴西雷亚尔。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 1 rows for the requested analysis.",
+    "table": [
+      {
+        "item_revenue": 13221498.11,
+        "freight_total": 2198275.64,
+        "payment_total": 15422461.77
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT sum(item_revenue) AS item_revenue, sum(freight_total) AS freight_total, sum(payment_total) AS payment_total FROM order_summary AS facts WHERE status = 'delivered' HAVING count(*) > 0) AS result LIMIT 1001",
+      "filters": {
+        "start": null,
+        "end": null,
+        "operation": "sales_metrics",
+        "metrics": [
+          "item_revenue",
+          "freight_total",
+          "payment_total"
+        ],
+        "dimension": "total",
+        "include_share": false,
+        "status": "delivered"
+      },
+      "metric_ids": [
+        "item_revenue",
+        "freight_total",
+        "payment_total"
+      ],
+      "grain": "total",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 13847.65,
+      "sql_ms": 474.97,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "27b1f3a02e84f4605dc0b021bb77e2fd",
+          "outcome": "ok",
+          "elapsed_ms": 13847.65
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "operation": "sales_metrics",
+        "arguments": {
+          "metrics": [
+            "item_revenue",
+            "freight_total",
+            "payment_total"
+          ],
+          "dimension": "total"
+        }
+      },
+      "units": {
+        "item_revenue": "BRL",
+        "freight_total": "BRL",
+        "payment_total": "BRL"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {
+        "item_revenue": "Sum of delivered item prices, excluding freight.",
+        "freight_total": "Sum of freight values on delivered items.",
+        "payment_total": "Sum of independently aggregated recorded payments on delivered orders."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2230,
+      "completion_tokens": 607,
+      "total_tokens": 2837
+    },
+    "timing_ms": 14407.0,
+    "estimated_cost_usd": null,
+    "request_id": "8470d297-a9cb-4594-bb59-b475094d1e4b",
+    "question": "已交付订单的商品成交额、运费和实付金额分别是多少？统一用巴西雷亚尔。",
+    "created_at": "2026-11-23T05:30:39.241064+00:00"
+  },
+  "history_matches": true
+}

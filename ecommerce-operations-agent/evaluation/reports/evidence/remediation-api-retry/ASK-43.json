@@ -1,0 +1,93 @@
+{
+  "case_id": "ASK-43",
+  "question": "2018 年的已交付订单中，各种支付方式的实付金额和涉及的订单数分别是多少？同一订单使用多种方式时，说明订单数怎么统计。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 4 rows for the requested analysis.",
+    "table": [
+      {
+        "payment_type": "credit_card",
+        "payment_total": 6676846.6,
+        "orders": 40938
+      },
+      {
+        "payment_type": "boleto",
+        "payment_total": 1432274.41,
+        "orders": 9998
+      },
+      {
+        "payment_type": "voucher",
+        "payment_total": 177632.79,
+        "orders": 1820
+      },
+      {
+        "payment_type": "debit_card",
+        "payment_total": 166221.4,
+        "orders": 1077
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT coalesce(payment_type, 'unknown') AS payment_type,\n           sum(payment_value) AS payment_total, count(DISTINCT order_id) AS orders\n    FROM order_payments JOIN orders USING (order_id)\n    WHERE order_status = 'delivered' AND order_purchase_timestamp >= DATE '2018-01-01' AND order_purchase_timestamp < DATE '2019-01-01'\n    GROUP BY payment_type ORDER BY payment_total DESC NULLS LAST, payment_type) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "payment_breakdown"
+      },
+      "metric_ids": [],
+      "grain": "payment method",
+      "row_count": 4,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Each delivered order counts once per payment method and can appear under several methods. Recorded amounts add once per payment sequence."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 15555.57,
+      "sql_ms": 368.94,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "627b0dbd9f0d11f125c94ebc159545f4",
+          "outcome": "ok",
+          "elapsed_ms": 15555.57
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "payment_breakdown"
+      },
+      "units": {
+        "payment_total": "BRL",
+        "orders": "orders"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2243,
+      "completion_tokens": 814,
+      "total_tokens": 3057
+    },
+    "timing_ms": 15969.0,
+    "estimated_cost_usd": null,
+    "request_id": "b8d9c8a3-3645-4f92-877e-d6a1b3e0c89e",
+    "question": "2018 年的已交付订单中，各种支付方式的实付金额和涉及的订单数分别是多少？同一订单使用多种方式时，说明订单数怎么统计。",
+    "created_at": "2026-11-23T05:37:19.107767+00:00"
+  },
+  "history_matches": true
+}

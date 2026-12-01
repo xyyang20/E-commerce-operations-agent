@@ -1,0 +1,874 @@
+{
+  "scope": "Supplemental source-level checks through read-only compiler/skill calls; no provider, custom question UI, or independent ground truth substitution.",
+  "database": "runtime/acceptance-olist-v2/commerce.duckdb",
+  "checks": {
+    "promo_regex_hits": true,
+    "attribution_regex_hits": false,
+    "compile_aov": "SELECT SUM(item_revenue) / NULLIF(COUNT(DISTINCT order_id), 0) AS aov FROM order_summary WHERE status = 'delivered' HAVING COUNT(*) > 0",
+    "strict_seller_growth_count_base_table_diagnostic": 16,
+    "seller_growth_skill_count": 15,
+    "source_purchase_coverage": [
+      "2016-09-04",
+      "2018-10-17"
+    ]
+  },
+  "skill_diagnostics": {
+    "ASK-08": {
+      "skill": "sales-growth",
+      "date_filter": [
+        "2018-06-01",
+        "2018-08-01"
+      ],
+      "row_count": 10,
+      "head": [
+        {
+          "measure": "Item revenue",
+          "unit": "BRL",
+          "previous_value": 856077.86,
+          "latest_value": 867953.46,
+          "change": 11875.6,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Delivered orders",
+          "unit": "orders",
+          "previous_value": 6099,
+          "latest_value": 6159,
+          "change": 60,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Buyers",
+          "unit": "identified buyers",
+          "previous_value": 6061,
+          "latest_value": 6100,
+          "change": 39,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Orders per buyer",
+          "unit": "orders / buyer",
+          "previous_value": 1.006,
+          "latest_value": 1.01,
+          "change": 0.003,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Average order value",
+          "unit": "BRL / order",
+          "previous_value": 140.364,
+          "latest_value": 140.924,
+          "change": 0.561,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Category / bed_bath_table",
+          "unit": "BRL",
+          "previous_value": 70857.08,
+          "latest_value": 54405.23,
+          "change": -16451.85,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Category / watches_gifts",
+          "unit": "BRL",
+          "previous_value": 85027.57,
+          "latest_value": 95164.79,
+          "change": 10137.22,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Category / sports_leisure",
+          "unit": "BRL",
+          "previous_value": 44916.01,
+          "latest_value": 54015.89,
+          "change": 9099.88,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Category / baby",
+          "unit": "BRL",
+          "previous_value": 30550.32,
+          "latest_value": 21834.12,
+          "change": -8716.2,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "measure": "Category / musical_instruments",
+          "unit": "BRL",
+          "previous_value": 16177.92,
+          "latest_value": 7871.93,
+          "change": -8305.99,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        }
+      ],
+      "answer": "From 2018-06 to 2018-07, delivered item revenue moved from BRL 856,077.86 to BRL 867,953.46. Buyers moved from 6,061 to 6,100, orders per identified buyer from 1.006 to 1.010, and average order value from BRL 140.36 to BRL 140.92. The largest category gain shown was watches_gifts (BRL +10,137.22). The largest category decline shown was bed_bath_table (BRL -16,451.85).",
+      "warnings": [
+        "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+        "Two consecutive covered months of delivered purchases. Amounts exclude freight."
+      ]
+    },
+    "ASK-12": {
+      "skill": "assortment",
+      "date_filter": [
+        "2018-06-01",
+        "2018-08-01"
+      ],
+      "row_count": 15,
+      "head": [
+        {
+          "category": "bed_bath_table",
+          "previous_units": 764,
+          "latest_units": 617,
+          "unit_change": -147,
+          "active_sellers": 87,
+          "active_products": 372,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "health_beauty",
+          "previous_units": 875,
+          "latest_units": 770,
+          "unit_change": -105,
+          "active_sellers": 169,
+          "active_products": 387,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "auto",
+          "previous_units": 295,
+          "latest_units": 341,
+          "unit_change": 46,
+          "active_sellers": 112,
+          "active_products": 247,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "watches_gifts",
+          "previous_units": 477,
+          "latest_units": 521,
+          "unit_change": 44,
+          "active_sellers": 36,
+          "active_products": 203,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "sports_leisure",
+          "previous_units": 419,
+          "latest_units": 460,
+          "unit_change": 41,
+          "active_sellers": 147,
+          "active_products": 302,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "electronics",
+          "previous_units": 191,
+          "latest_units": 151,
+          "unit_change": -40,
+          "active_sellers": 43,
+          "active_products": 93,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "food",
+          "previous_units": 24,
+          "latest_units": 64,
+          "unit_change": 40,
+          "active_sellers": 19,
+          "active_products": 24,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "toys",
+          "previous_units": 190,
+          "latest_units": 154,
+          "unit_change": -36,
+          "active_sellers": 75,
+          "active_products": 124,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "furniture_decor",
+          "previous_units": 402,
+          "latest_units": 436,
+          "unit_change": 34,
+          "active_sellers": 106,
+          "active_products": 260,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "furniture_living_room",
+          "previous_units": 29,
+          "latest_units": 54,
+          "unit_change": 25,
+          "active_sellers": 15,
+          "active_products": 23,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "unknown",
+          "previous_units": 23,
+          "latest_units": 47,
+          "unit_change": 24,
+          "active_sellers": 19,
+          "active_products": 33,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "stationery",
+          "previous_units": 167,
+          "latest_units": 190,
+          "unit_change": 23,
+          "active_sellers": 68,
+          "active_products": 134,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "pet_shop",
+          "previous_units": 178,
+          "latest_units": 158,
+          "unit_change": -20,
+          "active_sellers": 45,
+          "active_products": 102,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "luggage_accessories",
+          "previous_units": 36,
+          "latest_units": 54,
+          "unit_change": 18,
+          "active_sellers": 25,
+          "active_products": 39,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "category": "agro_industry_and_commerce",
+          "previous_units": 10,
+          "latest_units": 27,
+          "unit_change": 17,
+          "active_sellers": 15,
+          "active_products": 22,
+          "previous_month": "2018-06-01",
+          "latest_month": "2018-07-01"
+        }
+      ],
+      "answer": "Comparing 2018-06 with 2018-07, bed_bath_table had the largest absolute unit change (764 to 617). It had 87 active sellers in 2018-07. Check seller capacity and current stock before changing the assortment.",
+      "warnings": [
+        "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+        "Two consecutive covered months. Delivered units and active sellers are observable. Stock and page views are unavailable."
+      ]
+    },
+    "ASK-14": {
+      "skill": "price-volume",
+      "date_filter": [
+        null,
+        null
+      ],
+      "row_count": 3,
+      "head": [
+        {
+          "price_direction": "Unchanged",
+          "sku_month_pairs": 1561,
+          "distinct_products": 724,
+          "median_price_change_pct": 0,
+          "median_unit_change": 0,
+          "pairs_with_unit_growth_pct": 44.07,
+          "from_month": "2017-01-01",
+          "through_month": "2018-07-01"
+        },
+        {
+          "price_direction": "Higher",
+          "sku_month_pairs": 535,
+          "distinct_products": 361,
+          "median_price_change_pct": 5.22,
+          "median_unit_change": 0,
+          "pairs_with_unit_growth_pct": 41.31,
+          "from_month": "2017-01-01",
+          "through_month": "2018-07-01"
+        },
+        {
+          "price_direction": "Lower",
+          "sku_month_pairs": 487,
+          "distinct_products": 267,
+          "median_price_change_pct": -3.98,
+          "median_unit_change": 0,
+          "pairs_with_unit_growth_pct": 48.67,
+          "from_month": "2017-01-01",
+          "through_month": "2018-07-01"
+        }
+      ],
+      "answer": "Across matched consecutive SKU-months, unchanged prices: +0 median units (1,561 pairs), higher prices: +0 median units (535 pairs), lower prices: +0 median units (487 pairs). Use these associations to select products for a pricing test.",
+      "warnings": [
+        "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+        "Adjacent covered months with at least three priced units per SKU in both months. Pricing decisions require a controlled test."
+      ]
+    },
+    "ASK-15": {
+      "skill": "product-trend",
+      "date_filter": [
+        "2018-05-01",
+        "2018-08-01"
+      ],
+      "row_count": 15,
+      "head": [
+        {
+          "product_id": "53b36df67ebb7c41585e8d54d6772e08",
+          "category": "watches_gifts",
+          "first_units": 114,
+          "middle_units": 9,
+          "latest_units": 11,
+          "planning_units": 11,
+          "next_action": "Hold the baseline and monitor weekly sales",
+          "first_month": "2018-05-01",
+          "middle_month": "2018-06-01",
+          "latest_month": "2018-07-01",
+          "planning_month": "2018-08-01"
+        },
+        {
+          "product_id": "aca2eb7d00ea1a7b8ebd4e68314663af",
+          "category": "furniture_decor",
+          "first_units": 90,
+          "middle_units": 2,
+          "latest_units": 2,
+          "planning_units": 2,
+          "next_action": "Hold the baseline and monitor weekly sales",
+          "first_month": "2018-05-01",
+          "middle_month": "2018-06-01",
+          "latest_month": "2018-07-01",
+          "planning_month": "2018-08-01"
+        }
+      ],
+      "answer": "For 2018-08 planning, product 53b36df67ebb7c41585e8d54d6772e08 (watches_gifts) moved from 114 to 9 to 11 units over 2018-05–2018-07. Its three-month median is 11 units. Hold the baseline and monitor weekly sales. For a small reorder test, check stock for 2ff995aead9c63a1f37a07b3664ead37 (2 → 8 → 21 units).",
+      "warnings": [
+        "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+        "Three consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales."
+      ]
+    },
+    "ASK-21": {
+      "skill": "retention",
+      "date_filter": [
+        null,
+        null
+      ],
+      "row_count": 15,
+      "head": [
+        {
+          "first_category": "bed_bath_table",
+          "buyers": 7126,
+          "repeat_buyers": 282,
+          "repeat_pct": 3.96,
+          "no_repeat_by_90d": 6844,
+          "revenue_per_buyer_brl": 117.01
+        },
+        {
+          "first_category": "health_beauty",
+          "buyers": 6177,
+          "repeat_buyers": 140,
+          "repeat_pct": 2.27,
+          "no_repeat_by_90d": 6037,
+          "revenue_per_buyer_brl": 145.02
+        }
+      ],
+      "answer": "Among the 15 largest first-purchase cohorts shown, bed_bath_table had the highest observed 90-day repeat rate: 282 of 7,126 buyers (3.96%). In the largest cohort (bed_bath_table), 6,844 of 7,126 had no repeat by day 90. Test a win-back offer against a holdout.",
+      "warnings": [
+        "First means first observed in Olist. A missing repeat can reflect purchases outside the marketplace. The table shows the 15 largest eligible first-category cohorts.",
+        "Identified buyers with 90 full days of follow-up. Inactivity is a historical signal for win-back tests."
+      ]
+    },
+    "ASK-24": {
+      "skill": "seller-growth",
+      "date_filter": [
+        "2018-05-01",
+        "2018-08-01"
+      ],
+      "row_count": 15,
+      "head": [
+        {
+          "seller_id": "5656537e588803a555b8eb41f07a944b",
+          "first_revenue": 175.61,
+          "middle_revenue": 617.94,
+          "latest_revenue": 896.06,
+          "growth_months": 2,
+          "weaker_growth_pct": 45.01,
+          "first_orders": 9,
+          "middle_orders": 15,
+          "latest_orders": 24,
+          "latest_revenue_share_pct": 0.103,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "9f505651f4a6abe901a56cdc21508025",
+          "first_revenue": 2115.52,
+          "middle_revenue": 3497.54,
+          "latest_revenue": 4834.55,
+          "growth_months": 2,
+          "weaker_growth_pct": 38.23,
+          "first_orders": 45,
+          "middle_orders": 51,
+          "latest_orders": 62,
+          "latest_revenue_share_pct": 0.557,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "138dbe45fc62f1e244378131a6801526",
+          "first_revenue": 189.4,
+          "middle_revenue": 259.8,
+          "latest_revenue": 422.36,
+          "growth_months": 2,
+          "weaker_growth_pct": 37.17,
+          "first_orders": 13,
+          "middle_orders": 12,
+          "latest_orders": 14,
+          "latest_revenue_share_pct": 0.049,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "289cdb325fb7e7f891c38608bf9e0962",
+          "first_revenue": 1361.5,
+          "middle_revenue": 1811.29,
+          "latest_revenue": 3588.56,
+          "growth_months": 2,
+          "weaker_growth_pct": 33.04,
+          "first_orders": 12,
+          "middle_orders": 15,
+          "latest_orders": 27,
+          "latest_revenue_share_pct": 0.413,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "dd7ddc04e1b6c2c614352b383efe2d36",
+          "first_revenue": 291.28,
+          "middle_revenue": 385.1,
+          "latest_revenue": 825.39,
+          "growth_months": 2,
+          "weaker_growth_pct": 32.21,
+          "first_orders": 9,
+          "middle_orders": 9,
+          "latest_orders": 12,
+          "latest_revenue_share_pct": 0.095,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "d91fb3b7d041e83b64a00a3edfb37e4f",
+          "first_revenue": 2775.27,
+          "middle_revenue": 3274.21,
+          "latest_revenue": 4487.34,
+          "growth_months": 2,
+          "weaker_growth_pct": 17.98,
+          "first_orders": 42,
+          "middle_orders": 46,
+          "latest_orders": 71,
+          "latest_revenue_share_pct": 0.517,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "first_revenue": 6616,
+          "middle_revenue": 11369,
+          "latest_revenue": 13237,
+          "growth_months": 2,
+          "weaker_growth_pct": 16.43,
+          "first_orders": 99,
+          "middle_orders": 160,
+          "latest_orders": 196,
+          "latest_revenue_share_pct": 1.525,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "d2374cbcbb3ca4ab1086534108cc3ab7",
+          "first_revenue": 656.3,
+          "middle_revenue": 1197.6,
+          "latest_revenue": 1373.3,
+          "growth_months": 2,
+          "weaker_growth_pct": 14.67,
+          "first_orders": 17,
+          "middle_orders": 27,
+          "latest_orders": 33,
+          "latest_revenue_share_pct": 0.158,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "70c27847eca8195c983ed7e798c56743",
+          "first_revenue": 1191.23,
+          "middle_revenue": 2525.31,
+          "latest_revenue": 2867.67,
+          "growth_months": 2,
+          "weaker_growth_pct": 13.56,
+          "first_orders": 7,
+          "middle_orders": 18,
+          "latest_orders": 15,
+          "latest_revenue_share_pct": 0.33,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "d9a84e1403de8da0c3aa531d6d108ba6",
+          "first_revenue": 154.8,
+          "middle_revenue": 171.3,
+          "latest_revenue": 187,
+          "growth_months": 2,
+          "weaker_growth_pct": 9.17,
+          "first_orders": 6,
+          "middle_orders": 7,
+          "latest_orders": 9,
+          "latest_revenue_share_pct": 0.022,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "b561927807645834b59ef0d16ba55a24",
+          "first_revenue": 481.7,
+          "middle_revenue": 644.8,
+          "latest_revenue": 691.6,
+          "growth_months": 2,
+          "weaker_growth_pct": 7.26,
+          "first_orders": 9,
+          "middle_orders": 14,
+          "latest_orders": 15,
+          "latest_revenue_share_pct": 0.08,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "951e8cef368f09bb3f3d03c00ca4702c",
+          "first_revenue": 739.87,
+          "middle_revenue": 788.87,
+          "latest_revenue": 1444.78,
+          "growth_months": 2,
+          "weaker_growth_pct": 6.62,
+          "first_orders": 13,
+          "middle_orders": 13,
+          "latest_orders": 19,
+          "latest_revenue_share_pct": 0.166,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "88460e8ebdecbfecb5f9601833981930",
+          "first_revenue": 3089.9,
+          "middle_revenue": 3536.6,
+          "latest_revenue": 3678.8,
+          "growth_months": 2,
+          "weaker_growth_pct": 4.02,
+          "first_orders": 24,
+          "middle_orders": 30,
+          "latest_orders": 39,
+          "latest_revenue_share_pct": 0.424,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "688756f717c462a206ad854c5027a64a",
+          "first_revenue": 1334.98,
+          "middle_revenue": 1366.68,
+          "latest_revenue": 1841.66,
+          "growth_months": 2,
+          "weaker_growth_pct": 2.37,
+          "first_orders": 17,
+          "middle_orders": 17,
+          "latest_orders": 22,
+          "latest_revenue_share_pct": 0.212,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        },
+        {
+          "seller_id": "8160255418d5aaa7dbdc9f4c64ebda44",
+          "first_revenue": 3176.9,
+          "middle_revenue": 3183.9,
+          "latest_revenue": 3380.69,
+          "growth_months": 2,
+          "weaker_growth_pct": 0.22,
+          "first_orders": 29,
+          "middle_orders": 30,
+          "latest_orders": 31,
+          "latest_revenue_share_pct": 0.39,
+          "first_month": "2018-05-01",
+          "latest_month": "2018-07-01"
+        }
+      ],
+      "answer": "From 2018-05 through 2018-07, seller 5656537e588803a555b8eb41f07a944b ranked first among eligible sellers. Revenue rose in 2 of 2 comparisons. Its marketplace revenue share in 2018-07 was 0.103%. Use the order counts to size any seller-support pilot.",
+      "warnings": [
+        "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+        "Three consecutive covered months, with at least five distinct delivered orders per seller each month. Sales measure observed market share."
+      ]
+    },
+    "ASK-25": {
+      "skill": "merchant-score",
+      "date_filter": [
+        null,
+        null
+      ],
+      "row_count": 784,
+      "head": [
+        {
+          "rank": 1,
+          "seller_id": "48efc9d94a9834137efd9ea76b065a38",
+          "score": 93.76,
+          "rating_component": 92.2,
+          "delivery_component": 97.42,
+          "rated_orders": 33,
+          "timed_orders": 33,
+          "delivered_orders": 33,
+          "mean_stars": 5,
+          "on_time_orders": 33,
+          "written_comments": 26,
+          "text_coverage_pct": 78.8,
+          "positive_text": 22,
+          "negative_text": 0,
+          "mixed_text": 0,
+          "unclassified_text": 4,
+          "market_rating_points": 79.3293,
+          "market_delivery_points": 93.1499,
+          "eligible_sellers": 784
+        },
+        {
+          "rank": 2,
+          "seller_id": "b410bdd36d5db7a65dcd42b7ead933b8",
+          "score": 92.41,
+          "rating_component": 90.11,
+          "delivery_component": 97.79,
+          "rated_orders": 42,
+          "timed_orders": 42,
+          "delivered_orders": 42,
+          "mean_stars": 4.81,
+          "on_time_orders": 42,
+          "written_comments": 19,
+          "text_coverage_pct": 45.2,
+          "positive_text": 15,
+          "negative_text": 0,
+          "mixed_text": 1,
+          "unclassified_text": 3,
+          "market_rating_points": 79.3293,
+          "market_delivery_points": 93.1499,
+          "eligible_sellers": 784
+        }
+      ],
+      "answer": "Seller 48efc9d94a9834137efd9ea76b065a38 ranks first at 93.76/100 among 784 eligible sellers. It has 33 rated orders and 33 on-time arrivals in 33 timed deliveries. Inspect both adjusted components before selecting a seller for operational follow-up.",
+      "warnings": [
+        "Ratings cover whole orders. Attribution requires one known seller per order.",
+        "Portuguese phrase matching can miss negation, sarcasm and unfamiliar terms. Missing comments carry no text label.",
+        "The score combines customer and carrier experience. Comment sentiment is reported separately. Equal scores share rank."
+      ]
+    },
+    "ASK-37": {
+      "skill": "fulfillment",
+      "date_filter": [
+        null,
+        null
+      ],
+      "row_count": 10,
+      "head": [
+        {
+          "level": "Seller",
+          "position": 1,
+          "entity": "ad781527c93d00d89a11eecd9dcad7c1",
+          "orders": 33,
+          "late_orders": 12,
+          "late_pct": 36.4,
+          "late_reviewed": 12,
+          "late_negative": 8,
+          "on_time_reviewed": 21,
+          "on_time_negative": 3
+        },
+        {
+          "level": "Seller",
+          "position": 2,
+          "entity": "821fb029fc6e495ca4f08a35d51e53a5",
+          "orders": 24,
+          "late_orders": 8,
+          "late_pct": 33.3,
+          "late_reviewed": 8,
+          "late_negative": 5,
+          "on_time_reviewed": 15,
+          "on_time_negative": 2
+        },
+        {
+          "level": "Seller",
+          "position": 3,
+          "entity": "ede0c03645598cdfc63ca8237acbe73d",
+          "orders": 43,
+          "late_orders": 14,
+          "late_pct": 32.6,
+          "late_reviewed": 13,
+          "late_negative": 10,
+          "on_time_reviewed": 29,
+          "on_time_negative": 2
+        },
+        {
+          "level": "Seller",
+          "position": 4,
+          "entity": "54965bbe3e4f07ae045b90b0b8541f52",
+          "orders": 72,
+          "late_orders": 22,
+          "late_pct": 30.6,
+          "late_reviewed": 20,
+          "late_negative": 19,
+          "on_time_reviewed": 48,
+          "on_time_negative": 8
+        },
+        {
+          "level": "Seller",
+          "position": 5,
+          "entity": "f76a3b1349b6df1ee875d1f3fa4340f0",
+          "orders": 23,
+          "late_orders": 7,
+          "late_pct": 30.4,
+          "late_reviewed": 7,
+          "late_negative": 5,
+          "on_time_reviewed": 16,
+          "on_time_negative": 2
+        },
+        {
+          "level": "State lane",
+          "position": 1,
+          "entity": "PR → AL",
+          "orders": 35,
+          "late_orders": 11,
+          "late_pct": 31.4,
+          "late_reviewed": 11,
+          "late_negative": 9,
+          "on_time_reviewed": 24,
+          "on_time_negative": 2
+        },
+        {
+          "level": "State lane",
+          "position": 2,
+          "entity": "SP → AL",
+          "orders": 254,
+          "late_orders": 61,
+          "late_pct": 24,
+          "late_reviewed": 59,
+          "late_negative": 39,
+          "on_time_reviewed": 193,
+          "on_time_negative": 22
+        },
+        {
+          "level": "State lane",
+          "position": 3,
+          "entity": "RJ → CE",
+          "orders": 54,
+          "late_orders": 11,
+          "late_pct": 20.4,
+          "late_reviewed": 11,
+          "late_negative": 10,
+          "on_time_reviewed": 43,
+          "on_time_negative": 3
+        },
+        {
+          "level": "State lane",
+          "position": 4,
+          "entity": "MA → SP",
+          "orders": 123,
+          "late_orders": 25,
+          "late_pct": 20.3,
+          "late_reviewed": 24,
+          "late_negative": 13,
+          "on_time_reviewed": 98,
+          "on_time_negative": 9
+        },
+        {
+          "level": "State lane",
+          "position": 5,
+          "entity": "DF → SC",
+          "orders": 20,
+          "late_orders": 4,
+          "late_pct": 20,
+          "late_reviewed": 4,
+          "late_negative": 1,
+          "on_time_reviewed": 16,
+          "on_time_negative": 0
+        }
+      ],
+      "answer": "Seller ad781527c93d00d89a11eecd9dcad7c1 had 12 late deliveries among 33 orders (36.4%). State lane PR → AL had 11 late deliveries among 35 orders (31.4%). Check handover timing and the promised transit time for these groups.",
+      "warnings": [
+        "Seller and lane rows describe overlapping orders. A route is a pair of states. Timing reflects both merchant and carrier performance.",
+        "A negative review scores 1 or 2. Use the delivery comparison in Ask to see both review rates, intervals and exclusions."
+      ]
+    },
+    "ASK-39": {
+      "skill": "reviews-aftercare",
+      "date_filter": [
+        "2018-07-01",
+        "2018-08-01"
+      ],
+      "row_count": 21,
+      "head": [
+        {
+          "scope": "All attributable products",
+          "product_id": null,
+          "category": null,
+          "rated_orders": 5934,
+          "low_ratings": 546,
+          "low_rating_pct": 9.2,
+          "written_comments": 2620,
+          "text_coverage_pct": 44.2,
+          "positive_text": 1689,
+          "negative_text": 267,
+          "mixed_text": 45,
+          "unclassified_text": 619,
+          "delivery_mentions": 94,
+          "quality_mentions": 57,
+          "listing_mentions": 92,
+          "service_mentions": 32
+        },
+        {
+          "scope": "Product",
+          "product_id": "d285360f29ac7fd97640bf0baef03de0",
+          "category": "watches_gifts",
+          "rated_orders": 43,
+          "low_ratings": 14,
+          "low_rating_pct": 32.6,
+          "written_comments": 24,
+          "text_coverage_pct": 55.8,
+          "positive_text": 5,
+          "negative_text": 9,
+          "mixed_text": 0,
+          "unclassified_text": 10,
+          "delivery_mentions": 2,
+          "quality_mentions": 0,
+          "listing_mentions": 7,
+          "service_mentions": 4
+        }
+      ],
+      "answer": "546 of 5,934 attributable rated orders received 1–2 stars (9.2%). Of 2,620 written reviews, 1,689 matched positive language only and 267 matched negative language only. Product d285360f29ac7fd97640bf0baef03de0 has 14 low ratings across 43 rated orders. Delivery appears in 94 low ratings, the highest count among the four tracked themes. Start the review there.",
+      "warnings": [
+        "Product rows require one known product per order. Multiple units of that product count once.",
+        "Portuguese phrase matching can miss negation, sarcasm and unfamiliar terms. Missing comments carry no text label.",
+        "Theme counts describe mentions in 1–2 star reviews. One comment can mention several topics. Return and refund events are unavailable."
+      ]
+    }
+  }
+}

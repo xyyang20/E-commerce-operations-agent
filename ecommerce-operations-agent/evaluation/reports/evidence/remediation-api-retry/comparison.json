@@ -1,0 +1,25 @@
+{
+  "coverage": 2,
+  "checks": {
+    "match": 2
+  },
+  "statuses": {
+    "ok": 2
+  },
+  "median_ms": 25742.5,
+  "transport": "api_only",
+  "results": {
+    "ASK-08": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "d9325bd0-bad1-4b59-af04-95d89810672a",
+      "detail": ""
+    },
+    "ASK-43": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "b8d9c8a3-3645-4f92-877e-d6a1b3e0c89e",
+      "detail": ""
+    }
+  }
+}

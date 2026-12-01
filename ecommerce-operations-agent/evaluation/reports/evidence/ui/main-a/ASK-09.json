@@ -1,0 +1,271 @@
+{
+    "id":  "ASK-09",
+    "original_input":  "2018 年按商品成交额排名，前 10 个品类是哪些？",
+    "started_utc":  "2026-11-22T05:23:34.7425970+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年按商品成交额排名，前 10 个品类是哪些？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Returned 10 groups. For health_beauty, item revenue is BRL 755,724.50.",
+                     "table":  [
+                                   {
+                                       "category":  "health_beauty",
+                                       "item_revenue":  755724.5
+                                   },
+                                   {
+                                       "category":  "watches_gifts",
+                                       "item_revenue":  687855.2
+                                   },
+                                   {
+                                       "category":  "bed_bath_table",
+                                       "item_revenue":  532358.85
+                                   },
+                                   {
+                                       "category":  "sports_leisure",
+                                       "item_revenue":  517166.26
+                                   },
+                                   {
+                                       "category":  "computers_accessories",
+                                       "item_revenue":  496269.3
+                                   },
+                                   {
+                                       "category":  "housewares",
+                                       "item_revenue":  391823.46
+                                   },
+                                   {
+                                       "category":  "furniture_decor",
+                                       "item_revenue":  381649.57
+                                   },
+                                   {
+                                       "category":  "auto",
+                                       "item_revenue":  343288.3
+                                   },
+                                   {
+                                       "category":  "baby",
+                                       "item_revenue":  250615.79
+                                   },
+                                   {
+                                       "category":  "cool_stuff",
+                                       "item_revenue":  227743.7
+                                   }
+                               ],
+                     "chart":  {
+                                   "type":  "bar",
+                                   "x":  "category",
+                                   "y":  "item_revenue"
+                               },
+                     "evidence":  {
+                                      "sql":  "SELECT * FROM (SELECT category AS category, SUM(item_revenue) AS item_revenue FROM category_sales WHERE purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) GROUP BY category ORDER BY item_revenue DESC, category ASC LIMIT 10) AS result LIMIT 1001",
+                                      "filters":  {
+                                                      "status":  "delivered",
+                                                      "start":  "2018-01-01",
+                                                      "end":  "2019-01-01"
+                                                  },
+                                      "metric_ids":  [
+                                                         "item_revenue"
+                                                     ],
+                                      "grain":  "category",
+                                      "row_count":  10,
+                                      "truncated":  false,
+                                      "generated_sql":  true,
+                                      "sql_success":  true,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  7136.45,
+                                      "sql_ms":  385.11,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "sales",
+                                                   "metric":  "item_revenue",
+                                                   "dimension":  "category",
+                                                   "sort":  "desc",
+                                                   "limit":  10,
+                                                   "year":  2018,
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "currency":  "BRL",
+                                      "metric_definitions":  {
+                                                                 "item_revenue":  "Sum of delivered item prices, excluding freight."
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1078,
+                                   "completion_tokens":  282,
+                                   "total_tokens":  1360
+                               },
+                     "timing_ms":  7562.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "ef4ce4d3-172a-4648-97c6-7fe80433ef1e",
+                     "question":  "2018 年按商品成交额排名，前 10 个品类是哪些？",
+                     "created_at":  "2026-11-22T05:23:42.322928+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\n7,562 ms"
+                          ],
+               "answer":  [
+                              "Returned 10 groups. For health_beauty, item revenue is BRL 755,724.50."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+                             {
+                                 "kind":  "bars",
+                                 "unit":  null,
+                                 "label":  null,
+                                 "ticks":  [
+
+                                           ],
+                                 "points":  null,
+                                 "bars":  [
+                                              {
+                                                  "label":  "Health Beauty",
+                                                  "value":  "755,724.50"
+                                              },
+                                              {
+                                                  "label":  "Watches Gifts",
+                                                  "value":  "687,855.20"
+                                              },
+                                              {
+                                                  "label":  "Bed Bath Table",
+                                                  "value":  "532,358.85"
+                                              },
+                                              {
+                                                  "label":  "Sports Leisure",
+                                                  "value":  "517,166.26"
+                                              },
+                                              {
+                                                  "label":  "Computers Accessories",
+                                                  "value":  "496,269.30"
+                                              },
+                                              {
+                                                  "label":  "Housewares",
+                                                  "value":  "391,823.46"
+                                              },
+                                              {
+                                                  "label":  "Furniture Decor",
+                                                  "value":  "381,649.57"
+                                              },
+                                              {
+                                                  "label":  "Auto",
+                                                  "value":  "343,288.30"
+                                              },
+                                              {
+                                                  "label":  "Baby",
+                                                  "value":  "250,615.79"
+                                              },
+                                              {
+                                                  "label":  "Cool Stuff",
+                                                  "value":  "227,743.70"
+                                              }
+                                          ]
+                             }
+                         ],
+               "tables":  [
+
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\n7,562 ms\n\nReturned 10 groups. For health_beauty, item revenue is BRL 755,724.50.\n\nQuery data\nChart\nTable\n01\nHealth Beauty\n755,724.50\n02\nWatches Gifts\n687,855.20\n03\nBed Bath Table\n532,358.85\n04\nSports Leisure\n517,166.26\n05\nComputers Accessories\n496,269.30\n06\nHousewares\n391,823.46\n07\nFurniture Decor\n381,649.57\n08\nAuto\n343,288.30\n09\nBaby\n250,615.79\n10\nCool Stuff\n227,743.70\nQuery evidence and SQL"
+           },
+    "ui_table":  {
+                     "status":  [
+                                    "Success\nLive model\n7,562 ms"
+                                ],
+                     "answer":  [
+                                    "Returned 10 groups. For health_beauty, item revenue is BRL 755,724.50."
+                                ],
+                     "notes":  [
+
+                               ],
+                     "chart":  [
+
+                               ],
+                     "tables":  [
+                                    {
+                                        "caption":  "Query data",
+                                        "head":  [
+                                                     "Product category",
+                                                     "Item revenue (BRL)"
+                                                 ],
+                                        "rows":  [
+                                                     [
+                                                         "health_beauty",
+                                                         "755724.5"
+                                                     ],
+                                                     [
+                                                         "watches_gifts",
+                                                         "687855.2"
+                                                     ],
+                                                     [
+                                                         "bed_bath_table",
+                                                         "532358.85"
+                                                     ],
+                                                     [
+                                                         "sports_leisure",
+                                                         "517166.26"
+                                                     ],
+                                                     [
+                                                         "computers_accessories",
+                                                         "496269.3"
+                                                     ],
+                                                     [
+                                                         "housewares",
+                                                         "391823.46"
+                                                     ],
+                                                     [
+                                                         "furniture_decor",
+                                                         "381649.57"
+                                                     ],
+                                                     [
+                                                         "auto",
+                                                         "343288.3"
+                                                     ],
+                                                     [
+                                                         "baby",
+                                                         "250615.79"
+                                                     ],
+                                                     [
+                                                         "cool_stuff",
+                                                         "227743.7"
+                                                     ]
+                                                 ]
+                                    }
+                                ],
+                     "visible":  "Analysis result\nExport result\nSuccess\nLive model\n7,562 ms\n\nReturned 10 groups. For health_beauty, item revenue is BRL 755,724.50.\n\nQuery data\nChart\nTable\nQuery data\nProduct category\tItem revenue (BRL)\nhealth_beauty\t755724.5\nwatches_gifts\t687855.2\nbed_bath_table\t532358.85\nsports_leisure\t517166.26\ncomputers_accessories\t496269.3\nhousewares\t391823.46\nfurniture_decor\t381649.57\nauto\t343288.3\nbaby\t250615.79\ncool_stuff\t227743.7\nQuery evidence and SQL"
+                 },
+    "request_id":  "ef4ce4d3-172a-4648-97c6-7fe80433ef1e",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "SELECT * FROM (SELECT category AS category, SUM(item_revenue) AS item_revenue FROM category_sales WHERE purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) GROUP BY category ORDER BY item_revenue DESC, category ASC LIMIT 10) AS result LIMIT 1001",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nSELECT * FROM (SELECT category AS category, SUM(item_revenue) AS item_revenue FROM category_sales WHERE purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) GROUP BY category ORDER BY item_revenue DESC, category ASC LIMIT 10) AS result LIMIT 1001\nMetrics, filters, and execution details\nRequest ID\nef4ce4d3-172a-4648-97c6-7fe80433ef1e\nFilters\nStatus\ndelivered\nStart date\n2018-01-01\nEnd date (exclusive)\n2019-01-01\nMetric IDs\nitem_revenue\nGrain\ncategory\nRows returned\n10\nResult truncated\nNo\nSQL generated\nYes\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n7136.45\nSQL time (ms)\n385.11\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nsales\nMetric\nitem_revenue\nGrouping\ncategory\nSort order\ndesc\nRow limit\n10\nYear\n2018\nStatus\ndelivered\nGrain\ntimestamp\nCurrency\nBRL\nMetric definitions\nItem revenue (BRL)\nSum of delivered item prices, excluding freight.\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:23:42.5020514+00:00"
+}

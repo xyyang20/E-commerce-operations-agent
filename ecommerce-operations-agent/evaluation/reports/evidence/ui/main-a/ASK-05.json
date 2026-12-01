@@ -1,0 +1,268 @@
+{
+    "id":  "ASK-05",
+    "original_input":  "2017 年每月已交付订单数是多少？",
+    "started_utc":  "2026-11-22T05:22:07.8366424+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2017 年每月已交付订单数是多少？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Returned 12 groups. For 2017-01-01, order count is 750.",
+                     "table":  [
+                                   {
+                                       "month":  "2017-01-01",
+                                       "order_count":  750
+                                   },
+                                   {
+                                       "month":  "2017-02-01",
+                                       "order_count":  1653
+                                   },
+                                   {
+                                       "month":  "2017-03-01",
+                                       "order_count":  2546
+                                   },
+                                   {
+                                       "month":  "2017-04-01",
+                                       "order_count":  2303
+                                   },
+                                   {
+                                       "month":  "2017-05-01",
+                                       "order_count":  3546
+                                   },
+                                   {
+                                       "month":  "2017-06-01",
+                                       "order_count":  3135
+                                   },
+                                   {
+                                       "month":  "2017-07-01",
+                                       "order_count":  3872
+                                   },
+                                   {
+                                       "month":  "2017-08-01",
+                                       "order_count":  4193
+                                   },
+                                   {
+                                       "month":  "2017-09-01",
+                                       "order_count":  4150
+                                   },
+                                   {
+                                       "month":  "2017-10-01",
+                                       "order_count":  4478
+                                   },
+                                   {
+                                       "month":  "2017-11-01",
+                                       "order_count":  7289
+                                   },
+                                   {
+                                       "month":  "2017-12-01",
+                                       "order_count":  5513
+                                   }
+                               ],
+                     "chart":  {
+                                   "type":  "line",
+                                   "x":  "month",
+                                   "y":  "order_count"
+                               },
+                     "evidence":  {
+                                      "sql":  "SELECT * FROM (SELECT CAST(DATE_TRUNC(\u0027MONTH\u0027, purchased_at) AS DATE) AS month, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = \u0027delivered\u0027 AND NOT purchased_at IS NULL AND purchased_at \u003e= CAST(\u00272017-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272018-01-01\u0027 AS DATE) GROUP BY month ORDER BY month) AS result LIMIT 1001",
+                                      "filters":  {
+                                                      "status":  "delivered",
+                                                      "start":  "2017-01-01",
+                                                      "end":  "2018-01-01",
+                                                      "requires_purchase_time":  true
+                                                  },
+                                      "metric_ids":  [
+                                                         "order_count"
+                                                     ],
+                                      "grain":  "month",
+                                      "row_count":  12,
+                                      "truncated":  false,
+                                      "generated_sql":  true,
+                                      "sql_success":  true,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  8710.76,
+                                      "sql_ms":  430.03,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "sales",
+                                                   "metric":  "order_count",
+                                                   "dimension":  "month",
+                                                   "year":  2017,
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "metric_definitions":  {
+                                                                 "order_count":  "Distinct delivered orders by purchase date."
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1070,
+                                   "completion_tokens":  460,
+                                   "total_tokens":  1530
+                               },
+                     "timing_ms":  9188.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "8224cacb-91bb-4951-b966-a02ced9c562c",
+                     "question":  "2017 年每月已交付订单数是多少？",
+                     "created_at":  "2026-11-22T05:22:17.044919+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\n9,188 ms"
+                          ],
+               "answer":  [
+                              "Returned 12 groups. For 2017-01-01, order count is 750."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+                             {
+                                 "kind":  "trend",
+                                 "unit":  null,
+                                 "label":  "Orders trend. Use the left and right arrow keys to explore each value.",
+                                 "ticks":  [
+                                               "0",
+                                               "3K",
+                                               "6K",
+                                               "9K",
+                                               "2017-01",
+                                               "2017-04",
+                                               "2017-07",
+                                               "2017-09",
+                                               "2017-12"
+                                           ],
+                                 "points":  "40,152.58333333333334 84.18181818181819,137.63366666666667 128.36363636363637,122.84955555555555 172.54545454545453,126.87255555555555 216.72727272727272,106.294 260.9090909090909,113.09833333333333 305.09090909090907,100.89688888888888 349.27272727272725,95.58255555555556 393.45454545454544,96.29444444444444 437.6363636363637,90.86422222222222 481.8181818181818,44.32655555555556 526,73.72922222222223",
+                                 "bars":  [
+
+                                          ]
+                             }
+                         ],
+               "tables":  [
+
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\n9,188 ms\n\nReturned 12 groups. For 2017-01-01, order count is 750.\n\nQuery data\nChart\nTable\n0\n3K\n6K\n9K\n2017-01\n2017-04\n2017-07\n2017-09\n2017-12\nQuery evidence and SQL"
+           },
+    "trend_tooltips":  [
+                           "2017-01-01 · 750",
+                           "2017-02-01 · 1,653",
+                           "2017-03-01 · 2,546",
+                           "2017-04-01 · 2,303",
+                           "2017-05-01 · 3,546",
+                           "2017-06-01 · 3,135",
+                           "2017-07-01 · 3,872",
+                           "2017-08-01 · 4,193",
+                           "2017-09-01 · 4,150",
+                           "2017-10-01 · 4,478",
+                           "2017-11-01 · 7,289",
+                           "2017-12-01 · 5,513"
+                       ],
+    "ui_table":  {
+                     "status":  [
+                                    "Success\nLive model\n9,188 ms"
+                                ],
+                     "answer":  [
+                                    "Returned 12 groups. For 2017-01-01, order count is 750."
+                                ],
+                     "notes":  [
+
+                               ],
+                     "chart":  [
+
+                               ],
+                     "tables":  [
+                                    {
+                                        "caption":  "Query data",
+                                        "head":  [
+                                                     "Month",
+                                                     "Orders"
+                                                 ],
+                                        "rows":  [
+                                                     [
+                                                         "2017-01-01",
+                                                         "750"
+                                                     ],
+                                                     [
+                                                         "2017-02-01",
+                                                         "1653"
+                                                     ],
+                                                     [
+                                                         "2017-03-01",
+                                                         "2546"
+                                                     ],
+                                                     [
+                                                         "2017-04-01",
+                                                         "2303"
+                                                     ],
+                                                     [
+                                                         "2017-05-01",
+                                                         "3546"
+                                                     ],
+                                                     [
+                                                         "2017-06-01",
+                                                         "3135"
+                                                     ],
+                                                     [
+                                                         "2017-07-01",
+                                                         "3872"
+                                                     ],
+                                                     [
+                                                         "2017-08-01",
+                                                         "4193"
+                                                     ],
+                                                     [
+                                                         "2017-09-01",
+                                                         "4150"
+                                                     ],
+                                                     [
+                                                         "2017-10-01",
+                                                         "4478"
+                                                     ],
+                                                     [
+                                                         "2017-11-01",
+                                                         "7289"
+                                                     ],
+                                                     [
+                                                         "2017-12-01",
+                                                         "5513"
+                                                     ]
+                                                 ]
+                                    }
+                                ],
+                     "visible":  "Analysis result\nExport result\nSuccess\nLive model\n9,188 ms\n\nReturned 12 groups. For 2017-01-01, order count is 750.\n\nQuery data\nChart\nTable\nQuery data\nMonth\tOrders\n2017-01-01\t750\n2017-02-01\t1653\n2017-03-01\t2546\n2017-04-01\t2303\n2017-05-01\t3546\n2017-06-01\t3135\n2017-07-01\t3872\n2017-08-01\t4193\n2017-09-01\t4150\n2017-10-01\t4478\n2017-11-01\t7289\n2017-12-01\t5513\nQuery evidence and SQL"
+                 },
+    "request_id":  "8224cacb-91bb-4951-b966-a02ced9c562c",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "SELECT * FROM (SELECT CAST(DATE_TRUNC(\u0027MONTH\u0027, purchased_at) AS DATE) AS month, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = \u0027delivered\u0027 AND NOT purchased_at IS NULL AND purchased_at \u003e= CAST(\u00272017-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272018-01-01\u0027 AS DATE) GROUP BY month ORDER BY month) AS result LIMIT 1001",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nSELECT * FROM (SELECT CAST(DATE_TRUNC(\u0027MONTH\u0027, purchased_at) AS DATE) AS month, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = \u0027delivered\u0027 AND NOT purchased_at IS NULL AND purchased_at \u003e= CAST(\u00272017-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272018-01-01\u0027 AS DATE) GROUP BY month ORDER BY month) AS result LIMIT 1001\nMetrics, filters, and execution details\nRequest ID\n8224cacb-91bb-4951-b966-a02ced9c562c\nFilters\nStatus\ndelivered\nStart date\n2017-01-01\nEnd date (exclusive)\n2018-01-01\nRequires purchase timestamp\nYes\nMetric IDs\norder_count\nGrain\nmonth\nRows returned\n12\nResult truncated\nNo\nSQL generated\nYes\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n8710.76\nSQL time (ms)\n430.03\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nsales\nMetric\norder_count\nGrouping\nmonth\nYear\n2017\nStatus\ndelivered\nGrain\ntimestamp\nMetric definitions\nOrders\nDistinct delivered orders by purchase date.\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:22:17.1773857+00:00"
+}

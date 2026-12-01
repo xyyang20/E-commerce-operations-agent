@@ -1,0 +1,120 @@
+{
+    "id":  "ASK-26",
+    "original_input":  "2018 年 7 月，前 10 个卖家的商品成交额合计占平台多少？和 2018 年 6 月前 10 个卖家的占比相比，成交额有没有更集中？",
+    "started_utc":  "2026-11-22T05:28:35.4433284+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年 7 月，前 10 个卖家的商品成交额合计占平台多少？和 2018 年 6 月前 10 个卖家的占比相比，成交额有没有更集中？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "insufficient_data",
+                     "mode":  "model",
+                     "answer":  "No eligible comparison in this date range. Widen the purchase dates and check the coverage and sample rules.",
+                     "table":  [
+
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-06-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272018-08-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous, f.month AS first\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 JOIN covered f ON f.month = c.month - INTERVAL \u00272 months\u0027\n    ORDER BY latest DESC LIMIT 1\n), sellers AS (\n    SELECT seller_id, coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003c previous), 0) AS first_revenue,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= previous AND purchased_at \u003c latest), 0) AS middle_revenue,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= latest), 0) AS latest_revenue,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003c previous) AS first_orders,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003e= previous AND purchased_at \u003c latest) AS middle_orders,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003e= latest) AS latest_orders\n    FROM category_sales CROSS JOIN window_months\n    WHERE purchased_at \u003e= first AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY seller_id\n), shares AS (\n    SELECT *, 100.0 * latest_revenue / nullif(sum(latest_revenue) OVER (), 0) AS share FROM sellers\n)\nSELECT seller_id, first_revenue, middle_revenue, latest_revenue,\n       ((middle_revenue \u003e first_revenue)::INT + (latest_revenue \u003e middle_revenue)::INT) AS growth_months,\n       round(100.0 * least(middle_revenue / first_revenue - 1, latest_revenue / middle_revenue - 1), 2) AS weaker_growth_pct,\n       first_orders, middle_orders, latest_orders, round(share, 3) AS latest_revenue_share_pct,\n       first AS first_month, latest AS latest_month\nFROM shares CROSS JOIN window_months\nWHERE seller_id IS NOT NULL AND least(first_orders, middle_orders, latest_orders) \u003e= 5 AND least(first_revenue, middle_revenue) \u003e 0\nORDER BY growth_months DESC, weaker_growth_pct DESC, latest_revenue DESC, seller_id LIMIT 15",
+                                      "filters":  {
+                                                      "start":  "2018-06-01",
+                                                      "end":  "2018-08-01"
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  0,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  true,
+                                      "warnings":  [
+                                                       "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                                                       "Three consecutive covered months, with at least five distinct delivered orders per seller each month. Sales measure observed market share."
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  55869.73,
+                                      "sql_ms":  116.28,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "skill",
+                                                   "skill_id":  "seller-growth",
+                                                   "dimension":  "total",
+                                                   "start":  "2018-06-01",
+                                                   "end":  "2018-08-01",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "skill_id":  "seller-growth",
+                                      "scope":  "Three consecutive covered months, with at least five distinct delivered orders per seller each month. Sales measure observed market share.",
+                                      "steps":  [
+                                                    "Compare seller revenue in three covered months.",
+                                                    "Count positive monthly changes and check minimum order volume.",
+                                                    "Rank by continuity and the weaker monthly growth rate, then inspect revenue share."
+                                                ],
+                                      "execution":  "local_skill",
+                                      "skill_version":  "1.1",
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1109,
+                                   "completion_tokens":  3008,
+                                   "total_tokens":  4117
+                               },
+                     "timing_ms":  56015.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "809a6b35-b69d-4346-8033-c0abd54a57bd",
+                     "question":  "2018 年 7 月，前 10 个卖家的商品成交额合计占平台多少？和 2018 年 6 月前 10 个卖家的占比相比，成交额有没有更集中？",
+                     "created_at":  "2026-11-22T05:29:31.532518+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Insufficient data\nLive model\nLocal analysis skill\n56,015 ms"
+                          ],
+               "answer":  [
+                              "No eligible comparison in this date range. Widen the purchase dates and check the coverage and sample rules."
+                          ],
+               "notes":  [
+                             "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                             "Three consecutive covered months, with at least five distinct delivered orders per seller each month. Sales measure observed market share."
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+
+                          ],
+               "visible":  "Analysis result\nExport result\nInsufficient data\nLive model\nLocal analysis skill\n56,015 ms\n\nNo eligible comparison in this date range. Widen the purchase dates and check the coverage and sample rules.\n\nReading the result\nOnly whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.\nThree consecutive covered months, with at least five distinct delivered orders per seller each month. Sales measure observed market share.\nQuery evidence and SQL"
+           },
+    "request_id":  "809a6b35-b69d-4346-8033-c0abd54a57bd",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-06-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272018-08-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous, f.month AS first\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 JOIN covered f ON f.month = c.month - INTERVAL \u00272 months\u0027\n    ORDER BY latest DESC LIMIT 1\n), sellers AS (\n    SELECT seller_id, coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003c previous), 0) AS first_revenue,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= previous AND purchased_at \u003c latest), 0) AS middle_revenue,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= latest), 0) AS latest_revenue,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003c previous) AS first_orders,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003e= previous AND purchased_at \u003c latest) AS middle_orders,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003e= latest) AS latest_orders\n    FROM category_sales CROSS JOIN window_months\n    WHERE purchased_at \u003e= first AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY seller_id\n), shares AS (\n    SELECT *, 100.0 * latest_revenue / nullif(sum(latest_revenue) OVER (), 0) AS share FROM sellers\n)\nSELECT seller_id, first_revenue, middle_revenue, latest_revenue,\n       ((middle_revenue \u003e first_revenue)::INT + (latest_revenue \u003e middle_revenue)::INT) AS growth_months,\n       round(100.0 * least(middle_revenue / first_revenue - 1, latest_revenue / middle_revenue - 1), 2) AS weaker_growth_pct,\n       first_orders, middle_orders, latest_orders, round(share, 3) AS latest_revenue_share_pct,\n       first AS first_month, latest AS latest_month\nFROM shares CROSS JOIN window_months\nWHERE seller_id IS NOT NULL AND least(first_orders, middle_orders, latest_orders) \u003e= 5 AND least(first_revenue, middle_revenue) \u003e 0\nORDER BY growth_months DESC, weaker_growth_pct DESC, latest_revenue DESC, seller_id LIMIT 15",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nWITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-06-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272018-08-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous, f.month AS first\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 JOIN covered f ON f.month = c.month - INTERVAL \u00272 months\u0027\n    ORDER BY latest DESC LIMIT 1\n), sellers AS (\n    SELECT seller_id, coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003c previous), 0) AS first_revenue,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= previous AND purchased_at \u003c latest), 0) AS middle_revenue,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= latest), 0) AS latest_revenue,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003c previous) AS first_orders,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003e= previous AND purchased_at \u003c latest) AS middle_orders,\n           count(DISTINCT order_id) FILTER (WHERE purchased_at \u003e= latest) AS latest_orders\n    FROM category_sales CROSS JOIN window_months\n    WHERE purchased_at \u003e= first AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY seller_id\n), shares AS (\n    SELECT *, 100.0 * latest_revenue / nullif(sum(latest_revenue) OVER (), 0) AS share FROM sellers\n)\nSELECT seller_id, first_revenue, middle_revenue, latest_revenue,\n       ((middle_revenue \u003e first_revenue)::INT + (latest_revenue \u003e middle_revenue)::INT) AS growth_months,\n       round(100.0 * least(middle_revenue / first_revenue - 1, latest_revenue / middle_revenue - 1), 2) AS weaker_growth_pct,\n       first_orders, middle_orders, latest_orders, round(share, 3) AS latest_revenue_share_pct,\n       first AS first_month, latest AS latest_month\nFROM shares CROSS JOIN window_months\nWHERE seller_id IS NOT NULL AND least(first_orders, middle_orders, latest_orders) \u003e= 5 AND least(first_revenue, middle_revenue) \u003e 0\nORDER BY growth_months DESC, weaker_growth_pct DESC, latest_revenue DESC, seller_id LIMIT 15\nMetrics, filters, and execution details\nRequest ID\n809a6b35-b69d-4346-8033-c0abd54a57bd\nFilters\nStart date\n2018-06-01\nEnd date (exclusive)\n2018-08-01\nMetric IDs\nNone\nGrain\n—\nRows returned\n0\nResult truncated\nNo\nSQL generated\nNo\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n55869.73\nSQL time (ms)\n116.28\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nskill\nSkill id\nseller-growth\nGrouping\ntotal\nStart date\n2018-06-01\nEnd date (exclusive)\n2018-08-01\nStatus\ndelivered\nGrain\ntimestamp\nSkill id\nseller-growth\nScope\nThree consecutive covered months, with at least five distinct delivered orders per seller each month. Sales measure observed market share.\nSteps\nCompare seller revenue in three covered months.\nCount positive monthly changes and check minimum order volume.\nRank by continuity and the weaker monthly growth rate, then inspect revenue share.\nExecution\nlocal_skill\nSkill version\n1.1\nMetric definitions\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:29:31.5868309+00:00"
+}

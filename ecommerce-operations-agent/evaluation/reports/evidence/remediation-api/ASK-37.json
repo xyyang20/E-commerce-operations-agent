@@ -1,0 +1,204 @@
+{
+  "case_id": "ASK-37",
+  "question": "哪些卖家和跨州配送线路应该优先排查延迟？每组至少有 20 笔实际与预计送达时间都齐全的已交付订单，卖家和线路各列前 5 名。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Seller ad781527c93d00d89a11eecd9dcad7c1 had 12 late deliveries among 33 orders (36.4%). State lane PR → AL had 11 late deliveries among 35 orders (31.4%). Check handover timing and the promised transit time for these groups.",
+    "table": [
+      {
+        "level": "Seller",
+        "position": 1,
+        "entity": "ad781527c93d00d89a11eecd9dcad7c1",
+        "orders": 33,
+        "late_orders": 12,
+        "late_pct": 36.36363636363637,
+        "late_reviewed": 12,
+        "late_negative": 8,
+        "on_time_reviewed": 21,
+        "on_time_negative": 3
+      },
+      {
+        "level": "Seller",
+        "position": 2,
+        "entity": "821fb029fc6e495ca4f08a35d51e53a5",
+        "orders": 24,
+        "late_orders": 8,
+        "late_pct": 33.333333333333336,
+        "late_reviewed": 8,
+        "late_negative": 5,
+        "on_time_reviewed": 15,
+        "on_time_negative": 2
+      },
+      {
+        "level": "Seller",
+        "position": 3,
+        "entity": "ede0c03645598cdfc63ca8237acbe73d",
+        "orders": 43,
+        "late_orders": 14,
+        "late_pct": 32.55813953488372,
+        "late_reviewed": 13,
+        "late_negative": 10,
+        "on_time_reviewed": 29,
+        "on_time_negative": 2
+      },
+      {
+        "level": "Seller",
+        "position": 4,
+        "entity": "54965bbe3e4f07ae045b90b0b8541f52",
+        "orders": 72,
+        "late_orders": 22,
+        "late_pct": 30.555555555555557,
+        "late_reviewed": 20,
+        "late_negative": 19,
+        "on_time_reviewed": 48,
+        "on_time_negative": 8
+      },
+      {
+        "level": "Seller",
+        "position": 5,
+        "entity": "f76a3b1349b6df1ee875d1f3fa4340f0",
+        "orders": 23,
+        "late_orders": 7,
+        "late_pct": 30.434782608695652,
+        "late_reviewed": 7,
+        "late_negative": 5,
+        "on_time_reviewed": 16,
+        "on_time_negative": 2
+      },
+      {
+        "level": "State lane",
+        "position": 1,
+        "entity": "PR → AL",
+        "orders": 35,
+        "late_orders": 11,
+        "late_pct": 31.428571428571427,
+        "late_reviewed": 11,
+        "late_negative": 9,
+        "on_time_reviewed": 24,
+        "on_time_negative": 2
+      },
+      {
+        "level": "State lane",
+        "position": 2,
+        "entity": "SP → AL",
+        "orders": 254,
+        "late_orders": 61,
+        "late_pct": 24.015748031496063,
+        "late_reviewed": 59,
+        "late_negative": 39,
+        "on_time_reviewed": 193,
+        "on_time_negative": 22
+      },
+      {
+        "level": "State lane",
+        "position": 3,
+        "entity": "RJ → CE",
+        "orders": 54,
+        "late_orders": 11,
+        "late_pct": 20.37037037037037,
+        "late_reviewed": 11,
+        "late_negative": 10,
+        "on_time_reviewed": 43,
+        "on_time_negative": 3
+      },
+      {
+        "level": "State lane",
+        "position": 4,
+        "entity": "MA → SP",
+        "orders": 123,
+        "late_orders": 25,
+        "late_pct": 20.32520325203252,
+        "late_reviewed": 24,
+        "late_negative": 13,
+        "on_time_reviewed": 98,
+        "on_time_negative": 9
+      },
+      {
+        "level": "State lane",
+        "position": 5,
+        "entity": "DF → SC",
+        "orders": 20,
+        "late_orders": 4,
+        "late_pct": 20.0,
+        "late_reviewed": 4,
+        "late_negative": 1,
+        "on_time_reviewed": 16,
+        "on_time_negative": 0
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "WITH sole_seller AS (\n    SELECT order_id, min(seller_id) AS seller_id FROM order_items\n    GROUP BY order_id HAVING count(DISTINCT seller_id) = 1 AND count(seller_id) = count(*)\n), orders_in_scope AS (\n    SELECT o.order_id, si.seller_id, s.seller_state AS origin, c.customer_state AS destination,\n           o.order_delivered_customer_date::DATE > o.order_estimated_delivery_date::DATE AS late,\n           r.review_score\n    FROM orders o JOIN sole_seller si USING(order_id) JOIN sellers s USING(seller_id)\n    LEFT JOIN customers c USING(customer_id) LEFT JOIN order_review_delivery r USING(order_id)\n    WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL AND o.order_estimated_delivery_date IS NOT NULL\n), populations AS (\n    SELECT 'Seller' AS level, seller_id AS entity, late, review_score FROM orders_in_scope\n    UNION ALL\n    SELECT 'State lane', origin || ' → ' || destination, late, review_score FROM orders_in_scope\n    WHERE origin IS NOT NULL AND destination IS NOT NULL AND origin <> destination\n), counted AS (\n    SELECT level, entity, count(*) AS orders, count(*) FILTER (WHERE late) AS late_orders,\n           100.0 * late_orders / orders AS late_pct,\n           count(review_score) FILTER (WHERE late) AS late_reviewed,\n           count(*) FILTER (WHERE late AND review_score <= 2) AS late_negative,\n           count(review_score) FILTER (WHERE NOT late) AS on_time_reviewed,\n           count(*) FILTER (WHERE NOT late AND review_score <= 2) AS on_time_negative\n    FROM populations GROUP BY level, entity HAVING count(*) >= 20\n), ranked AS (\n    SELECT *, row_number() OVER (PARTITION BY level ORDER BY late_pct DESC, orders DESC, entity) AS position\n    FROM counted\n)\nSELECT level, position, entity, orders, late_orders, late_pct,\n       late_reviewed, late_negative, on_time_reviewed, on_time_negative\nFROM ranked WHERE position <= 5 ORDER BY level, position",
+      "filters": {
+        "start": null,
+        "end": null,
+        "status": "delivered",
+        "delivery_policy": "calendar date",
+        "minimum_timed_deliveries": 20,
+        "cross_state_only": true
+      },
+      "metric_ids": [],
+      "grain": "Seller or state lane among attributable delivered orders with both delivery dates",
+      "row_count": 10,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Seller and lane rows describe overlapping orders. A route is a pair of states. Timing reflects both merchant and carrier performance.",
+        "A negative review scores 1 or 2. Use the delivery comparison in Ask to see both review rates, intervals and exclusions.",
+        "The lane ranking includes only routes between distinct states. The seller ranking uses all eligible deliveries."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 13504.01,
+      "sql_ms": 203.25,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "0cad088785638e173c7b0361abab5bdf",
+          "outcome": "ok",
+          "elapsed_ms": 13504.01
+        }
+      ],
+      "plan": {
+        "intent": "skill",
+        "skill_id": "fulfillment",
+        "cross_state_only": true
+      },
+      "skill_id": "fulfillment",
+      "scope": "Delivered, single-seller orders with both timestamps, grouped by seller and shipping lane. At least 20 orders per group. Returns and refunds are unavailable.",
+      "steps": [
+        "Assign each delivered order to one seller and its origin and destination states.",
+        "Compare actual and promised calendar dates and count the latest eligible low ratings.",
+        "Rank the five highest late shares in each group type and inspect the sample before changing a promise."
+      ],
+      "execution": "local_skill",
+      "skill_version": "1.1",
+      "units": {
+        "late_pct": "%"
+      },
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2249,
+      "completion_tokens": 764,
+      "total_tokens": 3013
+    },
+    "timing_ms": 13750.0,
+    "estimated_cost_usd": null,
+    "request_id": "c3760532-7516-46d5-97e3-396d909ee6fc",
+    "question": "哪些卖家和跨州配送线路应该优先排查延迟？每组至少有 20 笔实际与预计送达时间都齐全的已交付订单，卖家和线路各列前 5 名。",
+    "created_at": "2026-11-23T05:32:46.224352+00:00"
+  },
+  "history_matches": true
+}

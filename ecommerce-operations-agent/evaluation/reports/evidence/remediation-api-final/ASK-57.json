@@ -1,0 +1,72 @@
+{
+  "case_id": "ASK-57",
+  "question": "哪些 SKU 现在库存不足？上次发优惠券带来的额外销量能不能用来算下个月的补货量？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "clarification_required",
+    "mode": "model",
+    "answer": "Historical orders do not contain current SKU-level stock, so they cannot identify current shortages. Estimating coupon or promotion lift needs assignment or exposure, linked purchase outcomes, and a credible comparison group. A replenishment quantity also needs stock on hand, inbound stock, expected demand, and lead times. Delivered units provide historical demand evidence.",
+    "table": [],
+    "chart": null,
+    "evidence": {
+      "sql": null,
+      "filters": {
+        "start": null,
+        "end": null
+      },
+      "metric_ids": [],
+      "grain": null,
+      "row_count": 0,
+      "truncated": false,
+      "generated_sql": false,
+      "sql_success": false,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 8478.59,
+      "sql_ms": null,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "959df7f5f388839c5f49b79e0da998e1",
+          "outcome": "ok",
+          "elapsed_ms": 8478.59
+        }
+      ],
+      "plan": {
+        "intent": "clarification_required",
+        "reasons": [
+          "current_inventory_unavailable",
+          "promotion_attribution_unavailable",
+          "replenishment_inputs_unavailable"
+        ]
+      },
+      "clarification_reasons": [
+        "current_inventory_unavailable",
+        "promotion_attribution_unavailable",
+        "replenishment_inputs_unavailable"
+      ],
+      "scope_reason": "promotion_attribution_unavailable",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2232,
+      "completion_tokens": 429,
+      "total_tokens": 2661
+    },
+    "timing_ms": 8547.0,
+    "estimated_cost_usd": null,
+    "request_id": "7baa47f5-e54c-4eeb-b956-58c3c76e7b83",
+    "question": "哪些 SKU 现在库存不足？上次发优惠券带来的额外销量能不能用来算下个月的补货量？",
+    "created_at": "2026-11-23T06:40:20.048304+00:00"
+  },
+  "history_matches": true
+}

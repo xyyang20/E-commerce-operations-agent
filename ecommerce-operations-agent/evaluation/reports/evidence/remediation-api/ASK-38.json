@@ -1,0 +1,239 @@
+{
+  "case_id": "ASK-38",
+  "question": "2018 年 7 月，各收货州从下单到送达用了多少天？列出中位数、90 分位数和有效订单数。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 27 rows for the requested analysis.",
+    "table": [
+      {
+        "state": "AC",
+        "valid_orders": 4,
+        "median_days": 13.681649305555556,
+        "p90_days": 15.99409837962963
+      },
+      {
+        "state": "AL",
+        "valid_orders": 22,
+        "median_days": 21.01916087962963,
+        "p90_days": 29.12708217592593
+      },
+      {
+        "state": "AM",
+        "valid_orders": 18,
+        "median_days": 22.284791666666667,
+        "p90_days": 30.026351851851857
+      },
+      {
+        "state": "AP",
+        "valid_orders": 6,
+        "median_days": 31.311105324074077,
+        "p90_days": 37.55493055555556
+      },
+      {
+        "state": "BA",
+        "valid_orders": 245,
+        "median_days": 12.14366898148148,
+        "p90_days": 21.369766203703705
+      },
+      {
+        "state": "CE",
+        "valid_orders": 84,
+        "median_days": 11.87519097222222,
+        "p90_days": 18.76170601851852
+      },
+      {
+        "state": "DF",
+        "valid_orders": 165,
+        "median_days": 7.90806712962963,
+        "p90_days": 13.755118055555556
+      },
+      {
+        "state": "ES",
+        "valid_orders": 122,
+        "median_days": 11.037280092592592,
+        "p90_days": 20.698240740740744
+      },
+      {
+        "state": "GO",
+        "valid_orders": 112,
+        "median_days": 10.93849537037037,
+        "p90_days": 19.73327893518519
+      },
+      {
+        "state": "MA",
+        "valid_orders": 39,
+        "median_days": 16.64759259259259,
+        "p90_days": 26.544180555555556
+      },
+      {
+        "state": "MG",
+        "valid_orders": 644,
+        "median_days": 7.148703703703704,
+        "p90_days": 13.915263888888894
+      },
+      {
+        "state": "MS",
+        "valid_orders": 49,
+        "median_days": 10.051805555555555,
+        "p90_days": 18.511497685185187
+      },
+      {
+        "state": "MT",
+        "valid_orders": 47,
+        "median_days": 11.521967592592592,
+        "p90_days": 19.16305787037037
+      },
+      {
+        "state": "PA",
+        "valid_orders": 57,
+        "median_days": 14.400381944444444,
+        "p90_days": 21.51194212962963
+      },
+      {
+        "state": "PB",
+        "valid_orders": 51,
+        "median_days": 13.407523148148147,
+        "p90_days": 22.036921296296295
+      },
+      {
+        "state": "PE",
+        "valid_orders": 136,
+        "median_days": 11.153715277777778,
+        "p90_days": 19.757413194444446
+      },
+      {
+        "state": "PI",
+        "valid_orders": 32,
+        "median_days": 14.075827546296296,
+        "p90_days": 23.098820601851852
+      },
+      {
+        "state": "PR",
+        "valid_orders": 314,
+        "median_days": 7.374739583333334,
+        "p90_days": 14.124599537037037
+      },
+      {
+        "state": "RJ",
+        "valid_orders": 696,
+        "median_days": 8.062951388888889,
+        "p90_days": 16.591591435185187
+      },
+      {
+        "state": "RN",
+        "valid_orders": 29,
+        "median_days": 12.0746875,
+        "p90_days": 18.710743055555554
+      },
+      {
+        "state": "RO",
+        "valid_orders": 16,
+        "median_days": 12.657002314814815,
+        "p90_days": 18.72167824074074
+      },
+      {
+        "state": "RR",
+        "valid_orders": 5,
+        "median_days": 11.103229166666667,
+        "p90_days": 31.639391203703703
+      },
+      {
+        "state": "RS",
+        "valid_orders": 308,
+        "median_days": 9.30771412037037,
+        "p90_days": 15.803438657407419
+      },
+      {
+        "state": "SC",
+        "valid_orders": 195,
+        "median_days": 8.286180555555555,
+        "p90_days": 14.344055555555556
+      },
+      {
+        "state": "SE",
+        "valid_orders": 26,
+        "median_days": 13.536678240740741,
+        "p90_days": 22.936614583333334
+      },
+      {
+        "state": "SP",
+        "valid_orders": 2712,
+        "median_days": 5.787100694444444,
+        "p90_days": 11.214773148148149
+      },
+      {
+        "state": "TO",
+        "valid_orders": 22,
+        "median_days": 13.366215277777778,
+        "p90_days": 22.859075231481484
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH durations AS (\n        SELECT coalesce(customer_state, 'unknown') AS state, epoch(order_delivered_customer_date - order_purchase_timestamp) / 86400.0 AS days\n        FROM orders LEFT JOIN customers USING (customer_id)\n        WHERE order_status = 'delivered' AND order_delivered_customer_date >= order_purchase_timestamp\n          AND order_purchase_timestamp >= DATE '2018-07-01' AND order_purchase_timestamp < DATE '2018-08-01'\n    )\n    SELECT state, count(*) AS valid_orders, median(days) AS median_days, quantile_cont(days, 0.9) AS p90_days\n    FROM durations GROUP BY state ORDER BY state) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "delivery_duration",
+        "duration": "elapsed",
+        "percentile_method": "continuous"
+      },
+      "metric_ids": [],
+      "grain": "customer destination state",
+      "row_count": 27,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Days use elapsed time and P90 uses the continuous method.",
+        "The denominator is delivered orders with purchase and actual delivery timestamps in chronological order."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 29976.11,
+      "sql_ms": 386.08,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "dad58481bcbfedbbffa239c40992388e",
+          "outcome": "ok",
+          "elapsed_ms": 29976.11
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "delivery_duration"
+      },
+      "units": {
+        "median_days": "days",
+        "p90_days": "days",
+        "valid_orders": "orders"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2241,
+      "completion_tokens": 1716,
+      "total_tokens": 3957
+    },
+    "timing_ms": 30407.0,
+    "estimated_cost_usd": null,
+    "request_id": "04b0a864-9290-4fb0-9705-17203f67ec34",
+    "question": "2018 年 7 月，各收货州从下单到送达用了多少天？列出中位数、90 分位数和有效订单数。",
+    "created_at": "2026-11-23T05:33:10.479814+00:00"
+  },
+  "history_matches": true
+}

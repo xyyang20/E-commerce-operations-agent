@@ -1,0 +1,216 @@
+{
+  "case_id": "ASK-52",
+  "question": "2018 年 7 月，在 `health_beauty`、`watches_gifts`、`housewares`、`bed_bath_table` 和 `sports_leisure` 这 5 个品类中，各品类卖得最好的 3 个商品是什么？按已交付件数排名，列出品类、商品 ID 和销量。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 15 rows for the requested analysis.",
+    "table": [
+      {
+        "product_id": "703d742887bb9267f89b675608ba7aa0",
+        "category": "bed_bath_table",
+        "units": 17,
+        "category_units": 617,
+        "share": 0.027552674230145867,
+        "rank": 1
+      },
+      {
+        "product_id": "fbce4c4cb307679d89a3bf3d3bb353b9",
+        "category": "bed_bath_table",
+        "units": 15,
+        "category_units": 617,
+        "share": 0.024311183144246355,
+        "rank": 2
+      },
+      {
+        "product_id": "bd6e6fce9ada76ea2db0f1912e8e478f",
+        "category": "bed_bath_table",
+        "units": 14,
+        "category_units": 617,
+        "share": 0.022690437601296597,
+        "rank": 3
+      },
+      {
+        "product_id": "19c91ef95d509ea33eda93495c4d3481",
+        "category": "health_beauty",
+        "units": 31,
+        "category_units": 770,
+        "share": 0.04025974025974026,
+        "rank": 1
+      },
+      {
+        "product_id": "3fbc0ef745950c7932d5f2a446189725",
+        "category": "health_beauty",
+        "units": 27,
+        "category_units": 770,
+        "share": 0.03506493506493506,
+        "rank": 2
+      },
+      {
+        "product_id": "e0cf79767c5b016251fe139915c59a26",
+        "category": "health_beauty",
+        "units": 18,
+        "category_units": 770,
+        "share": 0.023376623376623377,
+        "rank": 3
+      },
+      {
+        "product_id": "32e18e89237933ebdaaebd78a27e7fa1",
+        "category": "housewares",
+        "units": 13,
+        "category_units": 564,
+        "share": 0.02304964539007092,
+        "rank": 1
+      },
+      {
+        "product_id": "928e52a9ad53a294fdcc91bcf59d1751",
+        "category": "housewares",
+        "units": 12,
+        "category_units": 564,
+        "share": 0.02127659574468085,
+        "rank": 2
+      },
+      {
+        "product_id": "5a3320037d5922a7708647c81ecc1f15",
+        "category": "housewares",
+        "units": 6,
+        "category_units": 564,
+        "share": 0.010638297872340425,
+        "rank": 3
+      },
+      {
+        "product_id": "054515fd15bc1a2029f10de97ffa9120",
+        "category": "sports_leisure",
+        "units": 18,
+        "category_units": 460,
+        "share": 0.0391304347826087,
+        "rank": 1
+      },
+      {
+        "product_id": "0bbdc963004d9b2fd3427ee3c5ae3608",
+        "category": "sports_leisure",
+        "units": 8,
+        "category_units": 460,
+        "share": 0.017391304347826087,
+        "rank": 2
+      },
+      {
+        "product_id": "cec09725da5ed01471d9a505e7389d37",
+        "category": "sports_leisure",
+        "units": 7,
+        "category_units": 460,
+        "share": 0.015217391304347827,
+        "rank": 3
+      },
+      {
+        "product_id": "d285360f29ac7fd97640bf0baef03de0",
+        "category": "watches_gifts",
+        "units": 45,
+        "category_units": 521,
+        "share": 0.08637236084452975,
+        "rank": 1
+      },
+      {
+        "product_id": "a92930c327948861c015c919a0bcb4a8",
+        "category": "watches_gifts",
+        "units": 39,
+        "category_units": 521,
+        "share": 0.07485604606525911,
+        "rank": 2
+      },
+      {
+        "product_id": "64b4f32393cbf55be791078e7a2adca0",
+        "category": "watches_gifts",
+        "units": 24,
+        "category_units": 521,
+        "share": 0.046065259117082535,
+        "rank": 3
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH item_lines AS (\n        SELECT product_id, category, count(*) OVER (PARTITION BY category) AS category_units FROM category_sales WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01' AND category IN ('health_beauty', 'watches_gifts', 'housewares', 'bed_bath_table', 'sports_leisure')\n    ), totals AS (\n        SELECT product_id, category, count(*) AS units, max(category_units) AS category_units\n        FROM item_lines JOIN products AS known USING (product_id)\n        GROUP BY product_id, category\n    ), ranked AS (\n        SELECT *, units / nullif(category_units, 0) AS share,\n               row_number() OVER (PARTITION BY category ORDER BY units DESC, product_id) AS rank\n        FROM totals\n    )\n    SELECT * FROM ranked WHERE rank <= 3 ORDER BY category, rank) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "item_unit_rank",
+        "limit": 3,
+        "entity": "product",
+        "categories": [
+          "health_beauty",
+          "watches_gifts",
+          "housewares",
+          "bed_bath_table",
+          "sports_leisure"
+        ],
+        "per_category": true
+      },
+      "metric_ids": [],
+      "grain": "product and category",
+      "row_count": 15,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Counts delivered item lines. Shares use all matching category lines before ranking."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 8754.9,
+      "sql_ms": 400.79,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "780dc908b8fab5b78cd3affa41594063",
+          "outcome": "ok",
+          "elapsed_ms": 8754.9
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "item_unit_rank",
+        "arguments": {
+          "entity": "product",
+          "per_category": true,
+          "limit": 3,
+          "categories": [
+            "health_beauty",
+            "watches_gifts",
+            "housewares",
+            "bed_bath_table",
+            "sports_leisure"
+          ]
+        }
+      },
+      "units": {
+        "units": "units",
+        "category_units": "units",
+        "share": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2287,
+      "completion_tokens": 440,
+      "total_tokens": 2727
+    },
+    "timing_ms": 9187.0,
+    "estimated_cost_usd": null,
+    "request_id": "43a8551a-aa4d-4387-9443-c259dfc3215a",
+    "question": "2018 年 7 月，在 `health_beauty`、`watches_gifts`、`housewares`、`bed_bath_table` 和 `sports_leisure` 这 5 个品类中，各品类卖得最好的 3 个商品是什么？按已交付件数排名，列出品类、商品 ID 和销量。",
+    "created_at": "2026-11-23T05:33:42.957287+00:00"
+  },
+  "history_matches": true
+}

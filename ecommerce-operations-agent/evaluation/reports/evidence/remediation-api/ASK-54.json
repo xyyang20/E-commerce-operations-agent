@@ -1,0 +1,69 @@
+{
+  "case_id": "ASK-54",
+  "question": "最近哪个商品卖得最好？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "clarification_required",
+    "mode": "model",
+    "answer": "What purchase date range should I use? Should I rank by delivered units, item revenue, or another metric?",
+    "table": [],
+    "chart": null,
+    "evidence": {
+      "sql": null,
+      "filters": {
+        "start": null,
+        "end": null
+      },
+      "metric_ids": [],
+      "grain": null,
+      "row_count": 0,
+      "truncated": false,
+      "generated_sql": false,
+      "sql_success": false,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 8405.71,
+      "sql_ms": null,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "2337067b184d1d33e96d2fd49365bc13",
+          "outcome": "ok",
+          "elapsed_ms": 8405.71
+        }
+      ],
+      "plan": {
+        "intent": "clarification_required",
+        "reasons": [
+          "ambiguous_period",
+          "ambiguous_ranking_metric"
+        ]
+      },
+      "clarification_reasons": [
+        "ambiguous_period",
+        "ambiguous_ranking_metric"
+      ],
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2215,
+      "completion_tokens": 271,
+      "total_tokens": 2486
+    },
+    "timing_ms": 8453.0,
+    "estimated_cost_usd": null,
+    "request_id": "668a689f-651d-44e6-978f-8724f41ca578",
+    "question": "最近哪个商品卖得最好？",
+    "created_at": "2026-11-23T05:33:51.425233+00:00"
+  },
+  "history_matches": true
+}

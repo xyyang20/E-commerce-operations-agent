@@ -1,0 +1,126 @@
+{
+  "case_id": "ASK-17",
+  "question": "2018 年哪个收货州的已交付订单最多？给我看前 5 名和各州占全平台的比例。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 5 rows for the requested analysis.",
+    "table": [
+      {
+        "state": "SP",
+        "order_count": 23335,
+        "share": 0.44209309815660347
+      },
+      {
+        "state": "RJ",
+        "order_count": 6342,
+        "share": 0.12015232177026694
+      },
+      {
+        "state": "MG",
+        "order_count": 6079,
+        "share": 0.11516965689710702
+      },
+      {
+        "state": "RS",
+        "order_count": 2737,
+        "share": 0.05185381656972889
+      },
+      {
+        "state": "PR",
+        "order_count": 2711,
+        "share": 0.05136123373055719
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "x": "state",
+      "y": "order_count"
+    },
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT *, order_count / nullif(sum(order_count) OVER (), 0) AS share FROM (SELECT facts.state AS state, count(DISTINCT facts.order_id) AS order_count FROM order_summary AS facts WHERE purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2019-01-01' AND status = 'delivered' GROUP BY ALL) AS market ORDER BY order_count DESC, state LIMIT 5) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "sales_metrics",
+        "metrics": [
+          "order_count"
+        ],
+        "dimension": "state",
+        "limit": 5,
+        "include_share": true,
+        "status": "delivered"
+      },
+      "metric_ids": [
+        "order_count"
+      ],
+      "grain": "state",
+      "row_count": 5,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 16478.56,
+      "sql_ms": 410.91,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "97a17145c47fd54f9c009b07d7e0fc69",
+          "outcome": "ok",
+          "elapsed_ms": 16478.56
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "year": 2018,
+        "operation": "sales_metrics",
+        "arguments": {
+          "metrics": [
+            "order_count"
+          ],
+          "dimension": "state",
+          "limit": 5,
+          "include_share": true
+        }
+      },
+      "units": {
+        "order_count": "orders",
+        "share": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {
+        "order_count": "Distinct delivered orders by purchase date."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2234,
+      "completion_tokens": 831,
+      "total_tokens": 3065
+    },
+    "charts": [
+      {
+        "type": "bar",
+        "x": "state",
+        "y": "order_count",
+        "unit": "orders"
+      }
+    ],
+    "timing_ms": 16921.0,
+    "estimated_cost_usd": null,
+    "request_id": "e676dce3-962e-44c8-ad9c-c5246db667ae",
+    "question": "2018 年哪个收货州的已交付订单最多？给我看前 5 名和各州占全平台的比例。",
+    "created_at": "2026-11-23T06:37:59.407374+00:00"
+  },
+  "history_matches": true
+}

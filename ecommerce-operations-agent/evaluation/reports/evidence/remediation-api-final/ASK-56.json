@@ -1,0 +1,71 @@
+{
+  "case_id": "ASK-56",
+  "question": "2018 年 7 月各品类从商品浏览到支付的转化率、退款率和净利润率分别是多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "clarification_required",
+    "mode": "model",
+    "answer": "View-to-payment conversion needs product view events and a way to link them to payments. Refund rates need attributable refund records and a defined denominator. Net margin needs product costs, expenses, and adjustments to net revenue.",
+    "table": [],
+    "chart": null,
+    "evidence": {
+      "sql": null,
+      "filters": {
+        "start": null,
+        "end": null
+      },
+      "metric_ids": [],
+      "grain": null,
+      "row_count": 0,
+      "truncated": false,
+      "generated_sql": false,
+      "sql_success": false,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 6629.42,
+      "sql_ms": null,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "b08be175ddc90cfd3edd4c33d0e77747",
+          "outcome": "ok",
+          "elapsed_ms": 6629.42
+        }
+      ],
+      "plan": {
+        "intent": "clarification_required",
+        "reasons": [
+          "view_conversion_unavailable",
+          "refunds_unavailable",
+          "margin_unavailable"
+        ]
+      },
+      "clarification_reasons": [
+        "view_conversion_unavailable",
+        "refunds_unavailable",
+        "margin_unavailable"
+      ],
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2233,
+      "completion_tokens": 336,
+      "total_tokens": 2569
+    },
+    "timing_ms": 6719.0,
+    "estimated_cost_usd": null,
+    "request_id": "908c0482-396d-48e9-b6c0-2f285cac3490",
+    "question": "2018 年 7 月各品类从商品浏览到支付的转化率、退款率和净利润率分别是多少？",
+    "created_at": "2026-11-23T06:40:15.591069+00:00"
+  },
+  "history_matches": true
+}

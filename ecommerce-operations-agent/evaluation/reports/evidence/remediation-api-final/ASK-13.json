@@ -1,0 +1,268 @@
+{
+  "case_id": "ASK-13",
+  "question": "2018 年 7 月，哪些品类超过一半的成交额来自同一个卖家？列出品类、头部卖家 ID 和成交额占比。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 27 rows for the requested analysis.",
+    "table": [
+      {
+        "category": "diapers_and_hygiene",
+        "seller_id": "218d46b86c1881d022bce9c68a7d4b15",
+        "seller_revenue": 121.0,
+        "category_revenue": 121.0,
+        "share": 1.0
+      },
+      {
+        "category": "dvds_blu_ray",
+        "seller_id": "ba143b05f0110f0dc71ad71b4466ce92",
+        "seller_revenue": 83.99,
+        "category_revenue": 83.99,
+        "share": 1.0
+      },
+      {
+        "category": "fashion_underwear_beach",
+        "seller_id": "a6fe7de3d16f6149ffe280349a8535a0",
+        "seller_revenue": 109.8,
+        "category_revenue": 109.8,
+        "share": 1.0
+      },
+      {
+        "category": "furniture_mattress_and_upholstery",
+        "seller_id": "0be8ff43f22e456b4e0371b2245e4d01",
+        "seller_revenue": 129.9,
+        "category_revenue": 129.9,
+        "share": 1.0
+      },
+      {
+        "category": "home_comfort_2",
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "seller_revenue": 38.7,
+        "category_revenue": 38.7,
+        "share": 1.0
+      },
+      {
+        "category": "pc_gamer",
+        "seller_id": "1961c3e1272bfeceb05d0b78b5bbfdaf",
+        "seller_revenue": 438.0,
+        "category_revenue": 438.0,
+        "share": 1.0
+      },
+      {
+        "category": "books_imported",
+        "seller_id": "7c5b05cbdb5542049f38d90d7815b97d",
+        "seller_revenue": 332.84,
+        "category_revenue": 357.79,
+        "share": 0.9302663573604627
+      },
+      {
+        "category": "art",
+        "seller_id": "c31eff8334d6b3047ed34bebd4d62c36",
+        "seller_revenue": 1709.82,
+        "category_revenue": 1843.2,
+        "share": 0.92763671875
+      },
+      {
+        "category": "music",
+        "seller_id": "17e34d8224d27a541263c4c64b11a56b",
+        "seller_revenue": 763.5,
+        "category_revenue": 849.3,
+        "share": 0.8989756269869305
+      },
+      {
+        "category": "home_appliances",
+        "seller_id": "d91fb3b7d041e83b64a00a3edfb37e4f",
+        "seller_revenue": 4180.57,
+        "category_revenue": 5173.03,
+        "share": 0.8081472560568951
+      },
+      {
+        "category": "portateis_cozinha_e_preparadores_de_alimentos",
+        "seller_id": "ed8cb7b190ceb6067227478e48cf8dde",
+        "seller_revenue": 137.13,
+        "category_revenue": 172.03,
+        "share": 0.7971284078358426
+      },
+      {
+        "category": "fashion_shoes",
+        "seller_id": "048c2757535328e0d7dac690ad3c0aae",
+        "seller_revenue": 630.39,
+        "category_revenue": 820.19,
+        "share": 0.768590204708665
+      },
+      {
+        "category": "fixed_telephony",
+        "seller_id": "b37c4c02bda3161a7546a4e6d222d5b2",
+        "seller_revenue": 7160.0,
+        "category_revenue": 9319.39,
+        "share": 0.7682906284638802
+      },
+      {
+        "category": "books_general_interest",
+        "seller_id": "527801b552d0077ffd170872eb49683b",
+        "seller_revenue": 3099.3,
+        "category_revenue": 4077.45,
+        "share": 0.7601074200787258
+      },
+      {
+        "category": "costruction_tools_tools",
+        "seller_id": "2a167ca73899c85001a837d8fb4962f6",
+        "seller_revenue": 4097.0,
+        "category_revenue": 5501.2,
+        "share": 0.7447466007416564
+      },
+      {
+        "category": "small_appliances_home_oven_and_coffee",
+        "seller_id": "f62d7bb4a613ec758a03342d46b580b2",
+        "seller_revenue": 3180.0,
+        "category_revenue": 4699.67,
+        "share": 0.676643253675258
+      },
+      {
+        "category": "industry_commerce_and_business",
+        "seller_id": "eeb6de78f79159600292e314a77cbd18",
+        "seller_revenue": 3089.0,
+        "category_revenue": 4697.21,
+        "share": 0.6576244196022746
+      },
+      {
+        "category": "home_appliances_2",
+        "seller_id": "8fb791022c1fc8909664f48ab7dc636d",
+        "seller_revenue": 8119.95,
+        "category_revenue": 12597.32,
+        "share": 0.6445775768179264
+      },
+      {
+        "category": "flowers",
+        "seller_id": "d7f1cfc638473be93baedbfd02208016",
+        "seller_revenue": 30.0,
+        "category_revenue": 47.99,
+        "share": 0.625130235465722
+      },
+      {
+        "category": "party_supplies",
+        "seller_id": "6bbcb8924baf70b7fe2fe2097e8cd407",
+        "seller_revenue": 35.0,
+        "category_revenue": 57.5,
+        "share": 0.6086956521739131
+      },
+      {
+        "category": "computers",
+        "seller_id": "80ceebb4ee9b31afb6c6a916a574a1e2",
+        "seller_revenue": 6729.0,
+        "category_revenue": 11239.0,
+        "share": 0.5987187472195035
+      },
+      {
+        "category": "arts_and_craftmanship",
+        "seller_id": "55f7a3319d80f7fdf078b8f03e6725fe",
+        "seller_revenue": 388.47,
+        "category_revenue": 654.57,
+        "share": 0.5934735780741556
+      },
+      {
+        "category": "cine_photo",
+        "seller_id": "ce69a8021d18961dd2a40269b7c2c293",
+        "seller_revenue": 675.99,
+        "category_revenue": 1178.54,
+        "share": 0.5735825682624264
+      },
+      {
+        "category": "books_technical",
+        "seller_id": "ba143b05f0110f0dc71ad71b4466ce92",
+        "seller_revenue": 1135.26,
+        "category_revenue": 1994.93,
+        "share": 0.5690725990385628
+      },
+      {
+        "category": "christmas_supplies",
+        "seller_id": "b9a03475e6447e631b6799ec8274800f",
+        "seller_revenue": 280.0,
+        "category_revenue": 509.56,
+        "share": 0.5494936808226706
+      },
+      {
+        "category": "office_furniture",
+        "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+        "seller_revenue": 7165.0,
+        "category_revenue": 13225.28,
+        "share": 0.5417654673473832
+      },
+      {
+        "category": "market_place",
+        "seller_id": "aafe36600ce604f205b86b5084d3d767",
+        "seller_revenue": 95.8,
+        "category_revenue": 186.78,
+        "share": 0.5129028803940464
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH seller_sales AS (\n        SELECT category, seller_id, sum(item_revenue) AS seller_revenue\n        FROM category_sales WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01'\n        GROUP BY category, seller_id\n    ), category_sums AS (\n        SELECT category, sum(seller_revenue) AS category_revenue\n        FROM seller_sales GROUP BY category\n    ), shares AS (\n        SELECT category, seller_id, seller_revenue, category_revenue,\n               seller_revenue / nullif(category_revenue, 0) AS share,\n               row_number() OVER (PARTITION BY category ORDER BY seller_revenue DESC, seller_id) AS rank\n        FROM seller_sales JOIN category_sums USING (category)\n        JOIN sellers USING (seller_id)\n    )\n    SELECT category, seller_id, seller_revenue, category_revenue, share\n    FROM shares WHERE rank = 1 AND seller_revenue > category_revenue * 0.5\n    ORDER BY share DESC, category) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "category_seller_concentration",
+        "minimum_share": 0.5,
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "category and leading seller",
+      "row_count": 27,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "The category denominator includes the full delivered item revenue, including items without a known seller."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 8686.46,
+      "sql_ms": 347.08,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "a7a4c9532b3adf8261b508fd751bca52",
+          "outcome": "ok",
+          "elapsed_ms": 8686.46
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "category_seller_concentration",
+        "arguments": {
+          "minimum_share": 0.5
+        }
+      },
+      "units": {
+        "seller_revenue": "BRL",
+        "category_revenue": "BRL",
+        "share": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2240,
+      "completion_tokens": 420,
+      "total_tokens": 2660
+    },
+    "timing_ms": 9125.0,
+    "estimated_cost_usd": null,
+    "request_id": "556ee438-77ec-4a56-8d34-47dc2ad99784",
+    "question": "2018 年 7 月，哪些品类超过一半的成交额来自同一个卖家？列出品类、头部卖家 ID 和成交额占比。",
+    "created_at": "2026-11-23T06:37:35.720489+00:00"
+  },
+  "history_matches": true
+}

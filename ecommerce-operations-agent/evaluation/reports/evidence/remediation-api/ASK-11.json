@@ -1,0 +1,200 @@
+{
+  "case_id": "ASK-11",
+  "question": "2018 年 7 月有哪些品类比 6 月销量上涨、成交额却下降？列出两个月各自的销量、成交额和件均成交价。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 8 rows for the requested analysis.",
+    "table": [
+      {
+        "category": "air_conditioning",
+        "prior_units": 15,
+        "units": 17,
+        "prior_item_revenue": 3567.9,
+        "item_revenue": 2657.86,
+        "active_sellers": 9,
+        "unit_change": 2,
+        "revenue_change": -910.04,
+        "prior_unit_price": 237.86,
+        "unit_price": 156.34470588235294,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      },
+      {
+        "category": "auto",
+        "prior_units": 295,
+        "units": 341,
+        "prior_item_revenue": 44962.59,
+        "item_revenue": 43466.79,
+        "active_sellers": 112,
+        "unit_change": 46,
+        "revenue_change": -1495.8,
+        "prior_unit_price": 152.4155593220339,
+        "unit_price": 127.46859237536657,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      },
+      {
+        "category": "computers_accessories",
+        "prior_units": 401,
+        "units": 418,
+        "prior_item_revenue": 41806.37,
+        "item_revenue": 41063.31,
+        "active_sellers": 77,
+        "unit_change": 17,
+        "revenue_change": -743.06,
+        "prior_unit_price": 104.2552867830424,
+        "unit_price": 98.23758373205742,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      },
+      {
+        "category": "construction_tools_construction",
+        "prior_units": 113,
+        "units": 115,
+        "prior_item_revenue": 22947.72,
+        "item_revenue": 15237.47,
+        "active_sellers": 49,
+        "unit_change": 2,
+        "revenue_change": -7710.25,
+        "prior_unit_price": 203.07716814159292,
+        "unit_price": 132.4997391304348,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      },
+      {
+        "category": "furniture_bedroom",
+        "prior_units": 9,
+        "units": 10,
+        "prior_item_revenue": 1559.99,
+        "item_revenue": 1386.9,
+        "active_sellers": 5,
+        "unit_change": 1,
+        "revenue_change": -173.09,
+        "prior_unit_price": 173.3322222222222,
+        "unit_price": 138.69,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      },
+      {
+        "category": "home_appliances",
+        "prior_units": 65,
+        "units": 78,
+        "prior_item_revenue": 5830.38,
+        "item_revenue": 5173.03,
+        "active_sellers": 8,
+        "unit_change": 13,
+        "revenue_change": -657.35,
+        "prior_unit_price": 89.69815384615384,
+        "unit_price": 66.32089743589744,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      },
+      {
+        "category": "perfumery",
+        "prior_units": 186,
+        "units": 199,
+        "prior_item_revenue": 26963.93,
+        "item_revenue": 20645.97,
+        "active_sellers": 55,
+        "unit_change": 13,
+        "revenue_change": -6317.96,
+        "prior_unit_price": 144.96736559139785,
+        "unit_price": 103.74859296482413,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      },
+      {
+        "category": "signaling_and_security",
+        "prior_units": 27,
+        "units": 29,
+        "prior_item_revenue": 5863.18,
+        "item_revenue": 3785.19,
+        "active_sellers": 11,
+        "unit_change": 2,
+        "revenue_change": -2077.99,
+        "prior_unit_price": 217.1548148148148,
+        "unit_price": 130.52379310344827,
+        "prior_period_start": "2018-06-01",
+        "period_start": "2018-07-01"
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH category_totals AS (\n        SELECT category,\n               count(*) FILTER (WHERE purchased_at >= DATE '2018-06-01' AND purchased_at < DATE '2018-07-01') AS prior_units,\n               count(*) FILTER (WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01') AS units,\n               coalesce(sum(item_revenue) FILTER (WHERE purchased_at >= DATE '2018-06-01' AND purchased_at < DATE '2018-07-01'), 0) AS prior_item_revenue,\n               coalesce(sum(item_revenue) FILTER (WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01'), 0) AS item_revenue,\n               count(DISTINCT seller_id) FILTER (WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01') AS active_sellers\n        FROM category_sales WHERE (purchased_at >= DATE '2018-06-01' AND purchased_at < DATE '2018-07-01') OR (purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01')\n        GROUP BY category\n    ), changes AS (\n        SELECT *, units - prior_units AS unit_change,\n               item_revenue - prior_item_revenue AS revenue_change,\n               prior_item_revenue / nullif(prior_units, 0) AS prior_unit_price,\n               item_revenue / nullif(units, 0) AS unit_price\n        FROM category_totals\n    )\n    SELECT *, DATE '2018-06-01' AS prior_period_start, DATE '2018-07-01' AS period_start\n    FROM changes WHERE unit_change > 0 AND revenue_change < 0\n    ORDER BY category ) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-06-01",
+        "end": "2018-08-01",
+        "operation": "category_change",
+        "change": "units_up_revenue_down"
+      },
+      "metric_ids": [],
+      "grain": "category",
+      "row_count": 8,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Unit counts use delivered item lines; prices exclude freight. Active sellers are distinct in the current period."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 9254.04,
+      "sql_ms": 379.8,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "0df98d392f9e2ca3e842cf0301e72ad1",
+          "outcome": "ok",
+          "elapsed_ms": 9254.04
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-06-01",
+        "end": "2018-08-01",
+        "operation": "category_change",
+        "arguments": {
+          "change": "units_up_revenue_down"
+        }
+      },
+      "units": {
+        "item_revenue": "BRL",
+        "prior_item_revenue": "BRL",
+        "revenue_change": "BRL",
+        "unit_price": "BRL/unit",
+        "prior_unit_price": "BRL/unit",
+        "units": "units",
+        "prior_units": "units"
+      },
+      "comparison_periods": {
+        "prior_start": "2018-06-01",
+        "prior_end": "2018-07-01",
+        "current_start": "2018-07-01",
+        "current_end": "2018-08-01"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2244,
+      "completion_tokens": 460,
+      "total_tokens": 2704
+    },
+    "timing_ms": 9672.0,
+    "estimated_cost_usd": null,
+    "request_id": "fe6c601c-7527-4e88-b8b3-e596d9452f8f",
+    "question": "2018 年 7 月有哪些品类比 6 月销量上涨、成交额却下降？列出两个月各自的销量、成交额和件均成交价。",
+    "created_at": "2026-11-23T05:30:53.054357+00:00"
+  },
+  "history_matches": true
+}

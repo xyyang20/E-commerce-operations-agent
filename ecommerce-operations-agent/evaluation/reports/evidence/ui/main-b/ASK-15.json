@@ -1,0 +1,808 @@
+{
+    "id":  "ASK-15",
+    "original_input":  "假设现在是 2018 年 7 月底，只看 5 到 7 月的已交付销量，有哪些商品值得列入 8 月补货复核清单？给我看每个月的销量。",
+    "started_utc":  "2026-11-22T05:23:55.4677941+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "假设现在是 2018 年 7 月底，只看 5 到 7 月的已交付销量，有哪些商品值得列入 8 月补货复核清单？给我看每个月的销量。",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "For 2018-08 planning, product 53b36df67ebb7c41585e8d54d6772e08 (watches_gifts) moved from 114 to 9 to 11 units over 2018-05–2018-07. Its three-month median is 11 units. Hold the baseline and monitor weekly sales. For a small reorder test, check stock for 2ff995aead9c63a1f37a07b3664ead37 (2 → 8 → 21 units).",
+                     "table":  [
+                                   {
+                                       "product_id":  "53b36df67ebb7c41585e8d54d6772e08",
+                                       "category":  "watches_gifts",
+                                       "first_units":  114,
+                                       "middle_units":  9,
+                                       "latest_units":  11,
+                                       "planning_units":  11.0,
+                                       "next_action":  "Hold the baseline and monitor weekly sales",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "aca2eb7d00ea1a7b8ebd4e68314663af",
+                                       "category":  "furniture_decor",
+                                       "first_units":  90,
+                                       "middle_units":  2,
+                                       "latest_units":  2,
+                                       "planning_units":  2.0,
+                                       "next_action":  "Hold the baseline and monitor weekly sales",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "422879e10f46682990de24d770e7f83d",
+                                       "category":  "garden_tools",
+                                       "first_units":  56,
+                                       "middle_units":  12,
+                                       "latest_units":  6,
+                                       "planning_units":  12.0,
+                                       "next_action":  "Check availability before reducing orders",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "89b121bee266dcd25688a1ba72eefb61",
+                                       "category":  "computers_accessories",
+                                       "first_units":  46,
+                                       "middle_units":  0,
+                                       "latest_units":  0,
+                                       "planning_units":  0.0,
+                                       "next_action":  "Check whether the listing is still available",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "3dd2a17168ec895c781a9191c1e95ad7",
+                                       "category":  "computers_accessories",
+                                       "first_units":  51,
+                                       "middle_units":  27,
+                                       "latest_units":  13,
+                                       "planning_units":  27.0,
+                                       "next_action":  "Check availability before reducing orders",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "a92930c327948861c015c919a0bcb4a8",
+                                       "category":  "watches_gifts",
+                                       "first_units":  5,
+                                       "middle_units":  39,
+                                       "latest_units":  39,
+                                       "planning_units":  39.0,
+                                       "next_action":  "Hold the baseline and monitor weekly sales",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "173e9fe34bfe97f3a5e6dc57fe897b74",
+                                       "category":  "books_technical",
+                                       "first_units":  33,
+                                       "middle_units":  4,
+                                       "latest_units":  1,
+                                       "planning_units":  4.0,
+                                       "next_action":  "Check availability before reducing orders",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "e0d64dcfaa3b6db5c54ca298ae101d05",
+                                       "category":  "watches_gifts",
+                                       "first_units":  32,
+                                       "middle_units":  15,
+                                       "latest_units":  2,
+                                       "planning_units":  15.0,
+                                       "next_action":  "Check availability before reducing orders",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "a62e25e09e05e6faf31d90c6ec1aa3d1",
+                                       "category":  "watches_gifts",
+                                       "first_units":  37,
+                                       "middle_units":  28,
+                                       "latest_units":  8,
+                                       "planning_units":  28.0,
+                                       "next_action":  "Check availability before reducing orders",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "437c05a395e9e47f9762e677a7068ce7",
+                                       "category":  "health_beauty",
+                                       "first_units":  33,
+                                       "middle_units":  8,
+                                       "latest_units":  5,
+                                       "planning_units":  8.0,
+                                       "next_action":  "Check availability before reducing orders",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "d285360f29ac7fd97640bf0baef03de0",
+                                       "category":  "watches_gifts",
+                                       "first_units":  19,
+                                       "middle_units":  4,
+                                       "latest_units":  45,
+                                       "planning_units":  19.0,
+                                       "next_action":  "Hold the baseline and monitor weekly sales",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "e7cc48a9daff5436f63d3aad9426f28b",
+                                       "category":  "telephony",
+                                       "first_units":  0,
+                                       "middle_units":  0,
+                                       "latest_units":  25,
+                                       "planning_units":  0.0,
+                                       "next_action":  "Check the launch date and confirm demand before ordering",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "64b4f32393cbf55be791078e7a2adca0",
+                                       "category":  "watches_gifts",
+                                       "first_units":  0,
+                                       "middle_units":  0,
+                                       "latest_units":  24,
+                                       "planning_units":  0.0,
+                                       "next_action":  "Check the launch date and confirm demand before ordering",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "368c6c730842d78016ad823897a372db",
+                                       "category":  "garden_tools",
+                                       "first_units":  25,
+                                       "middle_units":  15,
+                                       "latest_units":  3,
+                                       "planning_units":  15.0,
+                                       "next_action":  "Check availability before reducing orders",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   },
+                                   {
+                                       "product_id":  "2ff995aead9c63a1f37a07b3664ead37",
+                                       "category":  "furniture_living_room",
+                                       "first_units":  2,
+                                       "middle_units":  8,
+                                       "latest_units":  21,
+                                       "planning_units":  8.0,
+                                       "next_action":  "Test a small reorder after checking stock",
+                                       "first_month":  "2018-05-01",
+                                       "middle_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01",
+                                       "planning_month":  "2018-08-01"
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-05-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272018-08-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous, f.month AS first\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 JOIN covered f ON f.month = c.month - INTERVAL \u00272 months\u0027\n    ORDER BY latest DESC LIMIT 1\n), items AS (\n    SELECT product_id, category, count(*) FILTER (WHERE purchased_at \u003c previous) AS first_units,\n           count(*) FILTER (WHERE purchased_at \u003e= previous AND purchased_at \u003c latest) AS middle_units,\n           count(*) FILTER (WHERE purchased_at \u003e= latest) AS latest_units\n    FROM category_sales CROSS JOIN window_months\n    WHERE product_id IS NOT NULL AND purchased_at \u003e= first AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY product_id, category HAVING count(*) \u003e= 10\n)\nSELECT product_id, category, first_units, middle_units, latest_units,\n       list_median([first_units, middle_units, latest_units]) AS planning_units,\n       CASE WHEN first_units = 0 AND middle_units = 0 THEN \u0027Check the launch date and confirm demand before ordering\u0027\n            WHEN middle_units = 0 AND latest_units = 0 THEN \u0027Check whether the listing is still available\u0027\n            WHEN first_units \u003c middle_units AND middle_units \u003c latest_units THEN \u0027Test a small reorder after checking stock\u0027\n            WHEN first_units \u003e middle_units AND middle_units \u003e latest_units THEN \u0027Check availability before reducing orders\u0027\n            ELSE \u0027Hold the baseline and monitor weekly sales\u0027 END AS next_action,\n       first AS first_month, previous AS middle_month, latest AS latest_month, (latest + INTERVAL \u00271 month\u0027)::DATE AS planning_month\nFROM items CROSS JOIN window_months\nORDER BY abs(latest_units - first_units) DESC, latest_units DESC, product_id LIMIT 15",
+                                      "filters":  {
+                                                      "start":  "2018-05-01",
+                                                      "end":  "2018-08-01"
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  15,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  true,
+                                      "warnings":  [
+                                                       "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                                                       "Three consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales."
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  10799.79,
+                                      "sql_ms":  202.36,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "skill",
+                                                   "skill_id":  "product-trend",
+                                                   "dimension":  "total",
+                                                   "start":  "2018-05-01",
+                                                   "end":  "2018-08-01",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "skill_id":  "product-trend",
+                                      "scope":  "Three consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales.",
+                                      "steps":  [
+                                                    "Build a three-month unit history per SKU, including zero-sales months.",
+                                                    "Classify consecutive gains, declines or a mixed pattern.",
+                                                    "Use the median unit count as a planning reference and verify inventory before ordering."
+                                                ],
+                                      "execution":  "local_skill",
+                                      "skill_version":  "1.1",
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1103,
+                                   "completion_tokens":  537,
+                                   "total_tokens":  1640
+                               },
+                     "timing_ms":  11078.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "272bb677-b7ef-46ab-94c0-921c29438827",
+                     "question":  "假设现在是 2018 年 7 月底，只看 5 到 7 月的已交付销量，有哪些商品值得列入 8 月补货复核清单？给我看每个月的销量。",
+                     "created_at":  "2026-11-22T05:24:06.726440+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\nLocal analysis skill\n11,078 ms"
+                          ],
+               "answer":  [
+                              "For 2018-08 planning, product 53b36df67ebb7c41585e8d54d6772e08 (watches_gifts) moved from 114 to 9 to 11 units over 2018-05–2018-07. Its three-month median is 11 units. Hold the baseline and monitor weekly sales. For a small reorder test, check stock for 2ff995aead9c63a1f37a07b3664ead37 (2 → 8 → 21 units)."
+                          ],
+               "notes":  [
+                             "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                             "Three consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales."
+                         ],
+               "chart":  [
+                             {
+                                 "kind":  "trend",
+                                 "unit":  "units sold",
+                                 "label":  "Units trend. Use the left and right arrow keys to explore each value.",
+                                 "ticks":  [
+                                               "0",
+                                               "40",
+                                               "80",
+                                               "120",
+                                               "2018-05",
+                                               "2018-06",
+                                               "2018-07"
+                                           ],
+                                 "points":  "40,23.450000000000017 423,153.825 806,151.34166666666667",
+                                 "bars":  [
+
+                                          ]
+                             }
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Product sales and planning data",
+                                  "head":  [
+                                               "",
+                                               "",
+                                               "",
+                                               "",
+                                               "",
+                                               "",
+                                               "",
+                                               "",
+                                               "",
+                                               "",
+                                               ""
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ],
+                                               [
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   "",
+                                                   ""
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\nLocal analysis skill\n11,078 ms\n\nFor 2018-08 planning, product 53b36df67ebb7c41585e8d54d6772e08 (watches_gifts) moved from 114 to 9 to 11 units over 2018-05–2018-07. Its three-month median is 11 units. Hold the baseline and monitor weekly sales. For a small reorder test, check stock for 2ff995aead9c63a1f37a07b3664ead37 (2 → 8 → 21 units).\n\nReading the result\nOnly whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.\nThree consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales.\nInspect a product\nProduct\nwatches gifts · 53b36df67ebb7c41585e8d54d6772e08\nfurniture decor · aca2eb7d00ea1a7b8ebd4e68314663af\ngarden tools · 422879e10f46682990de24d770e7f83d\ncomputers accessories · 89b121bee266dcd25688a1ba72eefb61\ncomputers accessories · 3dd2a17168ec895c781a9191c1e95ad7\nwatches gifts · a92930c327948861c015c919a0bcb4a8\nbooks technical · 173e9fe34bfe97f3a5e6dc57fe897b74\nwatches gifts · e0d64dcfaa3b6db5c54ca298ae101d05\nwatches gifts · a62e25e09e05e6faf31d90c6ec1aa3d1\nhealth beauty · 437c05a395e9e47f9762e677a7068ce7\nwatches gifts · d285360f29ac7fd97640bf0baef03de0\ntelephony · e7cc48a9daff5436f63d3aad9426f28b\nwatches gifts · 64b4f32393cbf55be791078e7a2adca0\ngarden tools · 368c6c730842d78016ad823897a372db\nfurniture living room · 2ff995aead9c63a1f37a07b3664ead37\nunits sold\n0\n40\n80\n120\n2018-05\n2018-06\n2018-07\nPlan for 2018-08\n\nHold the baseline and monitor weekly sales.\n\nThree-month median · 11 units\nView product data\nQuery evidence and SQL"
+           },
+    "trend_tooltips":  [
+                           "2018-05-01 · 114 units sold",
+                           "2018-06-01 · 9 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold",
+                           "2018-07-01 · 11 units sold"
+                       ],
+    "ui_table":  {
+                     "status":  [
+                                    "Success\nLive model\nLocal analysis skill\n11,078 ms"
+                                ],
+                     "answer":  [
+                                    "For 2018-08 planning, product 53b36df67ebb7c41585e8d54d6772e08 (watches_gifts) moved from 114 to 9 to 11 units over 2018-05–2018-07. Its three-month median is 11 units. Hold the baseline and monitor weekly sales. For a small reorder test, check stock for 2ff995aead9c63a1f37a07b3664ead37 (2 → 8 → 21 units)."
+                                ],
+                     "notes":  [
+                                   "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                                   "Three consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales."
+                               ],
+                     "chart":  [
+                                   {
+                                       "kind":  "trend",
+                                       "unit":  "units sold",
+                                       "label":  "Units trend. Use the left and right arrow keys to explore each value.",
+                                       "ticks":  [
+                                                     "0",
+                                                     "40",
+                                                     "80",
+                                                     "120",
+                                                     "2018-05",
+                                                     "2018-06",
+                                                     "2018-07"
+                                                 ],
+                                       "points":  "40,23.450000000000017 423,153.825 806,151.34166666666667",
+                                       "bars":  [
+
+                                                ]
+                                   }
+                               ],
+                     "tables":  [
+                                    {
+                                        "caption":  "Product sales and planning data",
+                                        "head":  [
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     "",
+                                                     ""
+                                                 ],
+                                        "rows":  [
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ],
+                                                     [
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         "",
+                                                         ""
+                                                     ]
+                                                 ]
+                                    }
+                                ],
+                     "visible":  "Analysis result\nExport result\nSuccess\nLive model\nLocal analysis skill\n11,078 ms\n\nFor 2018-08 planning, product 53b36df67ebb7c41585e8d54d6772e08 (watches_gifts) moved from 114 to 9 to 11 units over 2018-05–2018-07. Its three-month median is 11 units. Hold the baseline and monitor weekly sales. For a small reorder test, check stock for 2ff995aead9c63a1f37a07b3664ead37 (2 → 8 → 21 units).\n\nReading the result\nOnly whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.\nThree consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales.\nInspect a product\nProduct\nwatches gifts · 53b36df67ebb7c41585e8d54d6772e08\nfurniture decor · aca2eb7d00ea1a7b8ebd4e68314663af\ngarden tools · 422879e10f46682990de24d770e7f83d\ncomputers accessories · 89b121bee266dcd25688a1ba72eefb61\ncomputers accessories · 3dd2a17168ec895c781a9191c1e95ad7\nwatches gifts · a92930c327948861c015c919a0bcb4a8\nbooks technical · 173e9fe34bfe97f3a5e6dc57fe897b74\nwatches gifts · e0d64dcfaa3b6db5c54ca298ae101d05\nwatches gifts · a62e25e09e05e6faf31d90c6ec1aa3d1\nhealth beauty · 437c05a395e9e47f9762e677a7068ce7\nwatches gifts · d285360f29ac7fd97640bf0baef03de0\ntelephony · e7cc48a9daff5436f63d3aad9426f28b\nwatches gifts · 64b4f32393cbf55be791078e7a2adca0\ngarden tools · 368c6c730842d78016ad823897a372db\nfurniture living room · 2ff995aead9c63a1f37a07b3664ead37\nunits sold\n0\n40\n80\n120\n2018-05\n2018-06\n2018-07\n2018-07-01 · 11 units sold\nPlan for 2018-08\n\nHold the baseline and monitor weekly sales.\n\nThree-month median · 11 units\nView product data\nQuery evidence and SQL"
+                 },
+    "request_id":  "272bb677-b7ef-46ab-94c0-921c29438827",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  null,
+                        "details":  "View product data\nProduct sales and planning data\nProduct ID\tProduct category\tFirst units\tMiddle units\tLatest units\tPlanning units\tNext action\tFirst month\tMiddle month\tLatest month\tPlanning month\n53b36df67ebb7c41585e8d54d6772e08\twatches_gifts\t114\t9\t11\t11\tHold the baseline and monitor weekly sales\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\naca2eb7d00ea1a7b8ebd4e68314663af\tfurniture_decor\t90\t2\t2\t2\tHold the baseline and monitor weekly sales\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n422879e10f46682990de24d770e7f83d\tgarden_tools\t56\t12\t6\t12\tCheck availability before reducing orders\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n89b121bee266dcd25688a1ba72eefb61\tcomputers_accessories\t46\t0\t0\t0\tCheck whether the listing is still available\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n3dd2a17168ec895c781a9191c1e95ad7\tcomputers_accessories\t51\t27\t13\t27\tCheck availability before reducing orders\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\na92930c327948861c015c919a0bcb4a8\twatches_gifts\t5\t39\t39\t39\tHold the baseline and monitor weekly sales\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n173e9fe34bfe97f3a5e6dc57fe897b74\tbooks_technical\t33\t4\t1\t4\tCheck availability before reducing orders\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\ne0d64dcfaa3b6db5c54ca298ae101d05\twatches_gifts\t32\t15\t2\t15\tCheck availability before reducing orders\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\na62e25e09e05e6faf31d90c6ec1aa3d1\twatches_gifts\t37\t28\t8\t28\tCheck availability before reducing orders\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n437c05a395e9e47f9762e677a7068ce7\thealth_beauty\t33\t8\t5\t8\tCheck availability before reducing orders\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\nd285360f29ac7fd97640bf0baef03de0\twatches_gifts\t19\t4\t45\t19\tHold the baseline and monitor weekly sales\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\ne7cc48a9daff5436f63d3aad9426f28b\ttelephony\t0\t0\t25\t0\tCheck the launch date and confirm demand before ordering\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n64b4f32393cbf55be791078e7a2adca0\twatches_gifts\t0\t0\t24\t0\tCheck the launch date and confirm demand before ordering\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n368c6c730842d78016ad823897a372db\tgarden_tools\t25\t15\t3\t15\tCheck availability before reducing orders\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01\n2ff995aead9c63a1f37a07b3664ead37\tfurniture_living_room\t2\t8\t21\t8\tTest a small reorder after checking stock\t2018-05-01\t2018-06-01\t2018-07-01\t2018-08-01"
+                    },
+    "finished_utc":  "2026-11-22T05:24:07.0588323+00:00"
+}

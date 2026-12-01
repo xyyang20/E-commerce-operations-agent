@@ -1,0 +1,72 @@
+{
+  "case_id": "ASK-02",
+  "question": "商品总成交额是多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Item revenue is BRL 13,221,498.11.",
+    "table": [
+      {
+        "item_revenue": 13221498.11
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = 'delivered' HAVING COUNT(*) > 0) AS result LIMIT 1001",
+      "filters": {
+        "status": "delivered",
+        "start": null,
+        "end": null
+      },
+      "metric_ids": [
+        "item_revenue"
+      ],
+      "grain": "total",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 6252.16,
+      "sql_ms": 514.81,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "02d2b70b19f31aa9c74dd1cccec5e345",
+          "outcome": "ok",
+          "elapsed_ms": 6252.16
+        }
+      ],
+      "plan": {
+        "intent": "sales",
+        "metric": "item_revenue"
+      },
+      "currency": "BRL",
+      "metric_definitions": {
+        "item_revenue": "Sum of delivered item prices, excluding freight."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2214,
+      "completion_tokens": 99,
+      "total_tokens": 2313
+    },
+    "timing_ms": 6891.0,
+    "estimated_cost_usd": null,
+    "request_id": "63d4e04a-19a5-43dc-8994-73e154dbe862",
+    "question": "商品总成交额是多少？",
+    "created_at": "2026-11-23T05:30:31.721690+00:00"
+  },
+  "history_matches": true
+}

@@ -1,0 +1,105 @@
+{
+  "case_id": "ASK-36",
+  "question": "在全量订单里，按承诺送达的当天结束来判断迟到，延迟组和准时组的差评率各是多少？两组分别有多少笔有评分订单，相差多少个百分点？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "The late group’s negative review rate differs from the on-time group’s by +53.15 percentage points. This observational comparison cannot establish causation.",
+    "table": [
+      {
+        "group": "late",
+        "n": 6381,
+        "negative": 3983,
+        "rate": 0.6241968343519825
+      },
+      {
+        "group": "on_time",
+        "n": 89443,
+        "negative": 8289,
+        "rate": 0.09267354628087161
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT late_day AS late, count(*) AS n,\n       count(*) FILTER (WHERE review_score <= 2) AS negative\nFROM order_review_delivery WHERE TRUE GROUP BY 1 ORDER BY 1",
+      "filters": {
+        "start": null,
+        "end": null,
+        "status": "delivered"
+      },
+      "metric_ids": [
+        "negative_rate",
+        "risk_difference"
+      ],
+      "grain": "day",
+      "row_count": 2,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 12959.47,
+      "sql_ms": null,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "43061bf5c6c27dc07f65bfda5d14d37f",
+          "outcome": "ok",
+          "elapsed_ms": 12959.47
+        }
+      ],
+      "plan": {
+        "intent": "investigation",
+        "grain": "day"
+      },
+      "statistics_ms": 352.9,
+      "statistics": {
+        "risk_difference": 0.5315232880711108,
+        "ci95": [
+          0.5194155324660802,
+          0.543477946673163
+        ],
+        "p_value": 0.0,
+        "test": "pearson_chi2",
+        "exclusions": {
+          "total_orders": 99441,
+          "not_delivered": 2963,
+          "missing_delivery_time": 8,
+          "no_valid_review": 646,
+          "included_orders": 95824
+        },
+        "limitations": [
+          "Observational association only. Unmeasured differences between orders can affect both delivery and ratings.",
+          "Only delivered orders with a valid review and both delivery timestamps enter the comparison.",
+          "The p-value is below floating-point precision. Report p < 0.001."
+        ],
+        "exclusions_sql": "WITH scoped AS (\n    SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date,\n           order_purchase_timestamp AS purchased_at FROM orders WHERE TRUE\n), decisions AS (\n    SELECT CASE WHEN o.order_status IS DISTINCT FROM 'delivered' THEN 'not_delivered'\n        WHEN o.order_delivered_customer_date IS NULL OR o.order_estimated_delivery_date IS NULL THEN 'missing_delivery_time'\n        WHEN r.order_id IS NULL THEN 'no_valid_review' ELSE 'included_orders' END AS reason\n    FROM scoped o LEFT JOIN order_review_delivery r USING(order_id)\n)\nSELECT count(*) AS total_orders, count(*) FILTER (WHERE reason='not_delivered') AS not_delivered,\n    count(*) FILTER (WHERE reason='missing_delivery_time') AS missing_delivery_time,\n    count(*) FILTER (WHERE reason='no_valid_review') AS no_valid_review,\n    count(*) FILTER (WHERE reason='included_orders') AS included_orders FROM decisions"
+      },
+      "metric_definitions": {
+        "negative_rate": "Share scoring 1 or 2 among eligible delivered orders, using one review per order.",
+        "risk_difference": "Late minus on-time order-level negative review rate."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2245,
+      "completion_tokens": 711,
+      "total_tokens": 2956
+    },
+    "timing_ms": 13375.0,
+    "estimated_cost_usd": null,
+    "request_id": "42cedc5b-284c-4c7b-bd85-69e6454b7974",
+    "question": "在全量订单里，按承诺送达的当天结束来判断迟到，延迟组和准时组的差评率各是多少？两组分别有多少笔有评分订单，相差多少个百分点？",
+    "created_at": "2026-11-23T06:39:12.111584+00:00"
+  },
+  "history_matches": true
+}

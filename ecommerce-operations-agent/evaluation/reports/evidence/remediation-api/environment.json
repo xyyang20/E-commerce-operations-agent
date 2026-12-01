@@ -1,0 +1,10 @@
+{
+  "mode": {
+    "configured": true,
+    "model": "deepseek-v4-pro",
+    "mode": "model"
+  },
+  "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+  "transport": "api_only",
+  "workers": 4
+}

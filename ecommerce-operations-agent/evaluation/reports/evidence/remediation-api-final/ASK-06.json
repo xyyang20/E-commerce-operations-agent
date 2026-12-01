@@ -1,0 +1,158 @@
+{
+  "case_id": "ASK-06",
+  "question": "2018 年 1 月到 7 月，每月的商品成交额、已交付订单数和客单价分别是多少？按月份画趋势图。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 7 rows for the requested analysis.",
+    "table": [
+      {
+        "month": "2018-01-01",
+        "item_revenue": 924645.0,
+        "order_count": 7069,
+        "aov": 130.80280096194653
+      },
+      {
+        "month": "2018-02-01",
+        "item_revenue": 826437.13,
+        "order_count": 6555,
+        "aov": 126.0773653699466
+      },
+      {
+        "month": "2018-03-01",
+        "item_revenue": 953356.25,
+        "order_count": 7003,
+        "aov": 136.13540625446237
+      },
+      {
+        "month": "2018-04-01",
+        "item_revenue": 973534.09,
+        "order_count": 6798,
+        "aov": 143.2088982053545
+      },
+      {
+        "month": "2018-05-01",
+        "item_revenue": 977544.69,
+        "order_count": 6749,
+        "aov": 144.8428937620388
+      },
+      {
+        "month": "2018-06-01",
+        "item_revenue": 856077.86,
+        "order_count": 6099,
+        "aov": 140.36364322020003
+      },
+      {
+        "month": "2018-07-01",
+        "item_revenue": 867953.46,
+        "order_count": 6159,
+        "aov": 140.9244130540672
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT date_trunc('month', purchased_at)::DATE AS month, sum(item_revenue) AS item_revenue, count(DISTINCT facts.order_id) AS order_count, sum(item_revenue) / nullif(count(DISTINCT facts.order_id), 0) AS aov FROM order_summary AS facts WHERE purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2018-08-01' AND status = 'delivered' AND purchased_at IS NOT NULL GROUP BY ALL ORDER BY month) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2018-08-01",
+        "operation": "sales_metrics",
+        "metrics": [
+          "item_revenue",
+          "order_count",
+          "aov"
+        ],
+        "dimension": "month",
+        "include_share": false,
+        "status": "delivered"
+      },
+      "metric_ids": [
+        "item_revenue",
+        "order_count",
+        "aov"
+      ],
+      "grain": "month",
+      "row_count": 7,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 9208.08,
+      "sql_ms": 449.26,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "f69eeacf3e06e6918a7744cec3b00e13",
+          "outcome": "ok",
+          "elapsed_ms": 9208.08
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-01-01",
+        "end": "2018-08-01",
+        "operation": "sales_metrics",
+        "arguments": {
+          "metrics": [
+            "item_revenue",
+            "order_count",
+            "aov"
+          ],
+          "dimension": "month"
+        }
+      },
+      "units": {
+        "item_revenue": "BRL",
+        "order_count": "orders",
+        "aov": "BRL/order"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {
+        "item_revenue": "Sum of delivered item prices, excluding freight.",
+        "order_count": "Distinct delivered orders by purchase date.",
+        "aov": "Delivered item revenue divided by distinct delivered orders in the selected group."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2243,
+      "completion_tokens": 402,
+      "total_tokens": 2645
+    },
+    "charts": [
+      {
+        "type": "line",
+        "x": "month",
+        "y": "item_revenue",
+        "unit": "BRL"
+      },
+      {
+        "type": "line",
+        "x": "month",
+        "y": "order_count",
+        "unit": "orders"
+      },
+      {
+        "type": "line",
+        "x": "month",
+        "y": "aov",
+        "unit": "BRL/order"
+      }
+    ],
+    "timing_ms": 9719.0,
+    "estimated_cost_usd": null,
+    "request_id": "db2d355e-f01d-44ac-a1af-fd06760eae43",
+    "question": "2018 年 1 月到 7 月，每月的商品成交额、已交付订单数和客单价分别是多少？按月份画趋势图。",
+    "created_at": "2026-11-23T06:37:15.072343+00:00"
+  },
+  "history_matches": true
+}

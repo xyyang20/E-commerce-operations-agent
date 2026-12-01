@@ -1,0 +1,75 @@
+{
+  "case_id": "ASK-49",
+  "question": "2018 年收货地为 RJ 州的已交付订单商品成交额是多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Item revenue is BRL 874,934.14.",
+    "table": [
+      {
+        "item_revenue": 874934.14
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT SUM(item_revenue) AS item_revenue FROM order_summary WHERE status = 'delivered' AND purchased_at >= CAST('2018-01-01' AS DATE) AND purchased_at < CAST('2019-01-01' AS DATE) AND state = 'RJ' HAVING COUNT(*) > 0) AS result LIMIT 1001",
+      "filters": {
+        "status": "delivered",
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "state": "RJ"
+      },
+      "metric_ids": [
+        "item_revenue"
+      ],
+      "grain": "total",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 10560.72,
+      "sql_ms": 374.84,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "710827ab3b33e536ebd8fb10abc4f812",
+          "outcome": "ok",
+          "elapsed_ms": 10560.72
+        }
+      ],
+      "plan": {
+        "intent": "sales",
+        "metric": "item_revenue",
+        "year": 2018,
+        "state": "RJ"
+      },
+      "currency": "BRL",
+      "metric_definitions": {
+        "item_revenue": "Sum of delivered item prices, excluding freight."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2225,
+      "completion_tokens": 343,
+      "total_tokens": 2568
+    },
+    "timing_ms": 11015.0,
+    "estimated_cost_usd": null,
+    "request_id": "f30d0f35-115c-4ccb-9f44-1a54bac6811a",
+    "question": "2018 年收货地为 RJ 州的已交付订单商品成交额是多少？",
+    "created_at": "2026-11-23T06:39:58.251365+00:00"
+  },
+  "history_matches": true
+}

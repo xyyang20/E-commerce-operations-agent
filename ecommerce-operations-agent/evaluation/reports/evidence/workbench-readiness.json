@@ -1,0 +1,638 @@
+{
+  "sandbox": {
+    "ui_url": "http://127.0.0.1:18731/#ask",
+    "ui_http_status": 200,
+    "ui_html_bytes": 754,
+    "api_catalog_http_status": 200,
+    "api_config_http_status": 200,
+    "config": {
+      "configured": true,
+      "model": "deepseek-v4-pro",
+      "mode": "model"
+    },
+    "api_health_http_status": 200,
+    "health": {
+      "status": "ok",
+      "data_ready": true
+    },
+    "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+    "source": "olist",
+    "date_range": {
+      "start": "2016-09-04",
+      "end": "2018-10-17"
+    },
+    "warehouse_files": {
+      "orders": {
+        "filename": "olist_orders_dataset.csv",
+        "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "rows": 99441,
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "customer_id",
+            "type": "VARCHAR",
+            "description": "Order-level customer key."
+          },
+          {
+            "name": "order_status",
+            "type": "VARCHAR",
+            "description": "Recorded order status."
+          },
+          {
+            "name": "order_purchase_timestamp",
+            "type": "TIMESTAMP",
+            "description": "Order placement timestamp."
+          },
+          {
+            "name": "order_approved_at",
+            "type": "TIMESTAMP",
+            "description": "Payment approval timestamp."
+          },
+          {
+            "name": "order_delivered_carrier_date",
+            "type": "TIMESTAMP",
+            "description": "Carrier handover timestamp."
+          },
+          {
+            "name": "order_delivered_customer_date",
+            "type": "TIMESTAMP",
+            "description": "Customer delivery timestamp."
+          },
+          {
+            "name": "order_estimated_delivery_date",
+            "type": "TIMESTAMP",
+            "description": "Promised delivery timestamp."
+          }
+        ]
+      },
+      "order_items": {
+        "filename": "olist_order_items_dataset.csv",
+        "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "rows": 112650,
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "order_item_id",
+            "type": "INTEGER",
+            "description": "Item sequence within order."
+          },
+          {
+            "name": "product_id",
+            "type": "VARCHAR",
+            "description": "Product identifier."
+          },
+          {
+            "name": "seller_id",
+            "type": "VARCHAR",
+            "description": "Seller identifier."
+          },
+          {
+            "name": "shipping_limit_date",
+            "type": "TIMESTAMP",
+            "description": "Seller handover deadline."
+          },
+          {
+            "name": "price",
+            "type": "DECIMAL(18,2)",
+            "description": "Price of one item in BRL, excluding freight."
+          },
+          {
+            "name": "freight_value",
+            "type": "DECIMAL(18,2)",
+            "description": "Item freight in BRL."
+          }
+        ]
+      },
+      "order_payments": {
+        "filename": "olist_order_payments_dataset.csv",
+        "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+        "rows": 103886,
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "payment_sequential",
+            "type": "INTEGER",
+            "description": "Payment sequence within order."
+          },
+          {
+            "name": "payment_type",
+            "type": "VARCHAR",
+            "description": "Payment method."
+          },
+          {
+            "name": "payment_installments",
+            "type": "INTEGER",
+            "description": "Number of installments."
+          },
+          {
+            "name": "payment_value",
+            "type": "DECIMAL(18,2)",
+            "description": "Recorded payment amount in BRL."
+          }
+        ]
+      },
+      "order_reviews": {
+        "filename": "olist_order_reviews_dataset.csv",
+        "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "rows": 99224,
+        "columns": [
+          {
+            "name": "review_id",
+            "type": "VARCHAR",
+            "description": "Review identifier; repetitions are possible."
+          },
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "review_score",
+            "type": "INTEGER",
+            "description": "Integer rating from 1 to 5."
+          },
+          {
+            "name": "review_comment_title",
+            "type": "VARCHAR",
+            "description": "Optional written review title."
+          },
+          {
+            "name": "review_comment_message",
+            "type": "VARCHAR",
+            "description": "Optional written review."
+          },
+          {
+            "name": "review_creation_date",
+            "type": "TIMESTAMP",
+            "description": "Survey creation timestamp."
+          },
+          {
+            "name": "review_answer_timestamp",
+            "type": "TIMESTAMP",
+            "description": "Survey answer timestamp."
+          }
+        ]
+      },
+      "customers": {
+        "filename": "olist_customers_dataset.csv",
+        "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+        "rows": 99441,
+        "columns": [
+          {
+            "name": "customer_id",
+            "type": "VARCHAR",
+            "description": "Order-level customer key."
+          },
+          {
+            "name": "customer_unique_id",
+            "type": "VARCHAR",
+            "description": "Customer identifier across purchases."
+          },
+          {
+            "name": "customer_zip_code_prefix",
+            "type": "VARCHAR",
+            "description": "Customer postal-code prefix, stored as text."
+          },
+          {
+            "name": "customer_city",
+            "type": "VARCHAR",
+            "description": "Customer city."
+          },
+          {
+            "name": "customer_state",
+            "type": "VARCHAR",
+            "description": "Two-letter customer state."
+          }
+        ]
+      },
+      "products": {
+        "filename": "olist_products_dataset.csv",
+        "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+        "rows": 32951,
+        "columns": [
+          {
+            "name": "product_id",
+            "type": "VARCHAR",
+            "description": "Product identifier."
+          },
+          {
+            "name": "product_category_name",
+            "type": "VARCHAR",
+            "description": "Original product category."
+          },
+          {
+            "name": "product_name_lenght",
+            "type": "INTEGER",
+            "description": "Product title length in characters."
+          },
+          {
+            "name": "product_description_lenght",
+            "type": "INTEGER",
+            "description": "Product description length in characters."
+          },
+          {
+            "name": "product_photos_qty",
+            "type": "INTEGER",
+            "description": "Count of product photos."
+          },
+          {
+            "name": "product_weight_g",
+            "type": "INTEGER",
+            "description": "Product weight in grams."
+          },
+          {
+            "name": "product_length_cm",
+            "type": "INTEGER",
+            "description": "Product length in centimeters."
+          },
+          {
+            "name": "product_height_cm",
+            "type": "INTEGER",
+            "description": "Product height in centimeters."
+          },
+          {
+            "name": "product_width_cm",
+            "type": "INTEGER",
+            "description": "Product width in centimeters."
+          }
+        ]
+      },
+      "sellers": {
+        "filename": "olist_sellers_dataset.csv",
+        "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+        "rows": 3095,
+        "columns": [
+          {
+            "name": "seller_id",
+            "type": "VARCHAR",
+            "description": "Seller identifier."
+          },
+          {
+            "name": "seller_zip_code_prefix",
+            "type": "VARCHAR",
+            "description": "Seller postal-code prefix, stored as text."
+          },
+          {
+            "name": "seller_city",
+            "type": "VARCHAR",
+            "description": "Seller city."
+          },
+          {
+            "name": "seller_state",
+            "type": "VARCHAR",
+            "description": "Two-letter seller state."
+          }
+        ]
+      },
+      "category_translation": {
+        "filename": "product_category_name_translation.csv",
+        "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+        "rows": 71,
+        "columns": [
+          {
+            "name": "product_category_name",
+            "type": "VARCHAR",
+            "description": "Original product category."
+          },
+          {
+            "name": "product_category_name_english",
+            "type": "VARCHAR",
+            "description": "English category translation."
+          }
+        ]
+      }
+    },
+    "test_home": "runtime/acceptance-olist-v2",
+    "database_sha256": "0d83e856e255ff4c99bad4638d14027482ede29225eb35766d70922373f6cc5a"
+  },
+  "approved": {
+    "ui_url": "http://127.0.0.1:18732/#ask",
+    "ui_http_status": 200,
+    "ui_html_bytes": 754,
+    "api_catalog_http_status": 200,
+    "api_config_http_status": 200,
+    "config": {
+      "configured": true,
+      "model": "deepseek-v4-pro",
+      "mode": "model"
+    },
+    "api_health_http_status": 200,
+    "health": {
+      "status": "ok",
+      "data_ready": true
+    },
+    "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+    "source": "olist",
+    "date_range": {
+      "start": "2016-09-04",
+      "end": "2018-10-17"
+    },
+    "warehouse_files": {
+      "orders": {
+        "filename": "olist_orders_dataset.csv",
+        "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "rows": 99441,
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "customer_id",
+            "type": "VARCHAR",
+            "description": "Order-level customer key."
+          },
+          {
+            "name": "order_status",
+            "type": "VARCHAR",
+            "description": "Recorded order status."
+          },
+          {
+            "name": "order_purchase_timestamp",
+            "type": "TIMESTAMP",
+            "description": "Order placement timestamp."
+          },
+          {
+            "name": "order_approved_at",
+            "type": "TIMESTAMP",
+            "description": "Payment approval timestamp."
+          },
+          {
+            "name": "order_delivered_carrier_date",
+            "type": "TIMESTAMP",
+            "description": "Carrier handover timestamp."
+          },
+          {
+            "name": "order_delivered_customer_date",
+            "type": "TIMESTAMP",
+            "description": "Customer delivery timestamp."
+          },
+          {
+            "name": "order_estimated_delivery_date",
+            "type": "TIMESTAMP",
+            "description": "Promised delivery timestamp."
+          }
+        ]
+      },
+      "order_items": {
+        "filename": "olist_order_items_dataset.csv",
+        "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "rows": 112650,
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "order_item_id",
+            "type": "INTEGER",
+            "description": "Item sequence within order."
+          },
+          {
+            "name": "product_id",
+            "type": "VARCHAR",
+            "description": "Product identifier."
+          },
+          {
+            "name": "seller_id",
+            "type": "VARCHAR",
+            "description": "Seller identifier."
+          },
+          {
+            "name": "shipping_limit_date",
+            "type": "TIMESTAMP",
+            "description": "Seller handover deadline."
+          },
+          {
+            "name": "price",
+            "type": "DECIMAL(18,2)",
+            "description": "Price of one item in BRL, excluding freight."
+          },
+          {
+            "name": "freight_value",
+            "type": "DECIMAL(18,2)",
+            "description": "Item freight in BRL."
+          }
+        ]
+      },
+      "order_payments": {
+        "filename": "olist_order_payments_dataset.csv",
+        "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+        "rows": 103886,
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "payment_sequential",
+            "type": "INTEGER",
+            "description": "Payment sequence within order."
+          },
+          {
+            "name": "payment_type",
+            "type": "VARCHAR",
+            "description": "Payment method."
+          },
+          {
+            "name": "payment_installments",
+            "type": "INTEGER",
+            "description": "Number of installments."
+          },
+          {
+            "name": "payment_value",
+            "type": "DECIMAL(18,2)",
+            "description": "Recorded payment amount in BRL."
+          }
+        ]
+      },
+      "order_reviews": {
+        "filename": "olist_order_reviews_dataset.csv",
+        "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "rows": 99224,
+        "columns": [
+          {
+            "name": "review_id",
+            "type": "VARCHAR",
+            "description": "Review identifier; repetitions are possible."
+          },
+          {
+            "name": "order_id",
+            "type": "VARCHAR",
+            "description": "Order identifier."
+          },
+          {
+            "name": "review_score",
+            "type": "INTEGER",
+            "description": "Integer rating from 1 to 5."
+          },
+          {
+            "name": "review_comment_title",
+            "type": "VARCHAR",
+            "description": "Optional written review title."
+          },
+          {
+            "name": "review_comment_message",
+            "type": "VARCHAR",
+            "description": "Optional written review."
+          },
+          {
+            "name": "review_creation_date",
+            "type": "TIMESTAMP",
+            "description": "Survey creation timestamp."
+          },
+          {
+            "name": "review_answer_timestamp",
+            "type": "TIMESTAMP",
+            "description": "Survey answer timestamp."
+          }
+        ]
+      },
+      "customers": {
+        "filename": "olist_customers_dataset.csv",
+        "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+        "rows": 99441,
+        "columns": [
+          {
+            "name": "customer_id",
+            "type": "VARCHAR",
+            "description": "Order-level customer key."
+          },
+          {
+            "name": "customer_unique_id",
+            "type": "VARCHAR",
+            "description": "Customer identifier across purchases."
+          },
+          {
+            "name": "customer_zip_code_prefix",
+            "type": "VARCHAR",
+            "description": "Customer postal-code prefix, stored as text."
+          },
+          {
+            "name": "customer_city",
+            "type": "VARCHAR",
+            "description": "Customer city."
+          },
+          {
+            "name": "customer_state",
+            "type": "VARCHAR",
+            "description": "Two-letter customer state."
+          }
+        ]
+      },
+      "products": {
+        "filename": "olist_products_dataset.csv",
+        "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+        "rows": 32951,
+        "columns": [
+          {
+            "name": "product_id",
+            "type": "VARCHAR",
+            "description": "Product identifier."
+          },
+          {
+            "name": "product_category_name",
+            "type": "VARCHAR",
+            "description": "Original product category."
+          },
+          {
+            "name": "product_name_lenght",
+            "type": "INTEGER",
+            "description": "Product title length in characters."
+          },
+          {
+            "name": "product_description_lenght",
+            "type": "INTEGER",
+            "description": "Product description length in characters."
+          },
+          {
+            "name": "product_photos_qty",
+            "type": "INTEGER",
+            "description": "Count of product photos."
+          },
+          {
+            "name": "product_weight_g",
+            "type": "INTEGER",
+            "description": "Product weight in grams."
+          },
+          {
+            "name": "product_length_cm",
+            "type": "INTEGER",
+            "description": "Product length in centimeters."
+          },
+          {
+            "name": "product_height_cm",
+            "type": "INTEGER",
+            "description": "Product height in centimeters."
+          },
+          {
+            "name": "product_width_cm",
+            "type": "INTEGER",
+            "description": "Product width in centimeters."
+          }
+        ]
+      },
+      "sellers": {
+        "filename": "olist_sellers_dataset.csv",
+        "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+        "rows": 3095,
+        "columns": [
+          {
+            "name": "seller_id",
+            "type": "VARCHAR",
+            "description": "Seller identifier."
+          },
+          {
+            "name": "seller_zip_code_prefix",
+            "type": "VARCHAR",
+            "description": "Seller postal-code prefix, stored as text."
+          },
+          {
+            "name": "seller_city",
+            "type": "VARCHAR",
+            "description": "Seller city."
+          },
+          {
+            "name": "seller_state",
+            "type": "VARCHAR",
+            "description": "Two-letter seller state."
+          }
+        ]
+      },
+      "category_translation": {
+        "filename": "product_category_name_translation.csv",
+        "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+        "rows": 71,
+        "columns": [
+          {
+            "name": "product_category_name",
+            "type": "VARCHAR",
+            "description": "Original product category."
+          },
+          {
+            "name": "product_category_name_english",
+            "type": "VARCHAR",
+            "description": "English category translation."
+          }
+        ]
+      }
+    },
+    "test_home": "runtime/acceptance-olist-v2-live",
+    "database_sha256": "0d83e856e255ff4c99bad4638d14027482ede29225eb35766d70922373f6cc5a"
+  }
+}

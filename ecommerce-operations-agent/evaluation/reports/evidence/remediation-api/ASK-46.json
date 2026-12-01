@@ -1,0 +1,88 @@
+{
+  "case_id": "ASK-46",
+  "question": "2018 年一共取消了多少笔订单？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 1 rows for the requested analysis.",
+    "table": [
+      {
+        "total_orders": 54011,
+        "delivered_orders": 52783,
+        "canceled_orders": 334,
+        "cancel_rate": 0.006183925496658088,
+        "first_observed": "2018-01-01",
+        "last_observed": "2018-10-17"
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT count(*) AS total_orders,\n        count(*) FILTER (WHERE status = 'delivered') AS delivered_orders,\n        count(*) FILTER (WHERE status = 'canceled') AS canceled_orders,\n        canceled_orders / nullif(total_orders, 0) AS cancel_rate,\n        min(purchased_at)::DATE AS first_observed, max(purchased_at)::DATE AS last_observed\n        FROM order_summary WHERE purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2019-01-01') AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "order_status",
+        "dimension": "total",
+        "status": "all"
+      },
+      "metric_ids": [],
+      "grain": "total",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Cancellation rate divides recorded canceled orders by all recorded orders in each purchase period. First and last observed purchases help identify partial or sparse months."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 8903.26,
+      "sql_ms": 451.92,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "a894d97f4c4508456545d3a157b21a66",
+          "outcome": "ok",
+          "elapsed_ms": 8903.26
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "order_status",
+        "arguments": {
+          "dimension": "total"
+        }
+      },
+      "units": {
+        "total_orders": "orders",
+        "delivered_orders": "orders",
+        "canceled_orders": "orders",
+        "cancel_rate": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2218,
+      "completion_tokens": 432,
+      "total_tokens": 2650
+    },
+    "timing_ms": 9406.0,
+    "estimated_cost_usd": null,
+    "request_id": "205f9936-43c3-466e-9f25-c238b8d46951",
+    "question": "2018 年一共取消了多少笔订单？",
+    "created_at": "2026-11-23T05:33:19.892060+00:00"
+  },
+  "history_matches": true
+}

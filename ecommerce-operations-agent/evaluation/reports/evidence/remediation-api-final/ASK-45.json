@@ -1,0 +1,128 @@
+{
+  "case_id": "ASK-45",
+  "question": "找一笔同时有多件商品和多条支付记录的已交付订单，给我看订单 ID、商品明细、支付明细和订单汇总。商品额、运费和实付额各是多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 5 rows for the requested analysis.",
+    "table": [
+      {
+        "order_id": "03ecec245220b63fd7f68c1737ba99ba",
+        "record_type": "total",
+        "sequence": null,
+        "product_id": null,
+        "payment_type": null,
+        "installments": null,
+        "item_revenue": 298.9,
+        "freight_total": 76.83,
+        "payment_total": 375.73
+      },
+      {
+        "order_id": "03ecec245220b63fd7f68c1737ba99ba",
+        "record_type": "item",
+        "sequence": 1,
+        "product_id": "d8cabd83757ecf48a7d2628dee9135c1",
+        "payment_type": null,
+        "installments": null,
+        "item_revenue": 189.0,
+        "freight_total": 58.78,
+        "payment_total": null
+      },
+      {
+        "order_id": "03ecec245220b63fd7f68c1737ba99ba",
+        "record_type": "item",
+        "sequence": 2,
+        "product_id": "059ca09d32720d9adce3ae12e181339d",
+        "payment_type": null,
+        "installments": null,
+        "item_revenue": 109.9,
+        "freight_total": 18.05,
+        "payment_total": null
+      },
+      {
+        "order_id": "03ecec245220b63fd7f68c1737ba99ba",
+        "record_type": "payment",
+        "sequence": 1,
+        "product_id": null,
+        "payment_type": "credit_card",
+        "installments": 2,
+        "item_revenue": null,
+        "freight_total": null,
+        "payment_total": 319.34
+      },
+      {
+        "order_id": "03ecec245220b63fd7f68c1737ba99ba",
+        "record_type": "payment",
+        "sequence": 2,
+        "product_id": null,
+        "payment_type": "voucher",
+        "installments": 1,
+        "item_revenue": null,
+        "freight_total": null,
+        "payment_total": 56.39
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH eligible_items AS (\n        SELECT order_id, sum(price) AS item_revenue, sum(freight_value) AS freight_total\n        FROM order_items GROUP BY order_id HAVING count(*) >= 2\n    ), eligible_payments AS (\n        SELECT order_id, sum(payment_value) AS payment_total\n        FROM order_payments GROUP BY order_id HAVING count(*) >= 2\n    ), selected AS (\n        SELECT order_id, item_revenue, freight_total, payment_total\n        FROM orders JOIN eligible_items USING (order_id) JOIN eligible_payments USING (order_id)\n        WHERE order_status = 'delivered' AND TRUE\n        ORDER BY order_id LIMIT 1\n    ), records AS (\n        SELECT order_id, 'total' AS record_type, 0 AS ordering, NULL::INTEGER AS sequence,\n               NULL::VARCHAR AS product_id, NULL::VARCHAR AS payment_type, NULL::INTEGER AS installments,\n               item_revenue, freight_total, payment_total\n        FROM selected\n        UNION ALL\n        SELECT order_id, 'item', 1, order_item_id, product_id, NULL, NULL, price, freight_value, NULL\n        FROM order_items SEMI JOIN selected USING (order_id)\n        UNION ALL\n        SELECT order_id, 'payment', 2, payment_sequential, NULL, payment_type, payment_installments,\n               NULL, NULL, payment_value\n        FROM order_payments SEMI JOIN selected USING (order_id)\n    )\n    SELECT * EXCLUDE (ordering) FROM records ORDER BY ordering, sequence) AS result LIMIT 1001",
+      "filters": {
+        "start": null,
+        "end": null,
+        "operation": "order_reconciliation",
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "one order; item and payment sequences separately",
+      "row_count": 5,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "The chosen delivered order has multiple item lines and payment records. Each subtotal is independently aggregated at its source grain."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 13523.16,
+      "sql_ms": 367.68,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "f68c49fffbd800677ec64abee898c10a",
+          "outcome": "ok",
+          "elapsed_ms": 13523.16
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "operation": "order_reconciliation"
+      },
+      "units": {
+        "item_revenue": "BRL",
+        "freight_total": "BRL",
+        "payment_total": "BRL"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2247,
+      "completion_tokens": 520,
+      "total_tokens": 2767
+    },
+    "timing_ms": 14000.0,
+    "estimated_cost_usd": null,
+    "request_id": "885146ac-2b73-4383-8cd1-2e3b0fc5dbbc",
+    "question": "找一笔同时有多件商品和多条支付记录的已交付订单，给我看订单 ID、商品明细、支付明细和订单汇总。商品额、运费和实付额各是多少？",
+    "created_at": "2026-11-23T06:39:47.218182+00:00"
+  },
+  "history_matches": true
+}

@@ -1,0 +1,120 @@
+{
+  "case_id": "ASK-29",
+  "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 5 到 7 月，每月的商品成交额和已交付订单数是多少？2018 年 7 月比 6 月分别增长了多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 3 rows for the requested analysis.",
+    "table": [
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "month": "2018-05-01",
+        "item_revenue": 175.61,
+        "orders": 9,
+        "units": 9,
+        "prior_item_revenue": null,
+        "prior_orders": null,
+        "revenue_change": null,
+        "order_change": null,
+        "revenue_growth": null,
+        "order_growth": null
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "month": "2018-06-01",
+        "item_revenue": 617.94,
+        "orders": 15,
+        "units": 16,
+        "prior_item_revenue": 175.61,
+        "prior_orders": 9,
+        "revenue_change": 442.33,
+        "order_change": 6,
+        "revenue_growth": 2.518820112749843,
+        "order_growth": 0.6666666666666666
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "month": "2018-07-01",
+        "item_revenue": 896.06,
+        "orders": 24,
+        "units": 24,
+        "prior_item_revenue": 617.94,
+        "prior_orders": 15,
+        "revenue_change": 278.12,
+        "order_change": 9,
+        "revenue_growth": 0.45007605916432014,
+        "order_growth": 0.6
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH calendar AS (\n            SELECT month::DATE AS month\n            FROM generate_series(DATE '2018-05-01', DATE '2018-08-01' - INTERVAL '1 month',\n                                 INTERVAL '1 month') AS months(month)\n        ), sales AS (\n            SELECT date_trunc('month', purchased_at)::DATE AS month, sum(item_revenue) AS item_revenue,\n                   count(DISTINCT order_id) AS orders, count(*) AS units\n            FROM category_sales WHERE seller_id = '5656537e588803a555b8eb41f07a944b' AND purchased_at >= DATE '2018-05-01' AND purchased_at < DATE '2018-08-01'\n            GROUP BY month\n        ), series AS (\n            SELECT month, coalesce(item_revenue, 0) AS item_revenue,\n                   coalesce(orders, 0) AS orders, coalesce(units, 0) AS units\n            FROM calendar LEFT JOIN sales USING (month)\n        ), previous AS (\n            SELECT *, lag(item_revenue) OVER (ORDER BY month) AS prior_item_revenue,\n                   lag(orders) OVER (ORDER BY month) AS prior_orders FROM series\n        )\n        SELECT '5656537e588803a555b8eb41f07a944b' AS seller_id, *,\n               item_revenue - prior_item_revenue AS revenue_change, orders - prior_orders AS order_change,\n               revenue_change / nullif(prior_item_revenue, 0) AS revenue_growth,\n               order_change / nullif(prior_orders, 0) AS order_growth\n        FROM previous ORDER BY month) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-05-01",
+        "end": "2018-08-01",
+        "operation": "seller_growth",
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "minimum_orders": 5,
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "seller and purchase month",
+      "row_count": 3,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Counts are distinct delivered orders for this seller in each month. Growth ratios have the preceding month as denominator."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 9191.49,
+      "sql_ms": 402.0,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "79c80b58feba5ca5b9ff6c7cf3f16355",
+          "outcome": "ok",
+          "elapsed_ms": 9191.49
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-05-01",
+        "end": "2018-08-01",
+        "operation": "seller_growth",
+        "arguments": {
+          "seller_id": "5656537e588803a555b8eb41f07a944b"
+        }
+      },
+      "units": {
+        "item_revenue": "BRL",
+        "revenue_change": "BRL",
+        "revenue_growth": "fraction",
+        "order_growth": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2273,
+      "completion_tokens": 479,
+      "total_tokens": 2752
+    },
+    "timing_ms": 9672.0,
+    "estimated_cost_usd": null,
+    "request_id": "76916a2d-ea04-484c-9bbd-860c4b6165ed",
+    "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 5 到 7 月，每月的商品成交额和已交付订单数是多少？2018 年 7 月比 6 月分别增长了多少？",
+    "created_at": "2026-11-23T06:38:38.704706+00:00"
+  },
+  "history_matches": true
+}

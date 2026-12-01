@@ -1,0 +1,128 @@
+{
+  "case_id": "ASK-31",
+  "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月成交额最高的 5 个商品是什么？它们合计占该卖家当月商品成交额的多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 5 rows for the requested analysis.",
+    "table": [
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "16cc7a098d176187b6d8e9519fa81585",
+        "rank": 1,
+        "item_revenue": 119.78,
+        "seller_revenue": 896.06,
+        "top_revenue": 407.23,
+        "top_share": 0.4544673347766891
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "4bf69d3613878eefeaff2e9ab865e468",
+        "rank": 2,
+        "item_revenue": 77.78,
+        "seller_revenue": 896.06,
+        "top_revenue": 407.23,
+        "top_share": 0.4544673347766891
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "afe91b92e9fcb77e66f33901b67c5cf5",
+        "rank": 3,
+        "item_revenue": 74.89,
+        "seller_revenue": 896.06,
+        "top_revenue": 407.23,
+        "top_share": 0.4544673347766891
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "386cb36cffc83f379c65f1329bd66508",
+        "rank": 4,
+        "item_revenue": 69.89,
+        "seller_revenue": 896.06,
+        "top_revenue": 407.23,
+        "top_share": 0.4544673347766891
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "product_id": "a87fad1596f3e388977b694287a228b3",
+        "rank": 5,
+        "item_revenue": 64.89,
+        "seller_revenue": 896.06,
+        "top_revenue": 407.23,
+        "top_share": 0.4544673347766891
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH product_sales AS (\n        SELECT product_id, sum(item_revenue) AS item_revenue FROM category_sales\n        WHERE seller_id = '5656537e588803a555b8eb41f07a944b' AND purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01'\n        GROUP BY product_id\n    ), seller_totals AS (\n        SELECT sum(item_revenue) AS seller_revenue FROM product_sales\n    ), top_products AS (\n        SELECT *, row_number() OVER (ORDER BY item_revenue DESC, product_id) AS rank\n        FROM product_sales JOIN products USING (product_id) ORDER BY rank LIMIT 5\n    )\n    SELECT '5656537e588803a555b8eb41f07a944b' AS seller_id, product_id, rank, item_revenue, seller_revenue,\n           sum(item_revenue) OVER () AS top_revenue, top_revenue / nullif(seller_revenue, 0) AS top_share\n    FROM top_products CROSS JOIN seller_totals ORDER BY rank) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "seller_product_mix",
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "mode": "top",
+        "limit": 5
+      },
+      "metric_ids": [],
+      "grain": "seller and product",
+      "row_count": 5,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Top product revenue is divided by all delivered item revenue for the seller."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 11841.61,
+      "sql_ms": 369.99,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "3c97a0836cba446fbe8b31534e4cafb0",
+          "outcome": "ok",
+          "elapsed_ms": 11841.61
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "seller_product_mix",
+        "arguments": {
+          "seller_id": "5656537e588803a555b8eb41f07a944b",
+          "mode": "top",
+          "limit": 5
+        }
+      },
+      "units": {
+        "item_revenue": "BRL",
+        "seller_revenue": "BRL",
+        "top_revenue": "BRL",
+        "top_share": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2260,
+      "completion_tokens": 724,
+      "total_tokens": 2984
+    },
+    "timing_ms": 12250.0,
+    "estimated_cost_usd": null,
+    "request_id": "62a9dca7-588c-407d-aec8-97cf8f73e059",
+    "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月成交额最高的 5 个商品是什么？它们合计占该卖家当月商品成交额的多少？",
+    "created_at": "2026-11-23T05:32:21.379823+00:00"
+  },
+  "history_matches": true
+}

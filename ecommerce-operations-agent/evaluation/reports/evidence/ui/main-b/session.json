@@ -1,0 +1,14 @@
+{
+    "url":  "http://127.0.0.1:18732/#ask",
+    "config":  {
+                   "configured":  true,
+                   "model":  "deepseek-v4-pro",
+                   "mode":  "model"
+               },
+    "browser":  "page",
+    "browser_user_agent":  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "case_file_sha256":  "998C364FB08D683BB37E98140AE67A6E46B93CE35E98E323F3F4DF6C909B4BAF",
+    "source_question_file_sha256":  "89B167D15BD589EC42C2800BD84842ABDBC04091CA4D473A6D187929898319FB",
+    "first":  15,
+    "last":  28
+}

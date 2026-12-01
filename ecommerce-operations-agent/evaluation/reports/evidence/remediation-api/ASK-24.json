@@ -1,0 +1,239 @@
+{
+  "case_id": "ASK-24",
+  "question": "2018 年 5 到 7 月，哪些卖家的成交额连续两个月上涨，而且每月至少有 5 笔已交付订单？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 16 rows for the requested analysis.",
+    "table": [
+      {
+        "seller_id": "138dbe45fc62f1e244378131a6801526",
+        "months_with_growth": 2,
+        "month_1_revenue": 189.4,
+        "month_1_orders": 13,
+        "month_2_revenue": 259.8,
+        "month_2_orders": 12,
+        "month_3_revenue": 422.36,
+        "month_3_orders": 14
+      },
+      {
+        "seller_id": "289cdb325fb7e7f891c38608bf9e0962",
+        "months_with_growth": 2,
+        "month_1_revenue": 1361.5,
+        "month_1_orders": 12,
+        "month_2_revenue": 1811.29,
+        "month_2_orders": 15,
+        "month_3_revenue": 3588.56,
+        "month_3_orders": 27
+      },
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "months_with_growth": 2,
+        "month_1_revenue": 175.61,
+        "month_1_orders": 9,
+        "month_2_revenue": 617.94,
+        "month_2_orders": 15,
+        "month_3_revenue": 896.06,
+        "month_3_orders": 24
+      },
+      {
+        "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+        "months_with_growth": 2,
+        "month_1_revenue": 6616.0,
+        "month_1_orders": 99,
+        "month_2_revenue": 11369.0,
+        "month_2_orders": 160,
+        "month_3_revenue": 13237.0,
+        "month_3_orders": 196
+      },
+      {
+        "seller_id": "688756f717c462a206ad854c5027a64a",
+        "months_with_growth": 2,
+        "month_1_revenue": 1334.98,
+        "month_1_orders": 17,
+        "month_2_revenue": 1366.68,
+        "month_2_orders": 17,
+        "month_3_revenue": 1841.66,
+        "month_3_orders": 22
+      },
+      {
+        "seller_id": "70c27847eca8195c983ed7e798c56743",
+        "months_with_growth": 2,
+        "month_1_revenue": 1191.23,
+        "month_1_orders": 7,
+        "month_2_revenue": 2525.31,
+        "month_2_orders": 18,
+        "month_3_revenue": 2867.67,
+        "month_3_orders": 15
+      },
+      {
+        "seller_id": "8160255418d5aaa7dbdc9f4c64ebda44",
+        "months_with_growth": 2,
+        "month_1_revenue": 3176.9,
+        "month_1_orders": 29,
+        "month_2_revenue": 3183.9,
+        "month_2_orders": 30,
+        "month_3_revenue": 3380.69,
+        "month_3_orders": 31
+      },
+      {
+        "seller_id": "88460e8ebdecbfecb5f9601833981930",
+        "months_with_growth": 2,
+        "month_1_revenue": 3089.9,
+        "month_1_orders": 24,
+        "month_2_revenue": 3536.6,
+        "month_2_orders": 30,
+        "month_3_revenue": 3678.8,
+        "month_3_orders": 39
+      },
+      {
+        "seller_id": "951e8cef368f09bb3f3d03c00ca4702c",
+        "months_with_growth": 2,
+        "month_1_revenue": 739.87,
+        "month_1_orders": 13,
+        "month_2_revenue": 788.87,
+        "month_2_orders": 13,
+        "month_3_revenue": 1444.78,
+        "month_3_orders": 19
+      },
+      {
+        "seller_id": "9f505651f4a6abe901a56cdc21508025",
+        "months_with_growth": 2,
+        "month_1_revenue": 2115.52,
+        "month_1_orders": 45,
+        "month_2_revenue": 3497.54,
+        "month_2_orders": 51,
+        "month_3_revenue": 4834.55,
+        "month_3_orders": 62
+      },
+      {
+        "seller_id": "b561927807645834b59ef0d16ba55a24",
+        "months_with_growth": 2,
+        "month_1_revenue": 481.7,
+        "month_1_orders": 9,
+        "month_2_revenue": 644.8,
+        "month_2_orders": 14,
+        "month_3_revenue": 691.6,
+        "month_3_orders": 15
+      },
+      {
+        "seller_id": "d2374cbcbb3ca4ab1086534108cc3ab7",
+        "months_with_growth": 2,
+        "month_1_revenue": 656.3,
+        "month_1_orders": 17,
+        "month_2_revenue": 1197.6,
+        "month_2_orders": 27,
+        "month_3_revenue": 1373.3,
+        "month_3_orders": 33
+      },
+      {
+        "seller_id": "d91fb3b7d041e83b64a00a3edfb37e4f",
+        "months_with_growth": 2,
+        "month_1_revenue": 2775.27,
+        "month_1_orders": 42,
+        "month_2_revenue": 3274.21,
+        "month_2_orders": 46,
+        "month_3_revenue": 4487.34,
+        "month_3_orders": 71
+      },
+      {
+        "seller_id": "d9a84e1403de8da0c3aa531d6d108ba6",
+        "months_with_growth": 2,
+        "month_1_revenue": 154.8,
+        "month_1_orders": 6,
+        "month_2_revenue": 171.3,
+        "month_2_orders": 7,
+        "month_3_revenue": 187.0,
+        "month_3_orders": 9
+      },
+      {
+        "seller_id": "dd7ddc04e1b6c2c614352b383efe2d36",
+        "months_with_growth": 2,
+        "month_1_revenue": 291.28,
+        "month_1_orders": 9,
+        "month_2_revenue": 385.1,
+        "month_2_orders": 9,
+        "month_3_revenue": 825.39,
+        "month_3_orders": 12
+      },
+      {
+        "seller_id": "dee656f0f566ed1aa85bd137c943f08f",
+        "months_with_growth": 2,
+        "month_1_revenue": 701.72,
+        "month_1_orders": 8,
+        "month_2_revenue": 963.35,
+        "month_2_orders": 14,
+        "month_3_revenue": 963.57,
+        "month_3_orders": 8
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH sales AS (\n        SELECT seller_id, date_trunc('month', purchased_at)::DATE AS month,\n               sum(item_revenue) AS item_revenue, count(DISTINCT order_id) AS orders\n        FROM category_sales JOIN sellers USING (seller_id)\n        WHERE purchased_at >= DATE '2018-05-01' AND purchased_at < DATE '2018-08-01' GROUP BY seller_id, month\n    ), compared AS (\n        SELECT *, lag(item_revenue) OVER (PARTITION BY seller_id ORDER BY month) AS prior_revenue\n        FROM sales\n    )\n    SELECT seller_id, count(*) FILTER (WHERE item_revenue > prior_revenue) AS months_with_growth,\n           max(item_revenue) FILTER (WHERE month = date_add(DATE '2018-05-01', INTERVAL '0 month')::DATE) AS month_1_revenue,\n               max(orders) FILTER (WHERE month = date_add(DATE '2018-05-01', INTERVAL '0 month')::DATE) AS month_1_orders,\n               max(item_revenue) FILTER (WHERE month = date_add(DATE '2018-05-01', INTERVAL '1 month')::DATE) AS month_2_revenue,\n               max(orders) FILTER (WHERE month = date_add(DATE '2018-05-01', INTERVAL '1 month')::DATE) AS month_2_orders,\n               max(item_revenue) FILTER (WHERE month = date_add(DATE '2018-05-01', INTERVAL '2 month')::DATE) AS month_3_revenue,\n               max(orders) FILTER (WHERE month = date_add(DATE '2018-05-01', INTERVAL '2 month')::DATE) AS month_3_orders\n    FROM compared GROUP BY seller_id\n    HAVING count(*) = 3 AND min(orders) >= 5\n       AND months_with_growth = 2\n    ORDER BY seller_id ) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-05-01",
+        "end": "2018-08-01",
+        "operation": "seller_growth",
+        "minimum_orders": 5
+      },
+      "metric_ids": [],
+      "grain": "seller",
+      "row_count": 16,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Month 1 is 2018-05; subsequent columns follow in calendar order.",
+        "Requires at least 5 distinct delivered orders each month and growth at every step."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 13438.08,
+      "sql_ms": 387.59,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "69f7bee39379bec4aef59eefc33c67e2",
+          "outcome": "ok",
+          "elapsed_ms": 13438.08
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-05-01",
+        "end": "2018-08-01",
+        "operation": "seller_growth",
+        "arguments": {
+          "minimum_orders": 5
+        }
+      },
+      "units": {
+        "month_1_revenue": "BRL",
+        "month_2_revenue": "BRL",
+        "month_3_revenue": "BRL"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2241,
+      "completion_tokens": 735,
+      "total_tokens": 2976
+    },
+    "timing_ms": 13859.0,
+    "estimated_cost_usd": null,
+    "request_id": "6e3868ab-3464-479b-8d02-cc3c2a6b4d28",
+    "question": "2018 年 5 到 7 月，哪些卖家的成交额连续两个月上涨，而且每月至少有 5 笔已交付订单？",
+    "created_at": "2026-11-23T05:32:04.673896+00:00"
+  },
+  "history_matches": true
+}

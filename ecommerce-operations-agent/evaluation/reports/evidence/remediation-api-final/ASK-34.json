@@ -1,0 +1,106 @@
+{
+  "case_id": "ASK-34",
+  "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的延迟送达率和差评率，比同期平台水平各高或低多少个百分点？两边都只统计单卖家已交付订单，延迟按自然日判断，差评按 1～2 星计算。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 1 rows for the requested analysis.",
+    "table": [
+      {
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "delivered_orders": 24,
+        "timed_orders": 24,
+        "late_orders": 1,
+        "rated_orders": 24,
+        "low_ratings": 6,
+        "late_rate": 0.041666666666666664,
+        "low_rating_rate": 0.25,
+        "platform_timed_orders": 6059,
+        "platform_late_orders": 208,
+        "platform_rated_orders": 6025,
+        "platform_low_ratings": 557,
+        "platform_late_rate": 0.03432909721076085,
+        "platform_low_rating_rate": 0.09244813278008299,
+        "late_difference_pp": 0.7337569455905815,
+        "low_rating_difference_pp": 15.755186721991702
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH latest_reviews AS (SELECT order_id, review_score FROM order_reviews\n    WHERE review_score BETWEEN 1 AND 5\n    QUALIFY row_number() OVER (\n        PARTITION BY order_id ORDER BY review_answer_timestamp DESC NULLS LAST,\n        review_creation_date DESC NULLS LAST, review_id ASC NULLS LAST, source_row ASC\n    ) = 1), sample AS (\n        SELECT order_id, order_delivered_customer_date::DATE > order_estimated_delivery_date::DATE AS is_late,\n               review_score\n        FROM orders LEFT JOIN latest_reviews USING (order_id)\n        WHERE order_status = 'delivered' AND order_purchase_timestamp >= DATE '2018-07-01' AND order_purchase_timestamp < DATE '2018-08-01'\n    ), attributed AS (SELECT order_id, min(order_items.seller_id) AS seller_id\n        FROM order_items JOIN sample USING (order_id) LEFT JOIN sellers USING (seller_id)\n        GROUP BY order_id\n        HAVING count(*) = count(sellers.seller_id) AND count(DISTINCT order_items.seller_id) = 1), seller_metrics AS (\n        SELECT seller_id, count(*) AS delivered_orders, count(is_late) AS timed_orders,\n    count(*) FILTER (WHERE is_late) AS late_orders, count(review_score) AS rated_orders,\n    count(*) FILTER (WHERE review_score <= 2) AS low_ratings,\n    late_orders / nullif(timed_orders, 0) AS late_rate,\n    low_ratings / nullif(rated_orders, 0) AS low_rating_rate\n        FROM attributed JOIN sample USING (order_id)\n        GROUP BY seller_id\n    ), market AS (\n        SELECT count(*) AS delivered_orders, count(is_late) AS timed_orders,\n    count(*) FILTER (WHERE is_late) AS late_orders, count(review_score) AS rated_orders,\n    count(*) FILTER (WHERE review_score <= 2) AS low_ratings,\n    late_orders / nullif(timed_orders, 0) AS late_rate,\n    low_ratings / nullif(rated_orders, 0) AS low_rating_rate FROM sample JOIN (SELECT order_id, min(order_items.seller_id) AS seller_id\n        FROM order_items JOIN sample USING (order_id) LEFT JOIN sellers USING (seller_id)\n        GROUP BY order_id\n        HAVING count(*) = count(sellers.seller_id) AND count(DISTINCT order_items.seller_id) = 1) AS single_seller_orders USING (order_id)\n    )\n        SELECT s.*, market.timed_orders AS platform_timed_orders, market.late_orders AS platform_late_orders,\n        market.rated_orders AS platform_rated_orders, market.low_ratings AS platform_low_ratings,\n        market.late_rate AS platform_late_rate, market.low_rating_rate AS platform_low_rating_rate, 100 * (s.late_rate - market.late_rate) AS late_difference_pp,\n        100 * (s.low_rating_rate - market.low_rating_rate) AS low_rating_difference_pp\n        FROM seller_metrics AS s CROSS JOIN market WHERE seller_id = '5656537e588803a555b8eb41f07a944b') AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "seller_service",
+        "seller_id": "5656537e588803a555b8eb41f07a944b",
+        "benchmark": true,
+        "attribution": "single_seller",
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "seller and platform comparison",
+      "row_count": 1,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Seller attribution: single seller.",
+        "Late means actual delivery calendar date after estimated delivery date, among deliveries with both dates.",
+        "Low ratings are 1–2 stars from the latest valid review per order. Each rate uses its own eligible denominator.",
+        "Platform attribution: single seller."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 13592.1,
+      "sql_ms": 439.73,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "c1d40587c3bcc18820cc64e62edc3b8b",
+          "outcome": "ok",
+          "elapsed_ms": 13592.1
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "seller_service",
+        "arguments": {
+          "seller_id": "5656537e588803a555b8eb41f07a944b",
+          "benchmark": true
+        }
+      },
+      "units": {
+        "low_rating_rate": "fraction",
+        "late_rate": "fraction",
+        "platform_late_rate": "fraction",
+        "platform_low_rating_rate": "fraction",
+        "late_difference_pp": "percentage points",
+        "low_rating_difference_pp": "percentage points"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2284,
+      "completion_tokens": 854,
+      "total_tokens": 3138
+    },
+    "timing_ms": 14110.0,
+    "estimated_cost_usd": null,
+    "request_id": "8427e927-4b21-47fe-94df-43ea974fdcde",
+    "question": "卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的延迟送达率和差评率，比同期平台水平各高或低多少个百分点？两边都只统计单卖家已交付订单，延迟按自然日判断，差评按 1～2 星计算。",
+    "created_at": "2026-11-23T06:39:07.856658+00:00"
+  },
+  "history_matches": true
+}

@@ -1,0 +1,369 @@
+{
+    "id":  "ASK-21",
+    "original_input":  "按首次购买的品类分组，哪些品类对应的买家在首单后 90 天内更容易复购？列出可完整观察 90 天的买家数、复购买家数和复购率。",
+    "started_utc":  "2026-11-22T05:26:47.9375189+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "按首次购买的品类分组，哪些品类对应的买家在首单后 90 天内更容易复购？列出可完整观察 90 天的买家数、复购买家数和复购率。",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Among the 15 largest first-purchase cohorts shown, bed_bath_table had the highest observed 90-day repeat rate: 282 of 7,126 buyers (3.96%). In the largest cohort (bed_bath_table), 6,844 of 7,126 had no repeat by day 90. Test a win-back offer against a holdout.",
+                     "table":  [
+                                   {
+                                       "first_category":  "bed_bath_table",
+                                       "buyers":  7126,
+                                       "repeat_buyers":  282,
+                                       "repeat_pct":  3.96,
+                                       "no_repeat_by_90d":  6844,
+                                       "revenue_per_buyer_brl":  117.01
+                                   },
+                                   {
+                                       "first_category":  "health_beauty",
+                                       "buyers":  6177,
+                                       "repeat_buyers":  140,
+                                       "repeat_pct":  2.27,
+                                       "no_repeat_by_90d":  6037,
+                                       "revenue_per_buyer_brl":  145.02
+                                   },
+                                   {
+                                       "first_category":  "sports_leisure",
+                                       "buyers":  6040,
+                                       "repeat_buyers":  173,
+                                       "repeat_pct":  2.86,
+                                       "no_repeat_by_90d":  5867,
+                                       "revenue_per_buyer_brl":  131.56
+                                   },
+                                   {
+                                       "first_category":  "computers_accessories",
+                                       "buyers":  5223,
+                                       "repeat_buyers":  114,
+                                       "repeat_pct":  2.18,
+                                       "no_repeat_by_90d":  5109,
+                                       "revenue_per_buyer_brl":  144.84
+                                   },
+                                   {
+                                       "first_category":  "furniture_decor",
+                                       "buyers":  4976,
+                                       "repeat_buyers":  175,
+                                       "repeat_pct":  3.52,
+                                       "no_repeat_by_90d":  4801,
+                                       "revenue_per_buyer_brl":  115.87
+                                   },
+                                   {
+                                       "first_category":  "housewares",
+                                       "buyers":  4091,
+                                       "repeat_buyers":  73,
+                                       "repeat_pct":  1.78,
+                                       "no_repeat_by_90d":  4018,
+                                       "revenue_per_buyer_brl":  106.92
+                                   },
+                                   {
+                                       "first_category":  "watches_gifts",
+                                       "buyers":  4020,
+                                       "repeat_buyers":  65,
+                                       "repeat_pct":  1.62,
+                                       "no_repeat_by_90d":  3955,
+                                       "revenue_per_buyer_brl":  224.41
+                                   },
+                                   {
+                                       "first_category":  "telephony",
+                                       "buyers":  3360,
+                                       "repeat_buyers":  51,
+                                       "repeat_pct":  1.52,
+                                       "no_repeat_by_90d":  3309,
+                                       "revenue_per_buyer_brl":  66.89
+                                   },
+                                   {
+                                       "first_category":  "toys",
+                                       "buyers":  3221,
+                                       "repeat_buyers":  55,
+                                       "repeat_pct":  1.71,
+                                       "no_repeat_by_90d":  3166,
+                                       "revenue_per_buyer_brl":  127.77
+                                   },
+                                   {
+                                       "first_category":  "cool_stuff",
+                                       "buyers":  3147,
+                                       "repeat_buyers":  29,
+                                       "repeat_pct":  0.92,
+                                       "no_repeat_by_90d":  3118,
+                                       "revenue_per_buyer_brl":  173.84
+                                   },
+                                   {
+                                       "first_category":  "garden_tools",
+                                       "buyers":  2922,
+                                       "repeat_buyers":  48,
+                                       "repeat_pct":  1.64,
+                                       "no_repeat_by_90d":  2874,
+                                       "revenue_per_buyer_brl":  139.05
+                                   },
+                                   {
+                                       "first_category":  "auto",
+                                       "buyers":  2795,
+                                       "repeat_buyers":  46,
+                                       "repeat_pct":  1.65,
+                                       "no_repeat_by_90d":  2749,
+                                       "revenue_per_buyer_brl":  159.49
+                                   },
+                                   {
+                                       "first_category":  "perfumery",
+                                       "buyers":  2473,
+                                       "repeat_buyers":  44,
+                                       "repeat_pct":  1.78,
+                                       "no_repeat_by_90d":  2429,
+                                       "revenue_per_buyer_brl":  127.6
+                                   },
+                                   {
+                                       "first_category":  "baby",
+                                       "buyers":  2092,
+                                       "repeat_buyers":  36,
+                                       "repeat_pct":  1.72,
+                                       "no_repeat_by_90d":  2056,
+                                       "revenue_per_buyer_brl":  155.06
+                                   },
+                                   {
+                                       "first_category":  "electronics",
+                                       "buyers":  2039,
+                                       "repeat_buyers":  22,
+                                       "repeat_pct":  1.08,
+                                       "no_repeat_by_90d":  2017,
+                                       "revenue_per_buyer_brl":  61.53
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "WITH orders_by_buyer AS (\n    SELECT o.order_id, c.customer_unique_id AS buyer, o.purchased_at, o.item_revenue\n    FROM order_summary o JOIN customers c USING(customer_id)\n    WHERE o.status = \u0027delivered\u0027 AND c.customer_unique_id IS NOT NULL AND o.purchased_at IS NOT NULL\n), first_order AS (\n    SELECT * FROM orders_by_buyer\n    QUALIFY row_number() OVER (PARTITION BY buyer ORDER BY purchased_at, order_id) = 1\n), eligible AS (\n    SELECT * FROM first_order\n    WHERE purchased_at \u003e= DATE \u0027-infinity\u0027 AND purchased_at + INTERVAL \u002790 days\u0027 \u003c DATE \u0027infinity\u0027\n      AND purchased_at + INTERVAL \u002790 days\u0027 \u003c= (SELECT max(purchased_at) FROM order_summary WHERE status = \u0027delivered\u0027)\n), first_category AS (\n    SELECT c.order_id, c.category, sum(c.item_revenue) AS category_revenue\n    FROM category_sales c JOIN eligible USING(order_id) GROUP BY c.order_id, c.category\n    QUALIFY row_number() OVER (PARTITION BY c.order_id ORDER BY category_revenue DESC NULLS LAST, c.category) = 1\n), buyer_window AS (\n    SELECT e.buyer, coalesce(f.category, \u0027unknown\u0027) AS first_category,\n           count(*) AS orders, sum(o.item_revenue) AS spend\n    FROM eligible e JOIN orders_by_buyer o ON o.buyer = e.buyer\n       AND o.purchased_at BETWEEN e.purchased_at AND e.purchased_at + INTERVAL \u002790 days\u0027\n    LEFT JOIN first_category f ON f.order_id = e.order_id GROUP BY e.buyer, f.category\n)\nSELECT first_category, count(*) AS buyers, count(*) FILTER (WHERE orders \u003e 1) AS repeat_buyers,\n       round(100.0 * repeat_buyers / buyers, 2) AS repeat_pct, buyers - repeat_buyers AS no_repeat_by_90d,\n       round(avg(spend), 2) AS revenue_per_buyer_brl\nFROM buyer_window GROUP BY first_category ORDER BY buyers DESC, first_category LIMIT 15",
+                                      "filters":  {
+                                                      "start":  null,
+                                                      "end":  null
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  15,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  true,
+                                      "warnings":  [
+                                                       "First means first observed in Olist. A missing repeat can reflect purchases outside the marketplace. The table shows the 15 largest eligible first-category cohorts.",
+                                                       "Identified buyers with 90 full days of follow-up. Inactivity is a historical signal for win-back tests."
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  4079.54,
+                                      "sql_ms":  305.19,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "skill",
+                                                   "skill_id":  "retention",
+                                                   "dimension":  "total",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "skill_id":  "retention",
+                                      "scope":  "Identified buyers with 90 full days of follow-up. Inactivity is a historical signal for win-back tests.",
+                                      "steps":  [
+                                                    "Find each buyer’s first delivered order across the snapshot.",
+                                                    "Assign its leading category and require 90 days of follow-up.",
+                                                    "Count repeat buyers, buyers without a repeat and revenue per buyer."
+                                                ],
+                                      "execution":  "local_skill",
+                                      "skill_version":  "1.1",
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1100,
+                                   "completion_tokens":  190,
+                                   "total_tokens":  1290
+                               },
+                     "timing_ms":  4438.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "33b743bb-6ab9-4a00-808a-6c50dcfc6427",
+                     "question":  "按首次购买的品类分组，哪些品类对应的买家在首单后 90 天内更容易复购？列出可完整观察 90 天的买家数、复购买家数和复购率。",
+                     "created_at":  "2026-11-22T05:26:52.418356+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\nLocal analysis skill\n4,438 ms"
+                          ],
+               "answer":  [
+                              "Among the 15 largest first-purchase cohorts shown, bed_bath_table had the highest observed 90-day repeat rate: 282 of 7,126 buyers (3.96%). In the largest cohort (bed_bath_table), 6,844 of 7,126 had no repeat by day 90. Test a win-back offer against a holdout."
+                          ],
+               "notes":  [
+                             "First means first observed in Olist. A missing repeat can reflect purchases outside the marketplace. The table shows the 15 largest eligible first-category cohorts.",
+                             "Identified buyers with 90 full days of follow-up. Inactivity is a historical signal for win-back tests."
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Query data",
+                                  "head":  [
+                                               "First category",
+                                               "Buyers",
+                                               "Repeat buyers",
+                                               "Repeat pct",
+                                               "No repeat by 90d",
+                                               "Revenue per buyer brl"
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "bed_bath_table",
+                                                   "7126",
+                                                   "282",
+                                                   "3.96",
+                                                   "6844",
+                                                   "117.01"
+                                               ],
+                                               [
+                                                   "health_beauty",
+                                                   "6177",
+                                                   "140",
+                                                   "2.27",
+                                                   "6037",
+                                                   "145.02"
+                                               ],
+                                               [
+                                                   "sports_leisure",
+                                                   "6040",
+                                                   "173",
+                                                   "2.86",
+                                                   "5867",
+                                                   "131.56"
+                                               ],
+                                               [
+                                                   "computers_accessories",
+                                                   "5223",
+                                                   "114",
+                                                   "2.18",
+                                                   "5109",
+                                                   "144.84"
+                                               ],
+                                               [
+                                                   "furniture_decor",
+                                                   "4976",
+                                                   "175",
+                                                   "3.52",
+                                                   "4801",
+                                                   "115.87"
+                                               ],
+                                               [
+                                                   "housewares",
+                                                   "4091",
+                                                   "73",
+                                                   "1.78",
+                                                   "4018",
+                                                   "106.92"
+                                               ],
+                                               [
+                                                   "watches_gifts",
+                                                   "4020",
+                                                   "65",
+                                                   "1.62",
+                                                   "3955",
+                                                   "224.41"
+                                               ],
+                                               [
+                                                   "telephony",
+                                                   "3360",
+                                                   "51",
+                                                   "1.52",
+                                                   "3309",
+                                                   "66.89"
+                                               ],
+                                               [
+                                                   "toys",
+                                                   "3221",
+                                                   "55",
+                                                   "1.71",
+                                                   "3166",
+                                                   "127.77"
+                                               ],
+                                               [
+                                                   "cool_stuff",
+                                                   "3147",
+                                                   "29",
+                                                   "0.92",
+                                                   "3118",
+                                                   "173.84"
+                                               ],
+                                               [
+                                                   "garden_tools",
+                                                   "2922",
+                                                   "48",
+                                                   "1.64",
+                                                   "2874",
+                                                   "139.05"
+                                               ],
+                                               [
+                                                   "auto",
+                                                   "2795",
+                                                   "46",
+                                                   "1.65",
+                                                   "2749",
+                                                   "159.49"
+                                               ],
+                                               [
+                                                   "perfumery",
+                                                   "2473",
+                                                   "44",
+                                                   "1.78",
+                                                   "2429",
+                                                   "127.6"
+                                               ],
+                                               [
+                                                   "baby",
+                                                   "2092",
+                                                   "36",
+                                                   "1.72",
+                                                   "2056",
+                                                   "155.06"
+                                               ],
+                                               [
+                                                   "electronics",
+                                                   "2039",
+                                                   "22",
+                                                   "1.08",
+                                                   "2017",
+                                                   "61.53"
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\nLocal analysis skill\n4,438 ms\n\nAmong the 15 largest first-purchase cohorts shown, bed_bath_table had the highest observed 90-day repeat rate: 282 of 7,126 buyers (3.96%). In the largest cohort (bed_bath_table), 6,844 of 7,126 had no repeat by day 90. Test a win-back offer against a holdout.\n\nReading the result\nFirst means first observed in Olist. A missing repeat can reflect purchases outside the marketplace. The table shows the 15 largest eligible first-category cohorts.\nIdentified buyers with 90 full days of follow-up. Inactivity is a historical signal for win-back tests.\nQuery data\nQuery data\nFirst category\tBuyers\tRepeat buyers\tRepeat pct\tNo repeat by 90d\tRevenue per buyer brl\nbed_bath_table\t7126\t282\t3.96\t6844\t117.01\nhealth_beauty\t6177\t140\t2.27\t6037\t145.02\nsports_leisure\t6040\t173\t2.86\t5867\t131.56\ncomputers_accessories\t5223\t114\t2.18\t5109\t144.84\nfurniture_decor\t4976\t175\t3.52\t4801\t115.87\nhousewares\t4091\t73\t1.78\t4018\t106.92\nwatches_gifts\t4020\t65\t1.62\t3955\t224.41\ntelephony\t3360\t51\t1.52\t3309\t66.89\ntoys\t3221\t55\t1.71\t3166\t127.77\ncool_stuff\t3147\t29\t0.92\t3118\t173.84\ngarden_tools\t2922\t48\t1.64\t2874\t139.05\nauto\t2795\t46\t1.65\t2749\t159.49\nperfumery\t2473\t44\t1.78\t2429\t127.6\nbaby\t2092\t36\t1.72\t2056\t155.06\nelectronics\t2039\t22\t1.08\t2017\t61.53\nQuery evidence and SQL"
+           },
+    "request_id":  "33b743bb-6ab9-4a00-808a-6c50dcfc6427",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "WITH orders_by_buyer AS (\n    SELECT o.order_id, c.customer_unique_id AS buyer, o.purchased_at, o.item_revenue\n    FROM order_summary o JOIN customers c USING(customer_id)\n    WHERE o.status = \u0027delivered\u0027 AND c.customer_unique_id IS NOT NULL AND o.purchased_at IS NOT NULL\n), first_order AS (\n    SELECT * FROM orders_by_buyer\n    QUALIFY row_number() OVER (PARTITION BY buyer ORDER BY purchased_at, order_id) = 1\n), eligible AS (\n    SELECT * FROM first_order\n    WHERE purchased_at \u003e= DATE \u0027-infinity\u0027 AND purchased_at + INTERVAL \u002790 days\u0027 \u003c DATE \u0027infinity\u0027\n      AND purchased_at + INTERVAL \u002790 days\u0027 \u003c= (SELECT max(purchased_at) FROM order_summary WHERE status = \u0027delivered\u0027)\n), first_category AS (\n    SELECT c.order_id, c.category, sum(c.item_revenue) AS category_revenue\n    FROM category_sales c JOIN eligible USING(order_id) GROUP BY c.order_id, c.category\n    QUALIFY row_number() OVER (PARTITION BY c.order_id ORDER BY category_revenue DESC NULLS LAST, c.category) = 1\n), buyer_window AS (\n    SELECT e.buyer, coalesce(f.category, \u0027unknown\u0027) AS first_category,\n           count(*) AS orders, sum(o.item_revenue) AS spend\n    FROM eligible e JOIN orders_by_buyer o ON o.buyer = e.buyer\n       AND o.purchased_at BETWEEN e.purchased_at AND e.purchased_at + INTERVAL \u002790 days\u0027\n    LEFT JOIN first_category f ON f.order_id = e.order_id GROUP BY e.buyer, f.category\n)\nSELECT first_category, count(*) AS buyers, count(*) FILTER (WHERE orders \u003e 1) AS repeat_buyers,\n       round(100.0 * repeat_buyers / buyers, 2) AS repeat_pct, buyers - repeat_buyers AS no_repeat_by_90d,\n       round(avg(spend), 2) AS revenue_per_buyer_brl\nFROM buyer_window GROUP BY first_category ORDER BY buyers DESC, first_category LIMIT 15",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nWITH orders_by_buyer AS (\n    SELECT o.order_id, c.customer_unique_id AS buyer, o.purchased_at, o.item_revenue\n    FROM order_summary o JOIN customers c USING(customer_id)\n    WHERE o.status = \u0027delivered\u0027 AND c.customer_unique_id IS NOT NULL AND o.purchased_at IS NOT NULL\n), first_order AS (\n    SELECT * FROM orders_by_buyer\n    QUALIFY row_number() OVER (PARTITION BY buyer ORDER BY purchased_at, order_id) = 1\n), eligible AS (\n    SELECT * FROM first_order\n    WHERE purchased_at \u003e= DATE \u0027-infinity\u0027 AND purchased_at + INTERVAL \u002790 days\u0027 \u003c DATE \u0027infinity\u0027\n      AND purchased_at + INTERVAL \u002790 days\u0027 \u003c= (SELECT max(purchased_at) FROM order_summary WHERE status = \u0027delivered\u0027)\n), first_category AS (\n    SELECT c.order_id, c.category, sum(c.item_revenue) AS category_revenue\n    FROM category_sales c JOIN eligible USING(order_id) GROUP BY c.order_id, c.category\n    QUALIFY row_number() OVER (PARTITION BY c.order_id ORDER BY category_revenue DESC NULLS LAST, c.category) = 1\n), buyer_window AS (\n    SELECT e.buyer, coalesce(f.category, \u0027unknown\u0027) AS first_category,\n           count(*) AS orders, sum(o.item_revenue) AS spend\n    FROM eligible e JOIN orders_by_buyer o ON o.buyer = e.buyer\n       AND o.purchased_at BETWEEN e.purchased_at AND e.purchased_at + INTERVAL \u002790 days\u0027\n    LEFT JOIN first_category f ON f.order_id = e.order_id GROUP BY e.buyer, f.category\n)\nSELECT first_category, count(*) AS buyers, count(*) FILTER (WHERE orders \u003e 1) AS repeat_buyers,\n       round(100.0 * repeat_buyers / buyers, 2) AS repeat_pct, buyers - repeat_buyers AS no_repeat_by_90d,\n       round(avg(spend), 2) AS revenue_per_buyer_brl\nFROM buyer_window GROUP BY first_category ORDER BY buyers DESC, first_category LIMIT 15\nMetrics, filters, and execution details\nRequest ID\n33b743bb-6ab9-4a00-808a-6c50dcfc6427\nFilters\nStart date\n—\nEnd date (exclusive)\n—\nMetric IDs\nNone\nGrain\n—\nRows returned\n15\nResult truncated\nNo\nSQL generated\nNo\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n4079.54\nSQL time (ms)\n305.19\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nskill\nSkill id\nretention\nGrouping\ntotal\nStatus\ndelivered\nGrain\ntimestamp\nSkill id\nretention\nScope\nIdentified buyers with 90 full days of follow-up. Inactivity is a historical signal for win-back tests.\nSteps\nFind each buyer’s first delivered order across the snapshot.\nAssign its leading category and require 90 days of follow-up.\nCount repeat buyers, buyers without a repeat and revenue per buyer.\nExecution\nlocal_skill\nSkill version\n1.1\nMetric definitions\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:26:52.4640059+00:00"
+}

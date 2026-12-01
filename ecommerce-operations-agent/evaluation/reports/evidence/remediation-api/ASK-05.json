@@ -1,0 +1,131 @@
+{
+  "case_id": "ASK-05",
+  "question": "2017 年每月已交付订单数是多少？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 12 groups. For 2017-01-01, order count is 750.",
+    "table": [
+      {
+        "month": "2017-01-01",
+        "order_count": 750
+      },
+      {
+        "month": "2017-02-01",
+        "order_count": 1653
+      },
+      {
+        "month": "2017-03-01",
+        "order_count": 2546
+      },
+      {
+        "month": "2017-04-01",
+        "order_count": 2303
+      },
+      {
+        "month": "2017-05-01",
+        "order_count": 3546
+      },
+      {
+        "month": "2017-06-01",
+        "order_count": 3135
+      },
+      {
+        "month": "2017-07-01",
+        "order_count": 3872
+      },
+      {
+        "month": "2017-08-01",
+        "order_count": 4193
+      },
+      {
+        "month": "2017-09-01",
+        "order_count": 4150
+      },
+      {
+        "month": "2017-10-01",
+        "order_count": 4478
+      },
+      {
+        "month": "2017-11-01",
+        "order_count": 7289
+      },
+      {
+        "month": "2017-12-01",
+        "order_count": 5513
+      }
+    ],
+    "chart": {
+      "type": "line",
+      "x": "month",
+      "y": "order_count"
+    },
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT CAST(DATE_TRUNC('MONTH', purchased_at) AS DATE) AS month, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = 'delivered' AND NOT purchased_at IS NULL AND purchased_at >= CAST('2017-01-01' AS DATE) AND purchased_at < CAST('2018-01-01' AS DATE) GROUP BY month ORDER BY month) AS result LIMIT 1001",
+      "filters": {
+        "status": "delivered",
+        "start": "2017-01-01",
+        "end": "2018-01-01",
+        "requires_purchase_time": true
+      },
+      "metric_ids": [
+        "order_count"
+      ],
+      "grain": "month",
+      "row_count": 12,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 1,
+      "model_ms": 8953.15,
+      "sql_ms": 415.79,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "7c6285376e51cc0fa9faa6338eb06f00",
+          "outcome": "invalid_plan",
+          "elapsed_ms": 4056.97
+        },
+        {
+          "kind": "schema_repair",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "79a543eb26b81aab12ccd29aba7784e6",
+          "outcome": "ok",
+          "elapsed_ms": 4896.18
+        }
+      ],
+      "plan": {
+        "intent": "sales",
+        "metric": "order_count",
+        "dimension": "month",
+        "year": 2017
+      },
+      "metric_definitions": {
+        "order_count": "Distinct delivered orders by purchase date."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 4456,
+      "completion_tokens": 369,
+      "total_tokens": 4825
+    },
+    "timing_ms": 9422.0,
+    "estimated_cost_usd": null,
+    "request_id": "8107a37a-3ac7-44b9-bcce-b6a7c27e7e76",
+    "question": "2017 年每月已交付订单数是多少？",
+    "created_at": "2026-11-23T05:30:41.176939+00:00"
+  },
+  "history_matches": true
+}

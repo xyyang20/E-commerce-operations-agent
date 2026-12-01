@@ -1,0 +1,139 @@
+{
+  "case_id": "ASK-40",
+  "question": "哪些商品有至少 100 笔有评分订单，且差评率最高？列出前 10 名。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 10 rows for the requested analysis.",
+    "table": [
+      {
+        "product_id": "e53e557d5a159f5aa2c5e995dfdf244b",
+        "rated_orders": 114,
+        "low_ratings": 28,
+        "low_rating_rate": 0.24561403508771928
+      },
+      {
+        "product_id": "d285360f29ac7fd97640bf0baef03de0",
+        "rated_orders": 116,
+        "low_ratings": 24,
+        "low_rating_rate": 0.20689655172413793
+      },
+      {
+        "product_id": "4fe644d766c7566dbc46fb851363cb3b",
+        "rated_orders": 100,
+        "low_ratings": 20,
+        "low_rating_rate": 0.2
+      },
+      {
+        "product_id": "e0d64dcfaa3b6db5c54ca298ae101d05",
+        "rated_orders": 186,
+        "low_ratings": 37,
+        "low_rating_rate": 0.1989247311827957
+      },
+      {
+        "product_id": "3fbc0ef745950c7932d5f2a446189725",
+        "rated_orders": 139,
+        "low_ratings": 27,
+        "low_rating_rate": 0.19424460431654678
+      },
+      {
+        "product_id": "4c2394abfbac7ff59ec7a420918562fa",
+        "rated_orders": 115,
+        "low_ratings": 21,
+        "low_rating_rate": 0.1826086956521739
+      },
+      {
+        "product_id": "7c1bd920dbdf22470b68bde975dd3ccf",
+        "rated_orders": 209,
+        "low_ratings": 38,
+        "low_rating_rate": 0.18181818181818182
+      },
+      {
+        "product_id": "165f86fe8b799a708a20ee4ba125c289",
+        "rated_orders": 101,
+        "low_ratings": 17,
+        "low_rating_rate": 0.16831683168316833
+      },
+      {
+        "product_id": "656e0eca68dcecf6a31b8ececfabe3e8",
+        "rated_orders": 109,
+        "low_ratings": 18,
+        "low_rating_rate": 0.1651376146788991
+      },
+      {
+        "product_id": "53759a2ecddad2bb87a079a1f1519f73",
+        "rated_orders": 257,
+        "low_ratings": 42,
+        "low_rating_rate": 0.16342412451361868
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH latest_reviews AS (SELECT order_id, review_score FROM order_reviews\n    WHERE review_score BETWEEN 1 AND 5\n    QUALIFY row_number() OVER (\n        PARTITION BY order_id ORDER BY review_answer_timestamp DESC NULLS LAST,\n        review_creation_date DESC NULLS LAST, review_id ASC NULLS LAST, source_row ASC\n    ) = 1), attributed AS (\n        SELECT order_id, min(order_items.product_id) AS product_id\n        FROM order_items LEFT JOIN products USING (product_id)\n        GROUP BY order_id\n        HAVING count(*) = count(products.product_id) AND count(DISTINCT order_items.product_id) = 1\n    ), rated AS (\n        SELECT product_id, count(*) AS rated_orders, count(*) FILTER (WHERE review_score <= 2) AS low_ratings\n        FROM attributed JOIN orders USING (order_id) JOIN latest_reviews USING (order_id)\n        WHERE order_status = 'delivered' AND TRUE\n        GROUP BY product_id HAVING count(*) >= 100\n    )\n    SELECT *, low_ratings / rated_orders AS low_rating_rate\n    FROM rated ORDER BY low_rating_rate DESC, product_id LIMIT 10) AS result LIMIT 1001",
+      "filters": {
+        "start": null,
+        "end": null,
+        "operation": "product_review_rate",
+        "limit": 10,
+        "minimum_reviews": 100,
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "product",
+      "row_count": 10,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Each delivered order for one known product contributes its latest valid review. Scores 1–2 are low ratings."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 12313.3,
+      "sql_ms": 519.73,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "3f687bc2ebba45a432cdec5f695794d8",
+          "outcome": "ok",
+          "elapsed_ms": 12313.3
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "operation": "product_review_rate",
+        "arguments": {
+          "limit": 10,
+          "minimum_reviews": 100
+        }
+      },
+      "units": {
+        "rated_orders": "orders",
+        "low_ratings": "orders",
+        "low_rating_rate": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2233,
+      "completion_tokens": 625,
+      "total_tokens": 2858
+    },
+    "timing_ms": 12906.0,
+    "estimated_cost_usd": null,
+    "request_id": "833583e3-5895-46d8-97cd-628d7355134d",
+    "question": "哪些商品有至少 100 笔有评分订单，且差评率最高？列出前 10 名。",
+    "created_at": "2026-11-23T06:39:25.048516+00:00"
+  },
+  "history_matches": true
+}

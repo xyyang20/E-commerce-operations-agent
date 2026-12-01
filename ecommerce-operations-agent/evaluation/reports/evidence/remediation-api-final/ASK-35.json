@@ -1,0 +1,237 @@
+{
+  "case_id": "ASK-35",
+  "question": "配送延迟与差评是否相关？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "The late group’s negative review rate differs from the on-time group’s by +44.84 percentage points. This observational comparison cannot establish causation. Using calendar dates, the gap is +53.15 percentage points.",
+    "table": [
+      {
+        "group": "late",
+        "n": 7661,
+        "negative": 4142,
+        "rate": 0.5406604881869208
+      },
+      {
+        "group": "on_time",
+        "n": 88163,
+        "negative": 8130,
+        "rate": 0.09221555527829135
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT late_timestamp AS late, count(*) AS n,\n       count(*) FILTER (WHERE review_score <= 2) AS negative\nFROM order_review_delivery WHERE TRUE GROUP BY 1 ORDER BY 1",
+      "filters": {
+        "start": null,
+        "end": null,
+        "status": "delivered"
+      },
+      "metric_ids": [
+        "negative_rate",
+        "risk_difference"
+      ],
+      "grain": "timestamp",
+      "row_count": 2,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 3818.7,
+      "sql_ms": null,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "5d27edbf5b47538815cc8d43117890af",
+          "outcome": "ok",
+          "elapsed_ms": 3818.7
+        }
+      ],
+      "plan": {
+        "intent": "investigation",
+        "grain": "both"
+      },
+      "statistics_ms": 744.07,
+      "statistics": {
+        "risk_difference": 0.44844493290862947,
+        "ci95": [
+          0.43710308197690206,
+          0.45974061591056326
+        ],
+        "p_value": 0.0,
+        "test": "pearson_chi2",
+        "exclusions": {
+          "total_orders": 99441,
+          "not_delivered": 2963,
+          "missing_delivery_time": 8,
+          "no_valid_review": 646,
+          "included_orders": 95824
+        },
+        "limitations": [
+          "Observational association only. Unmeasured differences between orders can affect both delivery and ratings.",
+          "Only delivered orders with a valid review and both delivery timestamps enter the comparison.",
+          "The p-value is below floating-point precision. Report p < 0.001."
+        ],
+        "exclusions_sql": "WITH scoped AS (\n    SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date,\n           order_purchase_timestamp AS purchased_at FROM orders WHERE TRUE\n), decisions AS (\n    SELECT CASE WHEN o.order_status IS DISTINCT FROM 'delivered' THEN 'not_delivered'\n        WHEN o.order_delivered_customer_date IS NULL OR o.order_estimated_delivery_date IS NULL THEN 'missing_delivery_time'\n        WHEN r.order_id IS NULL THEN 'no_valid_review' ELSE 'included_orders' END AS reason\n    FROM scoped o LEFT JOIN order_review_delivery r USING(order_id)\n)\nSELECT count(*) AS total_orders, count(*) FILTER (WHERE reason='not_delivered') AS not_delivered,\n    count(*) FILTER (WHERE reason='missing_delivery_time') AS missing_delivery_time,\n    count(*) FILTER (WHERE reason='no_valid_review') AS no_valid_review,\n    count(*) FILTER (WHERE reason='included_orders') AS included_orders FROM decisions"
+      },
+      "comparison_grains": [
+        "timestamp",
+        "day"
+      ],
+      "metric_definitions": {
+        "negative_rate": "Share scoring 1 or 2 among eligible delivered orders, using one review per order.",
+        "risk_difference": "Late minus on-time order-level negative review rate."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2216,
+      "completion_tokens": 98,
+      "total_tokens": 2314
+    },
+    "investigations": [
+      {
+        "status": "completed",
+        "snapshot_id": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+        "source": "olist",
+        "grain": "timestamp",
+        "start": null,
+        "end": null,
+        "filters": {
+          "start": null,
+          "end": null
+        },
+        "groups": [
+          {
+            "group": "late",
+            "n": 7661,
+            "negative": 4142,
+            "rate": 0.5406604881869208
+          },
+          {
+            "group": "on_time",
+            "n": 88163,
+            "negative": 8130,
+            "rate": 0.09221555527829135
+          }
+        ],
+        "exclusions": {
+          "total_orders": 99441,
+          "not_delivered": 2963,
+          "missing_delivery_time": 8,
+          "no_valid_review": 646,
+          "included_orders": 95824
+        },
+        "review_records": {
+          "n": 96353,
+          "negative": 12346,
+          "rate": 0.12813301090780774
+        },
+        "test": "pearson_chi2",
+        "ci95": [
+          0.43710308197690206,
+          0.45974061591056326
+        ],
+        "p_value": 0.0,
+        "risk_difference": 0.44844493290862947,
+        "sql": "SELECT late_timestamp AS late, count(*) AS n,\n       count(*) FILTER (WHERE review_score <= 2) AS negative\nFROM order_review_delivery WHERE TRUE GROUP BY 1 ORDER BY 1",
+        "exclusions_sql": "WITH scoped AS (\n    SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date,\n           order_purchase_timestamp AS purchased_at FROM orders WHERE TRUE\n), decisions AS (\n    SELECT CASE WHEN o.order_status IS DISTINCT FROM 'delivered' THEN 'not_delivered'\n        WHEN o.order_delivered_customer_date IS NULL OR o.order_estimated_delivery_date IS NULL THEN 'missing_delivery_time'\n        WHEN r.order_id IS NULL THEN 'no_valid_review' ELSE 'included_orders' END AS reason\n    FROM scoped o LEFT JOIN order_review_delivery r USING(order_id)\n)\nSELECT count(*) AS total_orders, count(*) FILTER (WHERE reason='not_delivered') AS not_delivered,\n    count(*) FILTER (WHERE reason='missing_delivery_time') AS missing_delivery_time,\n    count(*) FILTER (WHERE reason='no_valid_review') AS no_valid_review,\n    count(*) FILTER (WHERE reason='included_orders') AS included_orders FROM decisions",
+        "review_records_sql": "SELECT count(*) AS n, count(*) FILTER (WHERE review_score <= 2) AS negative\nFROM review_delivery WHERE TRUE",
+        "limitations": [
+          "Observational association only. Unmeasured differences between orders can affect both delivery and ratings.",
+          "Only delivered orders with a valid review and both delivery timestamps enter the comparison.",
+          "The p-value is below floating-point precision. Report p < 0.001."
+        ],
+        "contingency_table": [
+          [
+            4142,
+            3519
+          ],
+          [
+            8130,
+            80033
+          ]
+        ]
+      },
+      {
+        "status": "completed",
+        "snapshot_id": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+        "source": "olist",
+        "grain": "day",
+        "start": null,
+        "end": null,
+        "filters": {
+          "start": null,
+          "end": null
+        },
+        "groups": [
+          {
+            "group": "late",
+            "n": 6381,
+            "negative": 3983,
+            "rate": 0.6241968343519825
+          },
+          {
+            "group": "on_time",
+            "n": 89443,
+            "negative": 8289,
+            "rate": 0.09267354628087161
+          }
+        ],
+        "exclusions": {
+          "total_orders": 99441,
+          "not_delivered": 2963,
+          "missing_delivery_time": 8,
+          "no_valid_review": 646,
+          "included_orders": 95824
+        },
+        "review_records": {
+          "n": 96353,
+          "negative": 12346,
+          "rate": 0.12813301090780774
+        },
+        "test": "pearson_chi2",
+        "ci95": [
+          0.5194155324660802,
+          0.543477946673163
+        ],
+        "p_value": 0.0,
+        "risk_difference": 0.5315232880711108,
+        "sql": "SELECT late_day AS late, count(*) AS n,\n       count(*) FILTER (WHERE review_score <= 2) AS negative\nFROM order_review_delivery WHERE TRUE GROUP BY 1 ORDER BY 1",
+        "exclusions_sql": "WITH scoped AS (\n    SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date,\n           order_purchase_timestamp AS purchased_at FROM orders WHERE TRUE\n), decisions AS (\n    SELECT CASE WHEN o.order_status IS DISTINCT FROM 'delivered' THEN 'not_delivered'\n        WHEN o.order_delivered_customer_date IS NULL OR o.order_estimated_delivery_date IS NULL THEN 'missing_delivery_time'\n        WHEN r.order_id IS NULL THEN 'no_valid_review' ELSE 'included_orders' END AS reason\n    FROM scoped o LEFT JOIN order_review_delivery r USING(order_id)\n)\nSELECT count(*) AS total_orders, count(*) FILTER (WHERE reason='not_delivered') AS not_delivered,\n    count(*) FILTER (WHERE reason='missing_delivery_time') AS missing_delivery_time,\n    count(*) FILTER (WHERE reason='no_valid_review') AS no_valid_review,\n    count(*) FILTER (WHERE reason='included_orders') AS included_orders FROM decisions",
+        "review_records_sql": "SELECT count(*) AS n, count(*) FILTER (WHERE review_score <= 2) AS negative\nFROM review_delivery WHERE TRUE",
+        "limitations": [
+          "Observational association only. Unmeasured differences between orders can affect both delivery and ratings.",
+          "Only delivered orders with a valid review and both delivery timestamps enter the comparison.",
+          "The p-value is below floating-point precision. Report p < 0.001."
+        ],
+        "contingency_table": [
+          [
+            3983,
+            2398
+          ],
+          [
+            8289,
+            81154
+          ]
+        ]
+      }
+    ],
+    "timing_ms": 4625.0,
+    "estimated_cost_usd": null,
+    "request_id": "68d51a5b-eb2d-4107-9567-2b02dcfbd609",
+    "question": "配送延迟与差评是否相关？",
+    "created_at": "2026-11-23T06:39:00.462187+00:00"
+  },
+  "history_matches": true
+}

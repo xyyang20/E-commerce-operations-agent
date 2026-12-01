@@ -1,0 +1,161 @@
+{
+  "case_id": "ASK-10",
+  "question": "2018 年 7 月卖得最多的 10 个商品是什么？按已交付商品件数排，列出商品 ID、品类和销量。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 10 rows for the requested analysis.",
+    "table": [
+      {
+        "product_id": "d285360f29ac7fd97640bf0baef03de0",
+        "category": "watches_gifts",
+        "units": 45,
+        "category_units": 6963,
+        "share": 0.006462731581214994,
+        "rank": 1
+      },
+      {
+        "product_id": "a92930c327948861c015c919a0bcb4a8",
+        "category": "watches_gifts",
+        "units": 39,
+        "category_units": 6963,
+        "share": 0.005601034037052995,
+        "rank": 2
+      },
+      {
+        "product_id": "19c91ef95d509ea33eda93495c4d3481",
+        "category": "health_beauty",
+        "units": 31,
+        "category_units": 6963,
+        "share": 0.004452103978170329,
+        "rank": 3
+      },
+      {
+        "product_id": "3fbc0ef745950c7932d5f2a446189725",
+        "category": "health_beauty",
+        "units": 27,
+        "category_units": 6963,
+        "share": 0.003877638948728996,
+        "rank": 4
+      },
+      {
+        "product_id": "e7cc48a9daff5436f63d3aad9426f28b",
+        "category": "telephony",
+        "units": 25,
+        "category_units": 6963,
+        "share": 0.0035904064340083297,
+        "rank": 5
+      },
+      {
+        "product_id": "64b4f32393cbf55be791078e7a2adca0",
+        "category": "watches_gifts",
+        "units": 24,
+        "category_units": 6963,
+        "share": 0.0034467901766479965,
+        "rank": 6
+      },
+      {
+        "product_id": "89321f94e35fc6d7903d36f74e351d40",
+        "category": "food",
+        "units": 24,
+        "category_units": 6963,
+        "share": 0.0034467901766479965,
+        "rank": 7
+      },
+      {
+        "product_id": "2ff995aead9c63a1f37a07b3664ead37",
+        "category": "furniture_living_room",
+        "units": 21,
+        "category_units": 6963,
+        "share": 0.003015941404566997,
+        "rank": 8
+      },
+      {
+        "product_id": "d04857e7b4b708ee8b8b9921163edba3",
+        "category": "computers_accessories",
+        "units": 19,
+        "category_units": 6963,
+        "share": 0.0027287088898463306,
+        "rank": 9
+      },
+      {
+        "product_id": "054515fd15bc1a2029f10de97ffa9120",
+        "category": "sports_leisure",
+        "units": 18,
+        "category_units": 6963,
+        "share": 0.0025850926324859974,
+        "rank": 10
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH item_lines AS (\n        SELECT product_id, category, count(*) OVER () AS category_units FROM category_sales WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01'\n    ), totals AS (\n        SELECT product_id, category, count(*) AS units, max(category_units) AS category_units\n        FROM item_lines JOIN products AS known USING (product_id)\n        GROUP BY product_id, category\n    ), ranked AS (\n        SELECT *, units / nullif(category_units, 0) AS share,\n               row_number() OVER (ORDER BY units DESC, product_id) AS rank\n        FROM totals\n    )\n    SELECT * FROM ranked WHERE rank <= 10 ORDER BY rank) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "item_unit_rank",
+        "limit": 10,
+        "entity": "product",
+        "per_category": false
+      },
+      "metric_ids": [],
+      "grain": "product",
+      "row_count": 10,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Counts delivered item lines. Shares use all matching category lines before ranking."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 6783.72,
+      "sql_ms": 351.56,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "073670be0e3d7ab7fd7eaa56fa440593",
+          "outcome": "ok",
+          "elapsed_ms": 6783.72
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "item_unit_rank",
+        "arguments": {
+          "entity": "product",
+          "limit": 10
+        }
+      },
+      "units": {
+        "units": "units",
+        "category_units": "units",
+        "share": "fraction"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2242,
+      "completion_tokens": 347,
+      "total_tokens": 2589
+    },
+    "timing_ms": 7188.0,
+    "estimated_cost_usd": null,
+    "request_id": "2e927df2-83d5-4fab-969f-d38781bfd9c7",
+    "question": "2018 年 7 月卖得最多的 10 个商品是什么？按已交付商品件数排，列出商品 ID、品类和销量。",
+    "created_at": "2026-11-23T05:30:48.392648+00:00"
+  },
+  "history_matches": true
+}

@@ -1,0 +1,103 @@
+{
+  "case_id": "ASK-20",
+  "question": "2018 年上半年，平台每月有多少独立买家？其中有多少人是首次在这份数据里完成一笔已交付订单？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 6 rows for the requested analysis.",
+    "table": [
+      {
+        "month": "2018-01-01",
+        "unique_buyers": 6974,
+        "first_buyers": 6842
+      },
+      {
+        "month": "2018-02-01",
+        "unique_buyers": 6400,
+        "first_buyers": 6288
+      },
+      {
+        "month": "2018-03-01",
+        "unique_buyers": 6914,
+        "first_buyers": 6774
+      },
+      {
+        "month": "2018-04-01",
+        "unique_buyers": 6744,
+        "first_buyers": 6582
+      },
+      {
+        "month": "2018-05-01",
+        "unique_buyers": 6693,
+        "first_buyers": 6506
+      },
+      {
+        "month": "2018-06-01",
+        "unique_buyers": 6061,
+        "first_buyers": 5878
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH buyer_orders AS (SELECT customer_unique_id AS buyer_id, order_purchase_timestamp AS purchased\n    FROM orders JOIN customers USING (customer_id)\n    WHERE order_status = 'delivered' AND customer_unique_id IS NOT NULL\n      AND order_purchase_timestamp IS NOT NULL), first_order AS (SELECT buyer_id, min(purchased) AS first_purchase FROM buyer_orders GROUP BY buyer_id)\n    SELECT date_trunc('month', purchased)::DATE AS month,\n           count(DISTINCT buyer_id) AS unique_buyers,\n           count(DISTINCT buyer_id) FILTER (WHERE first_purchase >= DATE '2018-01-01' AND first_purchase < DATE '2018-07-01'\n               AND date_trunc('month', first_purchase) = date_trunc('month', purchased)) AS first_buyers\n    FROM buyer_orders JOIN first_order USING (buyer_id)\n    WHERE purchased >= DATE '2018-01-01' AND purchased < DATE '2018-07-01'\n    GROUP BY month ORDER BY month) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2018-07-01",
+        "operation": "buyer_activity"
+      },
+      "metric_ids": [],
+      "grain": "purchase month",
+      "row_count": 6,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "Buyer counts use the stable cross-order identity and delivered purchases. First means first observed in the snapshot."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 5957.74,
+      "sql_ms": 402.48,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "4fb8dd2da2575c378e453521a89314ad",
+          "outcome": "ok",
+          "elapsed_ms": 5957.74
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-01-01",
+        "end": "2018-07-01",
+        "operation": "buyer_activity"
+      },
+      "units": {
+        "unique_buyers": "buyers",
+        "first_buyers": "buyers"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2233,
+      "completion_tokens": 275,
+      "total_tokens": 2508
+    },
+    "timing_ms": 6391.0,
+    "estimated_cost_usd": null,
+    "request_id": "0574d989-94a8-4637-bd4d-083f6852a4c6",
+    "question": "2018 年上半年，平台每月有多少独立买家？其中有多少人是首次在这份数据里完成一笔已交付订单？",
+    "created_at": "2026-11-23T05:31:37.022563+00:00"
+  },
+  "history_matches": true
+}

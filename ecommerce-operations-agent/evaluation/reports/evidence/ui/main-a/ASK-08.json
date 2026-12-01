@@ -1,0 +1,311 @@
+{
+    "id":  "ASK-08",
+    "original_input":  "2018 年 7 月比 6 月多卖了多少钱？买家数、购买频次和客单价各变了多少？哪些品类对成交额增长贡献最大？",
+    "started_utc":  "2026-11-22T05:23:28.0930491+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年 7 月比 6 月多卖了多少钱？买家数、购买频次和客单价各变了多少？哪些品类对成交额增长贡献最大？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "From 2018-06 to 2018-07, delivered item revenue moved from BRL 856,077.86 to BRL 867,953.46. Buyers moved from 6,061 to 6,100, orders per identified buyer from 1.006 to 1.010, and average order value from BRL 140.36 to BRL 140.92. The largest category gain shown was watches_gifts (BRL +10,137.22). The largest category decline shown was bed_bath_table (BRL -16,451.85).",
+                     "table":  [
+                                   {
+                                       "measure":  "Item revenue",
+                                       "unit":  "BRL",
+                                       "previous_value":  856077.86,
+                                       "latest_value":  867953.46,
+                                       "change":  11875.6,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Delivered orders",
+                                       "unit":  "orders",
+                                       "previous_value":  6099.0,
+                                       "latest_value":  6159.0,
+                                       "change":  60.0,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Buyers",
+                                       "unit":  "identified buyers",
+                                       "previous_value":  6061.0,
+                                       "latest_value":  6100.0,
+                                       "change":  39.0,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Orders per buyer",
+                                       "unit":  "orders / buyer",
+                                       "previous_value":  1.006,
+                                       "latest_value":  1.01,
+                                       "change":  0.003,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Average order value",
+                                       "unit":  "BRL / order",
+                                       "previous_value":  140.364,
+                                       "latest_value":  140.924,
+                                       "change":  0.561,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Category / bed_bath_table",
+                                       "unit":  "BRL",
+                                       "previous_value":  70857.08,
+                                       "latest_value":  54405.23,
+                                       "change":  -16451.85,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Category / watches_gifts",
+                                       "unit":  "BRL",
+                                       "previous_value":  85027.57,
+                                       "latest_value":  95164.79,
+                                       "change":  10137.22,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Category / sports_leisure",
+                                       "unit":  "BRL",
+                                       "previous_value":  44916.01,
+                                       "latest_value":  54015.89,
+                                       "change":  9099.88,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Category / baby",
+                                       "unit":  "BRL",
+                                       "previous_value":  30550.32,
+                                       "latest_value":  21834.12,
+                                       "change":  -8716.2,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   },
+                                   {
+                                       "measure":  "Category / musical_instruments",
+                                       "unit":  "BRL",
+                                       "previous_value":  16177.92,
+                                       "latest_value":  7871.93,
+                                       "change":  -8305.99,
+                                       "previous_month":  "2018-06-01",
+                                       "latest_month":  "2018-07-01"
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-01-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272019-01-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 \n    ORDER BY latest DESC LIMIT 1\n), monthly AS (\n    SELECT date_trunc(\u0027month\u0027, o.purchased_at)::DATE AS month, count(*) AS orders,\n           count(DISTINCT c.customer_unique_id) AS buyers,\n           count(c.customer_unique_id) / nullif(buyers, 0) AS frequency,\n           sum(o.item_revenue) AS revenue, revenue / orders AS aov\n    FROM order_summary o\n    LEFT JOIN customers c USING(customer_id)\n    CROSS JOIN window_months w\n    WHERE o.status = \u0027delivered\u0027 AND o.purchased_at \u003e= previous AND o.purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY month\n), categories AS (\n    SELECT category, coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003c latest), 0) AS prev,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= latest), 0) AS curr\n    FROM category_sales CROSS JOIN window_months\n    WHERE purchased_at \u003e= previous AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY category ORDER BY abs(curr - prev) DESC, category LIMIT 5\n), measures AS (\n    SELECT v.position, v.measure, v.unit, v.previous_value, v.latest_value\n    FROM window_months JOIN monthly p ON p.month = previous JOIN monthly c ON c.month = latest,\n    LATERAL (VALUES\n      (1, \u0027Item revenue\u0027, \u0027BRL\u0027, p.revenue, c.revenue), (2, \u0027Delivered orders\u0027, \u0027orders\u0027, p.orders, c.orders),\n      (3, \u0027Buyers\u0027, \u0027identified buyers\u0027, p.buyers, c.buyers), (4, \u0027Orders per buyer\u0027, \u0027orders / buyer\u0027, p.frequency, c.frequency),\n      (5, \u0027Average order value\u0027, \u0027BRL / order\u0027, p.aov, c.aov)\n    ) AS v(position, measure, unit, previous_value, latest_value)\n    UNION ALL SELECT 6, \u0027Category / \u0027 || category, \u0027BRL\u0027, prev, curr FROM categories\n)\nSELECT measure, unit, round(previous_value, 3) AS previous_value, round(latest_value, 3) AS latest_value,\n       round(latest_value - previous_value, 3) AS change, previous AS previous_month, latest AS latest_month\nFROM measures CROSS JOIN window_months ORDER BY position, abs(change) DESC NULLS LAST, measure",
+                                      "filters":  {
+                                                      "start":  "2018-01-01",
+                                                      "end":  "2019-01-01"
+                                                  },
+                                      "metric_ids":  [
+
+                                                     ],
+                                      "grain":  null,
+                                      "row_count":  10,
+                                      "truncated":  false,
+                                      "generated_sql":  false,
+                                      "sql_success":  true,
+                                      "warnings":  [
+                                                       "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                                                       "Two consecutive covered months of delivered purchases. Amounts exclude freight."
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  6335.57,
+                                      "sql_ms":  178.59,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "skill",
+                                                   "skill_id":  "sales-growth",
+                                                   "dimension":  "total",
+                                                   "year":  2018,
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "skill_id":  "sales-growth",
+                                      "scope":  "Two consecutive covered months of delivered purchases. Amounts exclude freight.",
+                                      "steps":  [
+                                                    "Choose the latest pair of covered months.",
+                                                    "Compare orders, buyers, orders per buyer and average order value.",
+                                                    "Identify the largest category contributions to the revenue change."
+                                                ],
+                                      "execution":  "local_skill",
+                                      "skill_version":  "1.1",
+                                      "metric_definitions":  {
+
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1098,
+                                   "completion_tokens":  197,
+                                   "total_tokens":  1295
+                               },
+                     "timing_ms":  6563.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "165fe2b0-cf8b-4ee8-b9b9-31f3ee207ab4",
+                     "question":  "2018 年 7 月比 6 月多卖了多少钱？买家数、购买频次和客单价各变了多少？哪些品类对成交额增长贡献最大？",
+                     "created_at":  "2026-11-22T05:23:34.664409+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\nLocal analysis skill\n6,563 ms"
+                          ],
+               "answer":  [
+                              "From 2018-06 to 2018-07, delivered item revenue moved from BRL 856,077.86 to BRL 867,953.46. Buyers moved from 6,061 to 6,100, orders per identified buyer from 1.006 to 1.010, and average order value from BRL 140.36 to BRL 140.92. The largest category gain shown was watches_gifts (BRL +10,137.22). The largest category decline shown was bed_bath_table (BRL -16,451.85)."
+                          ],
+               "notes":  [
+                             "Only whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.",
+                             "Two consecutive covered months of delivered purchases. Amounts exclude freight."
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Query data",
+                                  "head":  [
+                                               "Measure",
+                                               "Unit",
+                                               "Previous value",
+                                               "Latest value",
+                                               "Change",
+                                               "Previous month",
+                                               "Latest month"
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "Item revenue",
+                                                   "BRL",
+                                                   "856077.86",
+                                                   "867953.46",
+                                                   "11875.6",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Delivered orders",
+                                                   "orders",
+                                                   "6099",
+                                                   "6159",
+                                                   "60",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Buyers",
+                                                   "identified buyers",
+                                                   "6061",
+                                                   "6100",
+                                                   "39",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Orders per buyer",
+                                                   "orders / buyer",
+                                                   "1.006",
+                                                   "1.01",
+                                                   "0.003",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Average order value",
+                                                   "BRL / order",
+                                                   "140.364",
+                                                   "140.924",
+                                                   "0.561",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Category / bed_bath_table",
+                                                   "BRL",
+                                                   "70857.08",
+                                                   "54405.23",
+                                                   "-16451.85",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Category / watches_gifts",
+                                                   "BRL",
+                                                   "85027.57",
+                                                   "95164.79",
+                                                   "10137.22",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Category / sports_leisure",
+                                                   "BRL",
+                                                   "44916.01",
+                                                   "54015.89",
+                                                   "9099.88",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Category / baby",
+                                                   "BRL",
+                                                   "30550.32",
+                                                   "21834.12",
+                                                   "-8716.2",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ],
+                                               [
+                                                   "Category / musical_instruments",
+                                                   "BRL",
+                                                   "16177.92",
+                                                   "7871.93",
+                                                   "-8305.99",
+                                                   "2018-06-01",
+                                                   "2018-07-01"
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\nLocal analysis skill\n6,563 ms\n\nFrom 2018-06 to 2018-07, delivered item revenue moved from BRL 856,077.86 to BRL 867,953.46. Buyers moved from 6,061 to 6,100, orders per identified buyer from 1.006 to 1.010, and average order value from BRL 140.36 to BRL 140.92. The largest category gain shown was watches_gifts (BRL +10,137.22). The largest category decline shown was bed_bath_table (BRL -16,451.85).\n\nReading the result\nOnly whole calendar months inside the observed delivered-purchase span and selected dates qualify. Each month needs purchases in its first and last week.\nTwo consecutive covered months of delivered purchases. Amounts exclude freight.\nQuery data\nQuery data\nMeasure\tUnit\tPrevious value\tLatest value\tChange\tPrevious month\tLatest month\nItem revenue\tBRL\t856077.86\t867953.46\t11875.6\t2018-06-01\t2018-07-01\nDelivered orders\torders\t6099\t6159\t60\t2018-06-01\t2018-07-01\nBuyers\tidentified buyers\t6061\t6100\t39\t2018-06-01\t2018-07-01\nOrders per buyer\torders / buyer\t1.006\t1.01\t0.003\t2018-06-01\t2018-07-01\nAverage order value\tBRL / order\t140.364\t140.924\t0.561\t2018-06-01\t2018-07-01\nCategory / bed_bath_table\tBRL\t70857.08\t54405.23\t-16451.85\t2018-06-01\t2018-07-01\nCategory / watches_gifts\tBRL\t85027.57\t95164.79\t10137.22\t2018-06-01\t2018-07-01\nCategory / sports_leisure\tBRL\t44916.01\t54015.89\t9099.88\t2018-06-01\t2018-07-01\nCategory / baby\tBRL\t30550.32\t21834.12\t-8716.2\t2018-06-01\t2018-07-01\nCategory / musical_instruments\tBRL\t16177.92\t7871.93\t-8305.99\t2018-06-01\t2018-07-01\nQuery evidence and SQL"
+           },
+    "request_id":  "165fe2b0-cf8b-4ee8-b9b9-31f3ee207ab4",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "WITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-01-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272019-01-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 \n    ORDER BY latest DESC LIMIT 1\n), monthly AS (\n    SELECT date_trunc(\u0027month\u0027, o.purchased_at)::DATE AS month, count(*) AS orders,\n           count(DISTINCT c.customer_unique_id) AS buyers,\n           count(c.customer_unique_id) / nullif(buyers, 0) AS frequency,\n           sum(o.item_revenue) AS revenue, revenue / orders AS aov\n    FROM order_summary o\n    LEFT JOIN customers c USING(customer_id)\n    CROSS JOIN window_months w\n    WHERE o.status = \u0027delivered\u0027 AND o.purchased_at \u003e= previous AND o.purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY month\n), categories AS (\n    SELECT category, coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003c latest), 0) AS prev,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= latest), 0) AS curr\n    FROM category_sales CROSS JOIN window_months\n    WHERE purchased_at \u003e= previous AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY category ORDER BY abs(curr - prev) DESC, category LIMIT 5\n), measures AS (\n    SELECT v.position, v.measure, v.unit, v.previous_value, v.latest_value\n    FROM window_months JOIN monthly p ON p.month = previous JOIN monthly c ON c.month = latest,\n    LATERAL (VALUES\n      (1, \u0027Item revenue\u0027, \u0027BRL\u0027, p.revenue, c.revenue), (2, \u0027Delivered orders\u0027, \u0027orders\u0027, p.orders, c.orders),\n      (3, \u0027Buyers\u0027, \u0027identified buyers\u0027, p.buyers, c.buyers), (4, \u0027Orders per buyer\u0027, \u0027orders / buyer\u0027, p.frequency, c.frequency),\n      (5, \u0027Average order value\u0027, \u0027BRL / order\u0027, p.aov, c.aov)\n    ) AS v(position, measure, unit, previous_value, latest_value)\n    UNION ALL SELECT 6, \u0027Category / \u0027 || category, \u0027BRL\u0027, prev, curr FROM categories\n)\nSELECT measure, unit, round(previous_value, 3) AS previous_value, round(latest_value, 3) AS latest_value,\n       round(latest_value - previous_value, 3) AS change, previous AS previous_month, latest AS latest_month\nFROM measures CROSS JOIN window_months ORDER BY position, abs(change) DESC NULLS LAST, measure",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nWITH delivered_dates AS (\n    SELECT purchased_at::DATE AS day FROM order_summary WHERE status = \u0027delivered\u0027\n), coverage AS (\n    SELECT min(day) AS first_day, max(day) AS last_day FROM delivered_dates\n), covered AS (\n    SELECT date_trunc(\u0027month\u0027, day)::DATE AS month\n    FROM delivered_dates, coverage WHERE day IS NOT NULL\n    GROUP BY month, first_day, last_day\n    HAVING month \u003e= greatest(first_day, DATE \u00272018-01-01\u0027)\n       AND last_day(month) \u003c= last_day AND last_day(month) \u003c DATE \u00272019-01-01\u0027\n       AND min(day) \u003c= month + 6 AND max(day) \u003e= last_day(month) - 6\n), window_months AS (\n    SELECT c.month AS latest, p.month AS previous\n    FROM covered c JOIN covered p ON p.month = c.month - INTERVAL \u00271 month\u0027 \n    ORDER BY latest DESC LIMIT 1\n), monthly AS (\n    SELECT date_trunc(\u0027month\u0027, o.purchased_at)::DATE AS month, count(*) AS orders,\n           count(DISTINCT c.customer_unique_id) AS buyers,\n           count(c.customer_unique_id) / nullif(buyers, 0) AS frequency,\n           sum(o.item_revenue) AS revenue, revenue / orders AS aov\n    FROM order_summary o\n    LEFT JOIN customers c USING(customer_id)\n    CROSS JOIN window_months w\n    WHERE o.status = \u0027delivered\u0027 AND o.purchased_at \u003e= previous AND o.purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY month\n), categories AS (\n    SELECT category, coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003c latest), 0) AS prev,\n           coalesce(sum(item_revenue) FILTER (WHERE purchased_at \u003e= latest), 0) AS curr\n    FROM category_sales CROSS JOIN window_months\n    WHERE purchased_at \u003e= previous AND purchased_at \u003c latest + INTERVAL \u00271 month\u0027\n    GROUP BY category ORDER BY abs(curr - prev) DESC, category LIMIT 5\n), measures AS (\n    SELECT v.position, v.measure, v.unit, v.previous_value, v.latest_value\n    FROM window_months JOIN monthly p ON p.month = previous JOIN monthly c ON c.month = latest,\n    LATERAL (VALUES\n      (1, \u0027Item revenue\u0027, \u0027BRL\u0027, p.revenue, c.revenue), (2, \u0027Delivered orders\u0027, \u0027orders\u0027, p.orders, c.orders),\n      (3, \u0027Buyers\u0027, \u0027identified buyers\u0027, p.buyers, c.buyers), (4, \u0027Orders per buyer\u0027, \u0027orders / buyer\u0027, p.frequency, c.frequency),\n      (5, \u0027Average order value\u0027, \u0027BRL / order\u0027, p.aov, c.aov)\n    ) AS v(position, measure, unit, previous_value, latest_value)\n    UNION ALL SELECT 6, \u0027Category / \u0027 || category, \u0027BRL\u0027, prev, curr FROM categories\n)\nSELECT measure, unit, round(previous_value, 3) AS previous_value, round(latest_value, 3) AS latest_value,\n       round(latest_value - previous_value, 3) AS change, previous AS previous_month, latest AS latest_month\nFROM measures CROSS JOIN window_months ORDER BY position, abs(change) DESC NULLS LAST, measure\nMetrics, filters, and execution details\nRequest ID\n165fe2b0-cf8b-4ee8-b9b9-31f3ee207ab4\nFilters\nStart date\n2018-01-01\nEnd date (exclusive)\n2019-01-01\nMetric IDs\nNone\nGrain\n—\nRows returned\n10\nResult truncated\nNo\nSQL generated\nNo\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n6335.57\nSQL time (ms)\n178.59\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nskill\nSkill id\nsales-growth\nGrouping\ntotal\nYear\n2018\nStatus\ndelivered\nGrain\ntimestamp\nSkill id\nsales-growth\nScope\nTwo consecutive covered months of delivered purchases. Amounts exclude freight.\nSteps\nChoose the latest pair of covered months.\nCompare orders, buyers, orders per buyer and average order value.\nIdentify the largest category contributions to the revenue change.\nExecution\nlocal_skill\nSkill version\n1.1\nMetric definitions\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:23:34.7395739+00:00"
+}

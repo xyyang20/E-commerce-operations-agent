@@ -1,0 +1,120 @@
+{
+  "case_id": "ASK-19",
+  "question": "2018 年 SP 州成交额最高的 5 个品类是哪些？它们按同期全平台成交额分别排第几？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 5 rows for the requested analysis.",
+    "table": [
+      {
+        "state": "SP",
+        "category": "health_beauty",
+        "region_item_revenue": 298148.4,
+        "platform_item_revenue": 755724.5,
+        "region_rank": 1,
+        "platform_rank": 1
+      },
+      {
+        "state": "SP",
+        "category": "bed_bath_table",
+        "region_item_revenue": 267983.44,
+        "platform_item_revenue": 532358.85,
+        "region_rank": 2,
+        "platform_rank": 3
+      },
+      {
+        "state": "SP",
+        "category": "watches_gifts",
+        "region_item_revenue": 245785.97,
+        "platform_item_revenue": 687855.2,
+        "region_rank": 3,
+        "platform_rank": 2
+      },
+      {
+        "state": "SP",
+        "category": "sports_leisure",
+        "region_item_revenue": 211433.8,
+        "platform_item_revenue": 517166.26,
+        "region_rank": 4,
+        "platform_rank": 4
+      },
+      {
+        "state": "SP",
+        "category": "computers_accessories",
+        "region_item_revenue": 208296.29,
+        "platform_item_revenue": 496269.3,
+        "region_rank": 5,
+        "platform_rank": 5
+      }
+    ],
+    "chart": null,
+    "evidence": {
+      "sql": "SELECT * FROM (WITH totals AS (\n        SELECT category, sum(item_revenue) AS platform_item_revenue,\n               sum(item_revenue) FILTER (WHERE state = 'SP') AS region_item_revenue\n        FROM category_sales WHERE purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2019-01-01'\n        GROUP BY category\n    ), platform AS (\n        SELECT *, row_number() OVER (ORDER BY platform_item_revenue DESC, category) AS platform_rank\n        FROM totals\n    )\n    SELECT 'SP' AS state, category, region_item_revenue, platform_item_revenue,\n           row_number() OVER (ORDER BY region_item_revenue DESC, category) AS region_rank, platform_rank\n    FROM platform WHERE region_item_revenue IS NOT NULL\n    ORDER BY region_rank LIMIT 5) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "regional_category_rank",
+        "limit": 5,
+        "state": "SP",
+        "status": "delivered"
+      },
+      "metric_ids": [],
+      "grain": "category",
+      "row_count": 5,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [
+        "The regional rank uses customer destination; platform rank uses all destinations in the same period."
+      ],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 8386.69,
+      "sql_ms": 427.18,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "cccf70d558790c2b8b2a45cdb9726cd9",
+          "outcome": "ok",
+          "elapsed_ms": 8386.69
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "regional_category_rank",
+        "arguments": {
+          "limit": 5,
+          "state": "SP"
+        }
+      },
+      "units": {
+        "region_item_revenue": "BRL",
+        "platform_item_revenue": "BRL"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {},
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2238,
+      "completion_tokens": 344,
+      "total_tokens": 2582
+    },
+    "timing_ms": 8875.0,
+    "estimated_cost_usd": null,
+    "request_id": "ca33fb1c-111d-4eda-843c-89cc58237637",
+    "question": "2018 年 SP 州成交额最高的 5 个品类是哪些？它们按同期全平台成交额分别排第几？",
+    "created_at": "2026-11-23T06:37:54.837776+00:00"
+  },
+  "history_matches": true
+}

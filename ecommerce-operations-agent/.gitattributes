@@ -1,0 +1,7 @@
+# Store text with LF in the repository; Windows checkouts still get CRLF locally.
+* text=auto
+*.png binary
+*.pdf binary
+*.mp4 binary
+*.zip binary
+*.duckdb binary

@@ -1,0 +1,120 @@
+{
+  "case_id": "ASK-51",
+  "question": "2018 年 7 月，按已交付订单的商品成交额排前 5 的品类有哪些？",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 5 rows for the requested analysis.",
+    "table": [
+      {
+        "category": "health_beauty",
+        "item_revenue": 103524.22
+      },
+      {
+        "category": "watches_gifts",
+        "item_revenue": 95164.79
+      },
+      {
+        "category": "housewares",
+        "item_revenue": 62583.3
+      },
+      {
+        "category": "bed_bath_table",
+        "item_revenue": 54405.23
+      },
+      {
+        "category": "sports_leisure",
+        "item_revenue": 54015.89
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "x": "category",
+      "y": "item_revenue"
+    },
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT category, sum(item_revenue) AS item_revenue FROM category_sales AS facts WHERE purchased_at >= DATE '2018-07-01' AND purchased_at < DATE '2018-08-01' GROUP BY ALL ORDER BY item_revenue DESC, category LIMIT 5) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "sales_metrics",
+        "metrics": [
+          "item_revenue"
+        ],
+        "dimension": "category",
+        "limit": 5,
+        "include_share": false,
+        "status": "delivered"
+      },
+      "metric_ids": [
+        "item_revenue"
+      ],
+      "grain": "category",
+      "row_count": 5,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 0,
+      "model_ms": 9503.21,
+      "sql_ms": 375.34,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "f5e226b386593009dce5a6feb2a566c4",
+          "outcome": "ok",
+          "elapsed_ms": 9503.21
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-07-01",
+        "end": "2018-08-01",
+        "operation": "sales_metrics",
+        "arguments": {
+          "metrics": [
+            "item_revenue"
+          ],
+          "dimension": "category",
+          "limit": 5
+        }
+      },
+      "units": {
+        "item_revenue": "BRL"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {
+        "item_revenue": "Sum of delivered item prices, excluding freight."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 2233,
+      "completion_tokens": 417,
+      "total_tokens": 2650
+    },
+    "charts": [
+      {
+        "type": "bar",
+        "x": "category",
+        "y": "item_revenue",
+        "unit": "BRL"
+      }
+    ],
+    "timing_ms": 9969.0,
+    "estimated_cost_usd": null,
+    "request_id": "dc41ae44-c77c-45f0-a1ea-6d5b4fa9e5b9",
+    "question": "2018 年 7 月，按已交付订单的商品成交额排前 5 的品类有哪些？",
+    "created_at": "2026-11-23T06:40:02.928421+00:00"
+  },
+  "history_matches": true
+}

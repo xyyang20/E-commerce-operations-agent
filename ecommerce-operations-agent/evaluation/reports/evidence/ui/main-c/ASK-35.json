@@ -1,0 +1,165 @@
+{
+    "id":  "ASK-35",
+    "original_input":  "配送延迟与差评是否相关？",
+    "started_utc":  "2026-11-22T05:27:24.9698181+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "配送延迟与差评是否相关？",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "The late group’s negative review rate differs from the on-time group’s by +44.84 percentage points. This observational comparison cannot establish causation.",
+                     "table":  [
+                                   {
+                                       "group":  "late",
+                                       "n":  7661,
+                                       "negative":  4142,
+                                       "rate":  0.5406604881869208
+                                   },
+                                   {
+                                       "group":  "on_time",
+                                       "n":  88163,
+                                       "negative":  8130,
+                                       "rate":  0.09221555527829135
+                                   }
+                               ],
+                     "chart":  null,
+                     "evidence":  {
+                                      "sql":  "SELECT late_timestamp AS late, count(*) AS n,\n       count(*) FILTER (WHERE review_score \u003c= 2) AS negative\nFROM order_review_delivery WHERE TRUE GROUP BY 1 ORDER BY 1",
+                                      "filters":  {
+                                                      "start":  null,
+                                                      "end":  null,
+                                                      "status":  "delivered"
+                                                  },
+                                      "metric_ids":  [
+                                                         "negative_rate",
+                                                         "risk_difference"
+                                                     ],
+                                      "grain":  "timestamp",
+                                      "row_count":  2,
+                                      "truncated":  false,
+                                      "generated_sql":  true,
+                                      "sql_success":  true,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  5786.1,
+                                      "sql_ms":  null,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "investigation",
+                                                   "dimension":  "total",
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "statistics_ms":  249.06,
+                                      "statistics":  {
+                                                         "risk_difference":  0.44844493290862947,
+                                                         "ci95":  [
+                                                                      0.43710308197690206,
+                                                                      0.45974061591056326
+                                                                  ],
+                                                         "p_value":  0.0,
+                                                         "test":  "pearson_chi2",
+                                                         "exclusions":  {
+                                                                            "total_orders":  99441,
+                                                                            "not_delivered":  2963,
+                                                                            "missing_delivery_time":  8,
+                                                                            "no_valid_review":  646,
+                                                                            "included_orders":  95824
+                                                                        },
+                                                         "limitations":  [
+                                                                             "Observational association only. Unmeasured differences between orders can affect both delivery and ratings.",
+                                                                             "Only delivered orders with a valid review and both delivery timestamps enter the comparison.",
+                                                                             "The p-value is below floating-point precision. Report p \u003c 0.001."
+                                                                         ],
+                                                         "exclusions_sql":  "WITH scoped AS (\n    SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date,\n           order_purchase_timestamp AS purchased_at FROM orders WHERE TRUE\n), decisions AS (\n    SELECT CASE WHEN o.order_status IS DISTINCT FROM \u0027delivered\u0027 THEN \u0027not_delivered\u0027\n        WHEN o.order_delivered_customer_date IS NULL OR o.order_estimated_delivery_date IS NULL THEN \u0027missing_delivery_time\u0027\n        WHEN r.order_id IS NULL THEN \u0027no_valid_review\u0027 ELSE \u0027included_orders\u0027 END AS reason\n    FROM scoped o LEFT JOIN order_review_delivery r USING(order_id)\n)\nSELECT count(*) AS total_orders, count(*) FILTER (WHERE reason=\u0027not_delivered\u0027) AS not_delivered,\n    count(*) FILTER (WHERE reason=\u0027missing_delivery_time\u0027) AS missing_delivery_time,\n    count(*) FILTER (WHERE reason=\u0027no_valid_review\u0027) AS no_valid_review,\n    count(*) FILTER (WHERE reason=\u0027included_orders\u0027) AS included_orders FROM decisions"
+                                                     },
+                                      "metric_definitions":  {
+                                                                 "negative_rate":  "Share scoring 1 or 2 among eligible delivered orders, using one review per order.",
+                                                                 "risk_difference":  "Late minus on-time order-level negative review rate."
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1067,
+                                   "completion_tokens":  289,
+                                   "total_tokens":  1356
+                               },
+                     "timing_ms":  6063.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "ede26e17-6263-49b0-a9ef-69a4d954835d",
+                     "question":  "配送延迟与差评是否相关？",
+                     "created_at":  "2026-11-22T05:27:31.059935+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\n6,063 ms"
+                          ],
+               "answer":  [
+                              "The late group’s negative review rate differs from the on-time group’s by +44.84 percentage points. This observational comparison cannot establish causation."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+
+                         ],
+               "tables":  [
+                              {
+                                  "caption":  "Query data",
+                                  "head":  [
+                                               "Group",
+                                               "Orders",
+                                               "Orders with negative reviews",
+                                               "Negative review rate"
+                                           ],
+                                  "rows":  [
+                                               [
+                                                   "late",
+                                                   "7661",
+                                                   "4142",
+                                                   "0.5406604881869208"
+                                               ],
+                                               [
+                                                   "on_time",
+                                                   "88163",
+                                                   "8130",
+                                                   "0.09221555527829135"
+                                               ]
+                                           ]
+                              }
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\n6,063 ms\n\nThe late group’s negative review rate differs from the on-time group’s by +44.84 percentage points. This observational comparison cannot establish causation.\n\nQuery data\nQuery data\nGroup\tOrders\tOrders with negative reviews\tNegative review rate\nlate\t7661\t4142\t0.5406604881869208\non_time\t88163\t8130\t0.09221555527829135\nQuery evidence and SQL"
+           },
+    "request_id":  "ede26e17-6263-49b0-a9ef-69a4d954835d",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "SELECT late_timestamp AS late, count(*) AS n,\n       count(*) FILTER (WHERE review_score \u003c= 2) AS negative\nFROM order_review_delivery WHERE TRUE GROUP BY 1 ORDER BY 1",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nSELECT late_timestamp AS late, count(*) AS n,\n       count(*) FILTER (WHERE review_score \u003c= 2) AS negative\nFROM order_review_delivery WHERE TRUE GROUP BY 1 ORDER BY 1\nMetrics, filters, and execution details\nRequest ID\nede26e17-6263-49b0-a9ef-69a4d954835d\nFilters\nStart date\n—\nEnd date (exclusive)\n—\nStatus\ndelivered\nMetric IDs\nnegative_rate\nrisk_difference\nGrain\ntimestamp\nRows returned\n2\nResult truncated\nNo\nSQL generated\nYes\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n5786.1\nSQL time (ms)\n—\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\ninvestigation\nGrouping\ntotal\nStatus\ndelivered\nGrain\ntimestamp\nStatistical analysis time (ms)\n249.06\nStatistics\nDifference in negative review rates\n0.44844493290862947\n95% confidence interval\n0.43710308197690206\n0.45974061591056326\np-value\n0\nStatistical test\npearson_chi2\nExclusions\nOrders in scope\n99441\nUndelivered orders\n2963\nMissing delivery timestamps\n8\nNo valid review\n646\nIncluded orders\n95824\nLimitations\nObservational association only. Unmeasured differences between orders can affect both delivery and ratings.\nOnly delivered orders with a valid review and both delivery timestamps enter the comparison.\nThe p-value is below floating-point precision. Report p \u003c 0.001.\nExclusions sql\nWITH scoped AS (\n    SELECT order_id, order_status, order_delivered_customer_date, order_estimated_delivery_date,\n           order_purchase_timestamp AS purchased_at FROM orders WHERE TRUE\n), decisions AS (\n    SELECT CASE WHEN o.order_status IS DISTINCT FROM \u0027delivered\u0027 THEN \u0027not_delivered\u0027\n        WHEN o.order_delivered_customer_date IS NULL OR o.order_estimated_delivery_date IS NULL THEN \u0027missing_delivery_time\u0027\n        WHEN r.order_id IS NULL THEN \u0027no_valid_review\u0027 ELSE \u0027included_orders\u0027 END AS reason\n    FROM scoped o LEFT JOIN order_review_delivery r USING(order_id)\n)\nSELECT count(*) AS total_orders, count(*) FILTER (WHERE reason=\u0027not_delivered\u0027) AS not_delivered,\n    count(*) FILTER (WHERE reason=\u0027missing_delivery_time\u0027) AS missing_delivery_time,\n    count(*) FILTER (WHERE reason=\u0027no_valid_review\u0027) AS no_valid_review,\n    count(*) FILTER (WHERE reason=\u0027included_orders\u0027) AS included_orders FROM decisions\nMetric definitions\nNegative review rate\nShare scoring 1 or 2 among eligible delivered orders, using one review per order.\nDifference in negative review rates\nLate minus on-time order-level negative review rate.\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:27:31.2350818+00:00"
+}

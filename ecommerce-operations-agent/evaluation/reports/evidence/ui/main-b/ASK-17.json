@@ -1,0 +1,210 @@
+{
+    "id":  "ASK-17",
+    "original_input":  "2018 年哪个收货州的已交付订单最多？给我看前 5 名和各州占全平台的比例。",
+    "started_utc":  "2026-11-22T05:24:15.1410233+00:00",
+    "browser_url":  "http://127.0.0.1:18732/#ask",
+    "form":  {
+                 "dates":  [
+                               "",
+                               ""
+                           ],
+                 "language":  "en",
+                 "custom":  true
+             },
+    "textarea_exact":  true,
+    "browser_request":  {
+                            "question":  "2018 年哪个收货州的已交付订单最多？给我看前 5 名和各州占全平台的比例。",
+                            "language":  "en"
+                        },
+    "browser_request_exact":  true,
+    "http_status":  200,
+    "response_mime_type":  "application/json",
+    "response":  {
+                     "status":  "ok",
+                     "mode":  "model",
+                     "answer":  "Returned 5 groups. For SP, order count is 23,335.",
+                     "table":  [
+                                   {
+                                       "state":  "SP",
+                                       "order_count":  23335
+                                   },
+                                   {
+                                       "state":  "RJ",
+                                       "order_count":  6342
+                                   },
+                                   {
+                                       "state":  "MG",
+                                       "order_count":  6079
+                                   },
+                                   {
+                                       "state":  "RS",
+                                       "order_count":  2737
+                                   },
+                                   {
+                                       "state":  "PR",
+                                       "order_count":  2711
+                                   }
+                               ],
+                     "chart":  {
+                                   "type":  "bar",
+                                   "x":  "state",
+                                   "y":  "order_count"
+                               },
+                     "evidence":  {
+                                      "sql":  "SELECT * FROM (SELECT state AS state, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) GROUP BY state ORDER BY order_count DESC, state ASC LIMIT 5) AS result LIMIT 1001",
+                                      "filters":  {
+                                                      "status":  "delivered",
+                                                      "start":  "2018-01-01",
+                                                      "end":  "2019-01-01"
+                                                  },
+                                      "metric_ids":  [
+                                                         "order_count"
+                                                     ],
+                                      "grain":  "state",
+                                      "row_count":  5,
+                                      "truncated":  false,
+                                      "generated_sql":  true,
+                                      "sql_success":  true,
+                                      "warnings":  [
+
+                                                   ],
+                                      "language":  "en",
+                                      "variant":  "full",
+                                      "repairs":  0,
+                                      "model_ms":  19582.15,
+                                      "sql_ms":  428.68,
+                                      "model":  "deepseek-v4-pro",
+                                      "prompt_version":  "commerce-plan-3",
+                                      "plan":  {
+                                                   "intent":  "sales",
+                                                   "metric":  "order_count",
+                                                   "dimension":  "state",
+                                                   "sort":  "desc",
+                                                   "limit":  5,
+                                                   "year":  2018,
+                                                   "status":  "delivered",
+                                                   "grain":  "timestamp"
+                                               },
+                                      "metric_definitions":  {
+                                                                 "order_count":  "Distinct delivered orders by purchase date."
+                                                             },
+                                      "snapshot":  "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+                                      "source":  "olist"
+                                  },
+                     "usage":  {
+                                   "prompt_tokens":  1085,
+                                   "completion_tokens":  853,
+                                   "total_tokens":  1938
+                               },
+                     "timing_ms":  20047.0,
+                     "estimated_cost_usd":  null,
+                     "request_id":  "28aa77ac-10c1-4e78-b8f0-a2af0d673dc5",
+                     "question":  "2018 年哪个收货州的已交付订单最多？给我看前 5 名和各州占全平台的比例。",
+                     "created_at":  "2026-11-22T05:24:35.211406+00:00"
+                 },
+    "runtime_errors":  [
+
+                       ],
+    "ui":  {
+               "status":  [
+                              "Success\nLive model\n20,047 ms"
+                          ],
+               "answer":  [
+                              "Returned 5 groups. For SP, order count is 23,335."
+                          ],
+               "notes":  [
+
+                         ],
+               "chart":  [
+                             {
+                                 "kind":  "bars",
+                                 "unit":  null,
+                                 "label":  null,
+                                 "ticks":  [
+
+                                           ],
+                                 "points":  null,
+                                 "bars":  [
+                                              {
+                                                  "label":  "SP",
+                                                  "value":  "23,335"
+                                              },
+                                              {
+                                                  "label":  "RJ",
+                                                  "value":  "6,342"
+                                              },
+                                              {
+                                                  "label":  "MG",
+                                                  "value":  "6,079"
+                                              },
+                                              {
+                                                  "label":  "RS",
+                                                  "value":  "2,737"
+                                              },
+                                              {
+                                                  "label":  "PR",
+                                                  "value":  "2,711"
+                                              }
+                                          ]
+                             }
+                         ],
+               "tables":  [
+
+                          ],
+               "visible":  "Analysis result\nExport result\nSuccess\nLive model\n20,047 ms\n\nReturned 5 groups. For SP, order count is 23,335.\n\nQuery data\nChart\nTable\n01\nSP\n23,335\n02\nRJ\n6,342\n03\nMG\n6,079\n04\nRS\n2,737\n05\nPR\n2,711\nQuery evidence and SQL"
+           },
+    "ui_table":  {
+                     "status":  [
+                                    "Success\nLive model\n20,047 ms"
+                                ],
+                     "answer":  [
+                                    "Returned 5 groups. For SP, order count is 23,335."
+                                ],
+                     "notes":  [
+
+                               ],
+                     "chart":  [
+
+                               ],
+                     "tables":  [
+                                    {
+                                        "caption":  "Query data",
+                                        "head":  [
+                                                     "Customer state",
+                                                     "Orders"
+                                                 ],
+                                        "rows":  [
+                                                     [
+                                                         "SP",
+                                                         "23335"
+                                                     ],
+                                                     [
+                                                         "RJ",
+                                                         "6342"
+                                                     ],
+                                                     [
+                                                         "MG",
+                                                         "6079"
+                                                     ],
+                                                     [
+                                                         "RS",
+                                                         "2737"
+                                                     ],
+                                                     [
+                                                         "PR",
+                                                         "2711"
+                                                     ]
+                                                 ]
+                                    }
+                                ],
+                     "visible":  "Analysis result\nExport result\nSuccess\nLive model\n20,047 ms\n\nReturned 5 groups. For SP, order count is 23,335.\n\nQuery data\nChart\nTable\nQuery data\nCustomer state\tOrders\nSP\t23335\nRJ\t6342\nMG\t6079\nRS\t2737\nPR\t2711\nQuery evidence and SQL"
+                 },
+    "request_id":  "28aa77ac-10c1-4e78-b8f0-a2af0d673dc5",
+    "history_http_status":  200,
+    "history_exact_response":  false,
+    "ui_evidence":  {
+                        "sql":  "SELECT * FROM (SELECT state AS state, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) GROUP BY state ORDER BY order_count DESC, state ASC LIMIT 5) AS result LIMIT 1001",
+                        "details":  "Query evidence and SQL\nExecuted SQL\nCopy SQL\nSELECT * FROM (SELECT state AS state, COUNT(DISTINCT order_id) AS order_count FROM order_summary WHERE status = \u0027delivered\u0027 AND purchased_at \u003e= CAST(\u00272018-01-01\u0027 AS DATE) AND purchased_at \u003c CAST(\u00272019-01-01\u0027 AS DATE) GROUP BY state ORDER BY order_count DESC, state ASC LIMIT 5) AS result LIMIT 1001\nMetrics, filters, and execution details\nRequest ID\n28aa77ac-10c1-4e78-b8f0-a2af0d673dc5\nFilters\nStatus\ndelivered\nStart date\n2018-01-01\nEnd date (exclusive)\n2019-01-01\nMetric IDs\norder_count\nGrain\nstate\nRows returned\n5\nResult truncated\nNo\nSQL generated\nYes\nSQL succeeded\nYes\nAnswer language\nen\nWorkflow\nfull\nRepair attempts\n0\nModel time (ms)\n19582.15\nSQL time (ms)\n428.68\nModel\ndeepseek-v4-pro\nPrompt version\ncommerce-plan-3\nQuery plan\nIntent\nsales\nMetric\norder_count\nGrouping\nstate\nSort order\ndesc\nRow limit\n5\nYear\n2018\nStatus\ndelivered\nGrain\ntimestamp\nMetric definitions\nOrders\nDistinct delivered orders by purchase date.\nSnapshot ID\na0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840\nData source\nolist\nOpen data reference"
+                    },
+    "finished_utc":  "2026-11-22T05:24:35.2563962+00:00"
+}

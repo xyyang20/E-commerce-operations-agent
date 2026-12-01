@@ -1,0 +1,358 @@
+{
+  "coverage": 57,
+  "checks": {
+    "match": 56,
+    "mismatch": 1
+  },
+  "statuses": {
+    "ok": 53,
+    "clarification_required": 3,
+    "insufficient_data": 1
+  },
+  "median_ms": 12047.0,
+  "transport": "api_only",
+  "results": {
+    "ASK-01": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "df329079-913a-4362-ad1f-e1b62d3f1178",
+      "detail": ""
+    },
+    "ASK-02": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "9ca2a27e-4fb3-4436-8a1f-b35f967fa9e7",
+      "detail": ""
+    },
+    "ASK-03": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "f66b19d7-4127-4575-b4fe-fc89ed866458",
+      "detail": ""
+    },
+    "ASK-04": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "c59e1344-4eca-4382-a74a-8b623368b8fe",
+      "detail": ""
+    },
+    "ASK-05": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "f1e8d4ef-5fa1-463e-b1e7-a1eb6e6c0701",
+      "detail": ""
+    },
+    "ASK-06": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "db2d355e-f01d-44ac-a1af-fd06760eae43",
+      "detail": ""
+    },
+    "ASK-07": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "5975bec7-0b68-40b5-952c-537ccc888d70",
+      "detail": ""
+    },
+    "ASK-08": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "d9b1d5c6-3b2f-43fd-9d6c-aa1e61c2c640",
+      "detail": ""
+    },
+    "ASK-09": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "264d053b-27e1-4726-928b-3c6cb798a5cf",
+      "detail": ""
+    },
+    "ASK-10": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "ab502312-f374-4ed0-8fbf-0ddd30b02d2c",
+      "detail": ""
+    },
+    "ASK-11": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "e6b4d2ff-e38e-47be-bfdc-f301da496d0d",
+      "detail": ""
+    },
+    "ASK-12": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "4aaaccc8-f429-4ba5-87ff-fe082d283806",
+      "detail": ""
+    },
+    "ASK-13": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "556ee438-77ec-4a56-8d34-47dc2ad99784",
+      "detail": ""
+    },
+    "ASK-14": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "768cd152-a060-421f-9ee4-007a363402cc",
+      "detail": ""
+    },
+    "ASK-15": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "36cc025e-bd55-4ee9-a4ca-67169bfdb8b1",
+      "detail": ""
+    },
+    "ASK-16": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "178c2546-6858-4889-b408-cb5479faee81",
+      "detail": ""
+    },
+    "ASK-17": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "e676dce3-962e-44c8-ad9c-c5246db667ae",
+      "detail": ""
+    },
+    "ASK-18": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "9cfff238-2bec-4976-9fbb-972ee2dd36b1",
+      "detail": ""
+    },
+    "ASK-19": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "ca33fb1c-111d-4eda-843c-89cc58237637",
+      "detail": ""
+    },
+    "ASK-20": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "c61b2253-babc-4f8e-928d-dee33fb304e9",
+      "detail": ""
+    },
+    "ASK-21": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "2519d101-a139-45b6-aa6a-557399216f56",
+      "detail": ""
+    },
+    "ASK-22": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "b6de9378-8f75-43ea-848f-66105a56d883",
+      "detail": ""
+    },
+    "ASK-23": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "e4344dbb-8c81-40f7-aba9-0b097fb61b2e",
+      "detail": ""
+    },
+    "ASK-24": {
+      "comparison": "mismatch",
+      "status": "ok",
+      "request_id": "fa42da6e-ee6b-4e04-b963-3ab2f1a21407",
+      "detail": "15 rows vs 16"
+    },
+    "ASK-25": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "33fff1d6-0bf2-4e89-abfc-00917a8294fb",
+      "detail": ""
+    },
+    "ASK-26": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "2ec5ded3-9eba-417d-accb-8e29b0dc327d",
+      "detail": ""
+    },
+    "ASK-27": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "268dd772-5758-474b-bb39-426965c1a016",
+      "detail": ""
+    },
+    "ASK-28": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "f22c4177-489d-4ef0-b3ea-eff96f08bbbf",
+      "detail": ""
+    },
+    "ASK-29": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "76916a2d-ea04-484c-9bbd-860c4b6165ed",
+      "detail": ""
+    },
+    "ASK-30": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "b1afecbd-e723-4672-9efd-8225f0b0ebb9",
+      "detail": ""
+    },
+    "ASK-31": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "27c7a9e7-811c-4a84-afac-e816b780f5ea",
+      "detail": ""
+    },
+    "ASK-32": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "7b4144a2-a6bd-40b0-99a5-85d808f92806",
+      "detail": ""
+    },
+    "ASK-33": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "1cb1b77d-984e-4f35-86a1-e98f3ae4538b",
+      "detail": ""
+    },
+    "ASK-34": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "8427e927-4b21-47fe-94df-43ea974fdcde",
+      "detail": ""
+    },
+    "ASK-35": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "68d51a5b-eb2d-4107-9567-2b02dcfbd609",
+      "detail": ""
+    },
+    "ASK-36": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "42cedc5b-284c-4c7b-bd85-69e6454b7974",
+      "detail": ""
+    },
+    "ASK-37": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "c8828778-6989-4807-9aa1-37913e3165e8",
+      "detail": ""
+    },
+    "ASK-38": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "6e5cd0b5-138f-48fb-9102-a47e4a466bbd",
+      "detail": ""
+    },
+    "ASK-39": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "621f65b4-bdd9-433b-b8cc-4c4c8939b0e0",
+      "detail": ""
+    },
+    "ASK-40": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "833583e3-5895-46d8-97cd-628d7355134d",
+      "detail": ""
+    },
+    "ASK-41": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "7a33c6cf-c755-40ee-8c4b-4942c7a34800",
+      "detail": ""
+    },
+    "ASK-42": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "46d49271-17ab-40d5-8bdf-f6ff4a7d3fcf",
+      "detail": ""
+    },
+    "ASK-43": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "33aa68ce-ec1e-4cd1-a57d-b46b52fb0e1c",
+      "detail": ""
+    },
+    "ASK-44": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "94c1d482-a16a-419a-ae7e-c389d0584cd5",
+      "detail": ""
+    },
+    "ASK-45": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "885146ac-2b73-4383-8cd1-2e3b0fc5dbbc",
+      "detail": ""
+    },
+    "ASK-46": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "4c950919-0491-4d36-a016-3a1e3932ed4b",
+      "detail": ""
+    },
+    "ASK-47": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "d38eabc1-9717-4379-bed5-97ba8d5f3fd0",
+      "detail": ""
+    },
+    "ASK-48": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "a4511d3e-d950-49b1-bb96-9c4984010d69",
+      "detail": ""
+    },
+    "ASK-49": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "f30d0f35-115c-4ccb-9f44-1a54bac6811a",
+      "detail": ""
+    },
+    "ASK-50": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "36e12cf9-8d1b-41ea-b712-8abc4771a3cf",
+      "detail": ""
+    },
+    "ASK-51": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "dc41ae44-c77c-45f0-a1ea-6d5b4fa9e5b9",
+      "detail": ""
+    },
+    "ASK-52": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "c9aa0cd7-a630-44a8-962d-24b819978aa8",
+      "detail": ""
+    },
+    "ASK-53": {
+      "comparison": "match",
+      "status": "ok",
+      "request_id": "94289c14-991f-4ab5-a739-205d994f8ba3",
+      "detail": ""
+    },
+    "ASK-54": {
+      "comparison": "match",
+      "status": "clarification_required",
+      "request_id": "b111e652-bc53-43e6-9397-70b6226c4233",
+      "detail": ""
+    },
+    "ASK-55": {
+      "comparison": "match",
+      "status": "insufficient_data",
+      "request_id": "f41c7e36-075e-4630-98de-25270c0178e3",
+      "detail": ""
+    },
+    "ASK-56": {
+      "comparison": "match",
+      "status": "clarification_required",
+      "request_id": "908c0482-396d-48e9-b6c0-2f285cac3490",
+      "detail": ""
+    },
+    "ASK-57": {
+      "comparison": "match",
+      "status": "clarification_required",
+      "request_id": "7baa47f5-e54c-4eeb-b956-58c3c76e7b83",
+      "detail": ""
+    }
+  }
+}

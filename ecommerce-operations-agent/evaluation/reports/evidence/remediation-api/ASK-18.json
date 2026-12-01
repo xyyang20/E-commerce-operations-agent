@@ -1,0 +1,130 @@
+{
+  "case_id": "ASK-18",
+  "question": "2018 年 SP 州内部，哪些收货城市的已交付订单最多？列出前 5 名。",
+  "transport": "api_only",
+  "http": 200,
+  "response": {
+    "status": "ok",
+    "mode": "model",
+    "answer": "Returned 5 rows for the requested analysis.",
+    "table": [
+      {
+        "city": "sao paulo",
+        "order_count": 8891
+      },
+      {
+        "city": "campinas",
+        "order_count": 801
+      },
+      {
+        "city": "guarulhos",
+        "order_count": 673
+      },
+      {
+        "city": "sao bernardo do campo",
+        "order_count": 526
+      },
+      {
+        "city": "santo andre",
+        "order_count": 441
+      }
+    ],
+    "chart": {
+      "type": "bar",
+      "x": "city",
+      "y": "order_count"
+    },
+    "evidence": {
+      "sql": "SELECT * FROM (SELECT coalesce(customer_city, 'unknown') AS city, count(DISTINCT facts.order_id) AS order_count FROM order_summary AS facts LEFT JOIN customers USING (customer_id) WHERE purchased_at >= DATE '2018-01-01' AND purchased_at < DATE '2019-01-01' AND status = 'delivered' AND facts.state = 'SP' GROUP BY ALL ORDER BY order_count DESC, city LIMIT 5) AS result LIMIT 1001",
+      "filters": {
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "sales_metrics",
+        "metrics": [
+          "order_count"
+        ],
+        "dimension": "city",
+        "state": "SP",
+        "limit": 5,
+        "include_share": false,
+        "status": "delivered"
+      },
+      "metric_ids": [
+        "order_count"
+      ],
+      "grain": "city",
+      "row_count": 5,
+      "truncated": false,
+      "generated_sql": true,
+      "sql_success": true,
+      "warnings": [],
+      "language": "en",
+      "variant": "full",
+      "repairs": 1,
+      "model_ms": 19475.83,
+      "sql_ms": 409.94,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "commerce-plan-4",
+      "model_attempts": [
+        {
+          "kind": "initial",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "8515bdd03aa7c2be189e25a60ff05799",
+          "outcome": "invalid_plan",
+          "elapsed_ms": 7407.9
+        },
+        {
+          "kind": "schema_repair",
+          "stage": "decode",
+          "http_status": 200,
+          "correlation": "e6497799a1f8d37dad118ebe7f361397",
+          "outcome": "ok",
+          "elapsed_ms": 12067.93
+        }
+      ],
+      "plan": {
+        "intent": "analysis",
+        "start": "2018-01-01",
+        "end": "2019-01-01",
+        "operation": "sales_metrics",
+        "arguments": {
+          "metrics": [
+            "order_count"
+          ],
+          "dimension": "city",
+          "state": "SP",
+          "limit": 5
+        }
+      },
+      "units": {
+        "order_count": "orders"
+      },
+      "execution": "compiled_analysis",
+      "metric_definitions": {
+        "order_count": "Distinct delivered orders by purchase date."
+      },
+      "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
+      "source": "olist"
+    },
+    "usage": {
+      "prompt_tokens": 4482,
+      "completion_tokens": 1060,
+      "total_tokens": 5542
+    },
+    "charts": [
+      {
+        "type": "bar",
+        "x": "city",
+        "y": "order_count",
+        "unit": "orders"
+      }
+    ],
+    "timing_ms": 19922.0,
+    "estimated_cost_usd": null,
+    "request_id": "92ad46d9-cd8d-452a-b10d-f4034e946942",
+    "question": "2018 年 SP 州内部，哪些收货城市的已交付订单最多？列出前 5 名。",
+    "created_at": "2026-11-23T05:31:30.603198+00:00"
+  },
+  "history_matches": true
+}
