@@ -1,61 +1,61 @@
-# Olist v2 整改方案
+# Olist v2 Remediation Plan
 
-本轮供评审，等待批准后进入实现。以 [首轮判定及复跑证据](acceptance-test-report.md) 和 [分组根因](root-cause-analysis.md) 为基线，保留原 57 个问题、判据和原始 CSV oracle。
+This round is for review; implementation begins once approval is given. It takes the [first-round verdicts and rerun evidence](acceptance-test-report.md) and the [grouped root causes](root-cause-analysis.md) as its baseline, and keeps the original 57 questions, the criteria and the raw CSV oracle.
 
-| 优先级 | 根因 | 变更范围 | 复杂度 | 受影响用例 |
+| Priority | Root cause | Scope of change | Complexity | Affected cases |
 |---|---|---|---|---|
-| P0 | R5 | provider 诊断、等待与再试边界 | 中 | ASK-07、ASK-11、ASK-19、ASK-32、ASK-38、ASK-50、ASK-53 |
-| P1 | R1 | 类型化计划、指标目录、只读编译 | 高 | ASK-01、ASK-03、ASK-04、ASK-06、ASK-07、ASK-10、ASK-13、ASK-17、ASK-18、ASK-19、ASK-20、ASK-23、ASK-28、ASK-30、ASK-31、ASK-32、ASK-38、ASK-41、ASK-43、ASK-44、ASK-45、ASK-47、ASK-50、ASK-52、ASK-53 |
-| P1 | R2 | 技能范围和原题约束匹配 | 高 | ASK-11、ASK-12、ASK-22、ASK-24、ASK-26、ASK-27、ASK-29、ASK-33、ASK-34、ASK-40 |
-| P1 | R3 | 三指标图和两口径统计结果 | 中 | ASK-06、ASK-35 |
-| P1 | R6 | 具体澄清、可用性与快照覆盖 | 中 | ASK-54、ASK-55、ASK-56、ASK-57 |
-| P2 | R4 | 导出精度、筛选与分析解释 | 中 | ASK-08、ASK-14、ASK-21、ASK-37、ASK-39 |
-| P3 | QA | 证据自动化与 Windows 夹具兼容性 | 低 | ASK-15 证据采集、全套复跑、Portuguese 夹具 |
+| P0 | R5 | Provider diagnostics, waiting and retry boundaries | Medium | ASK-07, ASK-11, ASK-19, ASK-32, ASK-38, ASK-50, ASK-53 |
+| P1 | R1 | Typed plan, metric catalog, read-only compilation | High | ASK-01, ASK-03, ASK-04, ASK-06, ASK-07, ASK-10, ASK-13, ASK-17, ASK-18, ASK-19, ASK-20, ASK-23, ASK-28, ASK-30, ASK-31, ASK-32, ASK-38, ASK-41, ASK-43, ASK-44, ASK-45, ASK-47, ASK-50, ASK-52, ASK-53 |
+| P1 | R2 | Matching of skill scope and original-question constraints | High | ASK-11, ASK-12, ASK-22, ASK-24, ASK-26, ASK-27, ASK-29, ASK-33, ASK-34, ASK-40 |
+| P1 | R3 | Three-metric chart and two-definition statistical results | Medium | ASK-06, ASK-35 |
+| P1 | R6 | Specific clarification, availability and snapshot coverage | Medium | ASK-54, ASK-55, ASK-56, ASK-57 |
+| P2 | R4 | Export precision, filtering and analytical interpretation | Medium | ASK-08, ASK-14, ASK-21, ASK-37, ASK-39 |
+| P3 | QA | Evidence automation and Windows fixture compatibility | Low | ASK-15 evidence collection, full-suite rerun, Portuguese fixtures |
 
 ### P0
 
-**模型请求的阶段诊断与有界恢复。** 在 `commerce/model.py:complete`、`commerce/agent.py:_run` 和 API 的运行证据中记录请求阶段、重试次数、耗时、提供方 HTTP 状态及允许公开的关联 ID。保留现有产品状态，按需加结构化原因。先用实际数据确定超时分布和瓶颈，再决定总预算、并发和可恢复异常的再试策略。再试适用场景限定在幂等的只读调用，保持有界退避及总时限，验证无重复运行记录。对限流、认证、非法计划、读取超时分别编写受控提供方测试，保留同批低并发与稳定负载对照。回归风险包括交互等待、重复计费以及记录中暴露凭据或私有模型文本，诊断字段应可单独审查。该项可与功能设计并行。[模型适配器](../../commerce/model.py#L95) · [现有错误处理](../../commerce/agent.py#L245)
+**Stage diagnostics and bounded recovery for model requests.** Record the request stage, retry count, duration, provider HTTP status and any correlation ID that may be disclosed in `commerce/model.py:complete`, `commerce/agent.py:_run` and the API's run evidence. Keep the existing product statuses and add a structured reason where needed. First use real data to establish the timeout distribution and the bottleneck, then decide the total budget, the concurrency and the retry policy for recoverable exceptions. Retries are limited to idempotent read-only calls, keep bounded backoff and a total time limit, and are verified to leave no duplicate run records. Write controlled-provider tests separately for rate limiting, authentication, invalid plans and read timeouts, and keep same-batch low-concurrency and steady-load controls. Regression risks include interactive waiting, duplicate billing, and exposure of credentials or private model text in the records; the diagnostic fields should be reviewable on their own. This item can proceed in parallel with the functional design. [Model adapter](../../commerce/model.py#L95) · [Existing error handling](../../commerce/agent.py#L245)
 
 ### P1-A
 
-**扩展具类型的只读分析能力。** 在 `plans.py:Plan` 与 `compile_plan` 引入验证后的指标集合、兼容维度、过滤实体、对比期间、排名和明确分母。将兼容矩阵设为模型提示与运行校验的共享来源，保留简单销售计划的兼容。按订单、商品行、支付序列、可归属评价等粒度注册确定性的计算。金额与计数跨粒度组合前先各自预聚合，再在订单级连接。将月份日历补齐、条件聚合、排序与排名后的份额作为可参数化能力。客单价同时返回分子、分母及比值。编译超出能力时返回具体的缺口并保留可辨认的约束，避免丢失部分请求后输出单值。
+**Extend the typed read-only analysis capability.** Introduce into `plans.py:Plan` and `compile_plan` a validated metric set, compatible dimensions, filter entities, comparison periods, ranking and explicit denominators. Make the compatibility matrix the shared source for the model prompt and for runtime validation, and keep compatibility for simple sales plans. Register deterministic computations by grain, such as order, item row, payment sequence and attributable review. Before amounts and counts are combined across grains, pre-aggregate each separately and then join at order level. Make calendar-month filling, conditional aggregation, sorting and post-ranking shares parameterizable capabilities. Average order value returns the numerator, the denominator and the ratio together. When compilation exceeds the capability, return the specific gap and keep the recognizable constraints, so as to avoid outputting a single value after dropping part of the request.
 
-实现顺序建议先完成订单级多指标和分母，随后加入日期、地区和品类的组合以及比较，再加入商家、SKU、首购群、支付方式和明细。测试涵盖零分母、跨状态、州月缺行、重复支付、不同支付方式、同月重复订单、品类榜并列、无评分仍保留的订单，以及同快照历史兼容。受影响面最大，需审查新查询的只读性、查询上限、资源和本地 SQL p95。涉及底层表的计算由通过审查的固定查询或受控编译实现。[计划编译](../../commerce/plans.py#L29) · [当前 reporting views](../../commerce/schema.py#L82) · [查询执行边界](../../commerce/query_guard.py#L121)
+The suggested implementation order is to complete order-level multiple metrics and denominators first, then add combinations and comparisons of date, region and category, and then add merchants, SKUs, first-purchase cohorts, payment methods and detail. Tests cover zero denominators, cross-status cases, missing state-month rows, duplicate payments, different payment methods, repeat orders in the same month, ties in the category ranking, orders kept despite having no rating, and same-snapshot history compatibility. This has the largest affected surface; the read-only nature of the new queries, query limits, resources and local SQL p95 need to be reviewed. Computations that touch the underlying tables are implemented by reviewed fixed queries or by controlled compilation. [Plan compilation](../../commerce/plans.py#L29) · [Current reporting views](../../commerce/schema.py#L82) · [Query execution boundary](../../commerce/query_guard.py#L121)
 
 ### P1-B
 
-**让技能以能力和约束匹配原题。** 在 `model.py` 的技能说明及 `plans.py:Plan.skill_parameters` 明确可接受的期间长度、粒度、字段、筛选、比较和截断策略。控制器在开始执行时校验所有必要条件，再执行适用且具类型的算法。具体改动包括按符号或双条件筛选品类、月份 cohort 交集、完整持续增长集合、月 Top N 集中度、卖家基准双比分母以及按评价率的百评门槛。复用既有订单归因与技能计算，维护显式选择技能时的既有范围及默认榜单。依赖 P1-A 的共用度量和证据结构，可先完成拒绝覆盖不足的匹配校验。回归集中于把现有正确路由（ASK-25 及命名技能）误拒绝，以及改变归因或默认排行榜。用对应失败题加已有技能流程测试覆盖 API、历史和浏览器。[技能执行](../../commerce/agent.py#L98) · [经营技能](../../commerce/operations_skills.py#L262) · [评价技能](../../commerce/review_skills.py#L141)
+**Have skills match the original question by capability and constraints.** In the skill descriptions in `model.py` and in `plans.py:Plan.skill_parameters`, make explicit the acceptable period length, grain, fields, filters, comparisons and truncation policy. The controller validates all necessary conditions when execution starts, and then runs the applicable, typed algorithm. The specific changes include filtering categories by sign or by a double condition, the monthly cohort intersection, the complete set of sustained growth, monthly Top N concentration, the denominators of the two seller-versus-baseline rates, and the 100-rated-order threshold for ranking by review rate. Reuse the existing order attribution and skill computations, and maintain the existing scope and default ranking when a skill is selected explicitly. It depends on the shared measures and evidence structure of P1-A; the matching validation that rejects insufficient coverage can be completed first. Regression centers on wrongly rejecting routing that is currently correct (ASK-25 and named skills), and on changing the attribution or the default rankings. Use the corresponding failed questions plus the existing skill-flow tests to cover the API, the history and the browser. [Skill execution](../../commerce/agent.py#L98) · [Operations skills](../../commerce/operations_skills.py#L262) · [Review skills](../../commerce/review_skills.py#L141)
 
 ### P1-C
 
-**补齐结果形态。** 在 `agent.py`、`stats.py`、`frontend/src/api.ts` 与 `Analysis.tsx` 支持带单位的多个可审计图表序列，日期轴对齐，BRL、订单数与 BRL/单分开显示。复用表和键盘图点。ASK-06 依赖 P1-A 提供同一七月表。对未限定粒度的关联调查，用同一固定快照分别计算 timestamp 和 day，并在一个请求中保存两个统计、各自 SQL、样本数、统一排除说明和限制。保留明确要求自然日的 ASK-36 及已有单粒度 API 行为。验证键盘交互、图点与原表一致、置信区间一致、同日送达样本切换，历史中的旧单图和旧统计结构可重放。[图表渲染](../../frontend/src/Analysis.tsx#L12) · [统计控制](../../commerce/agent.py#L66) · [统计计算](../../commerce/stats.py#L25)
+**Complete the result shapes.** In `agent.py`, `stats.py`, `frontend/src/api.ts` and `Analysis.tsx`, support multiple auditable chart series with units, aligned on the date axis, with BRL, order count and BRL per order displayed separately. Reuse the table and the keyboard chart points. ASK-06 depends on P1-A to provide the same seven-month table. For association investigations that do not specify a grain, compute timestamp and day separately on the same fixed snapshot, and save in one request the two statistics, their respective SQL, the sample sizes, a unified exclusion note and the limitations. Keep ASK-36, which explicitly requires calendar days, and the existing single-grain API behavior. Verify keyboard interaction, that chart points agree with the source table, that confidence intervals agree, the switching of the same-day-delivery sample, and that the old single charts and old statistics structures in the history can be replayed. [Chart rendering](../../frontend/src/Analysis.tsx#L12) · [Statistics control](../../commerce/agent.py#L66) · [Statistics computation](../../commerce/stats.py#L25)
 
 ### P1-D
 
-**把歧义和可用性作为结构化结果。** 在 `plans.py` 增加有界的澄清及缺口代码和受控参数，`agent.py` 根据已知指标和快照元数据填充本地化说明，前端显示每个缺项及原因。无结果按范围越界、有效筛选无行、样本不足分别解释。明确地区标题、日期区间、缺失字段及可信数据要求。针对促销或其他因果问题同时保留库存、归因与未来补货等多个意图，使用已验证的数据可用性目录约束回答。依赖 P1-A 的兼容矩阵可以后续接入，先行实现的缺口类型与数据日期可独立验证。边界测试涵盖模糊日期与指标、无覆盖月份、同快照覆盖内空集、退款与净利缺项、优惠券支付记录和因果曝光区别；检查无 SQL 时历史不声称执行。[澄清和空结果控制](../../commerce/agent.py#L178) · [数据可用性](../../docs/data-dictionary.md)
+**Treat ambiguity and availability as structured results.** Add bounded clarification and gap codes and controlled parameters in `plans.py`; `agent.py` fills in a localized explanation from the known metrics and the snapshot metadata, and the frontend displays each missing item and its reason. No-result cases are explained separately as out of range, a valid filter with no rows, or insufficient sample. Make explicit the region heading, the date range, the missing fields and the requirements for trustworthy data. For promotion or other causal questions, keep multiple intents such as stock, attribution and future replenishment at the same time, and constrain the answer with the verified data availability catalog. The dependency on the P1-A compatibility matrix can be connected later; the gap types and data dates implemented first can be verified independently. Boundary tests cover vague dates and metrics, months with no coverage, empty sets within the same snapshot's coverage, missing refund and net profit items, and the distinction between coupon payment records and causal exposure; check that the history does not claim execution when there is no SQL. [Clarification and empty-result control](../../commerce/agent.py#L178) · [Data availability](../../docs/data-dictionary.md)
 
 ### P2
 
-**将导出原精度和解释与显示格式统一。** 在 `operations_skills.py`、`skills.py:fulfillment`、`review_skills.py:run` 保留完整精度及必要分母，前端仅格式化显示。保持价格涨跌分桶必须使用舍入至分的件均价和商家评分的文档化排名舍入。跨州线路在聚合前筛不同州，并用含同州高风险的夹具验证。价格分析列实际缺失的四类因素，复购分析提示小样本与观察边界，商品主题逐项标记多笔支持或证据不足，评论仅本地聚合。依赖 P1-A 的单位、字段和证据契约，内部公式修整可并行。回归风险为榜单次序、舍入处置、语言与输出体积。先验证源记录、公式和样本，再核对展示与导出。[经营分析](../../commerce/operations_skills.py#L216) · [履约](../../commerce/skills.py#L62) · [评价](../../commerce/review_skills.py#L141)
+**Align the exported original precision and the interpretation with the display format.** In `operations_skills.py`, `skills.py:fulfillment` and `review_skills.py:run`, keep full precision and the necessary denominators; the frontend only formats for display. Keep the requirement that price increase/decrease bucketing use the average realized unit price rounded to the cent, and keep the documented ranking rounding of the merchant score. For interstate lanes, filter to differing states before aggregation, and verify with a fixture that contains a high-risk same-state case. The price analysis lists the four kinds of factors that are actually missing, the repeat-purchase analysis flags small samples and the observation boundary, product themes are marked item by item as supported by multiple reviews or as having insufficient evidence, and reviews are aggregated locally only. It depends on the units, fields and evidence contract of P1-A; the internal formula adjustments can proceed in parallel. The regression risks are ranking order, rounding treatment, language and output size. First verify the source records, formulas and samples, then check the display and the export. [Operations analysis](../../commerce/operations_skills.py#L216) · [Fulfillment](../../commerce/skills.py#L62) · [Reviews](../../commerce/review_skills.py#L141)
 
 ### P3
 
-**让回归记录可复现。** 核对 ASK-15 时按折叠区的可访问名称定位 SQL，保留原有请求、响应和重放。夹具需明确 UTF-8 编码，防止 Windows 默认 GBK 重现两个测试环境异常。补充覆盖已审查处理流程、去重公式、图点、导出及运行历史。建议复用本轮证据脚本，更新范围保持在评估或测试工具。[浏览器脚本](evidence/ui/README.md) · [夹具写入位置](../../tests/test_warehouse.py#L21)
+**Make the regression records reproducible.** When checking ASK-15, locate the SQL by the accessible name of the collapsible section, and keep the original request, response and replay. Fixtures must specify UTF-8 encoding explicitly, to prevent the Windows default GBK from reproducing the two test-environment anomalies. Add coverage for the reviewed processing flow, the deduplication formula, chart points, export and run history. Reusing this round's evidence scripts is recommended, with the scope of updates kept to the evaluation or test tooling. [Browser scripts](evidence/ui/README.md) · [Fixture write location](../../tests/test_warehouse.py#L21)
 
-## 回归与验收顺序
+## Regression and acceptance order
 
-1. 在隔离快照用小数据先核对各粒度、受控提供方响应和错误路径，保存运行 ID、SQL 与状态。然后统一执行现有 46 个 Python 测试与原有技能入口。
-2. 用原始 CSV 参考逐题比对字段、月份、金额、顺序和分母。检查 ASK-03、43 至 45 的金额闭合，ASK-16/48 和 ASK-50 的州金额闭合，ASK-35/36 的同一群体复核。
-3. 用相同模型配置和原题逐个浏览器提交 57 次，保留首轮。对有代表性的异常最多再运行到三次，记录每轮及并发。查看三指标图、跨州筛选、状态与重放，审查经证据定位的差异。
-4. 在不存在默认平台或仓库副作用的环境中按 PRD 已定门槛复测，单独保留完整功能判据及 SQL 指标。以明确判据的测试结果和用户批准的业务口径作为验收记录。
+1. On an isolated snapshot with small data, first check each grain, the controlled-provider responses and the error paths, and save the run IDs, SQL and statuses. Then run the existing 46 Python tests and the original skill entry points together.
+2. Compare the fields, months, amounts, order and denominators case by case against the raw CSV reference. Check that the amounts of ASK-03, 43 to 45 tie out, that the state amounts of ASK-16/48 and ASK-50 tie out, and re-verify the same population for ASK-35/36.
+3. With the same model configuration and the original questions, submit 57 times one by one in the browser and keep the first round. For representative anomalies, run again up to a maximum of three times, recording each round and the concurrency. Inspect the three-metric chart, the interstate filter, the statuses and the replay, and review the differences located through the evidence.
+4. In an environment with no default-platform or warehouse side effects, retest against the thresholds set in the PRD, and keep the complete functional criteria and the SQL metrics separately. Use the test results under explicit criteria and the business definitions approved by the user as the acceptance record.
 
-## 需要评审决定
+## Decisions needed from review
 
-| 事项 | 供决定的口径 |
+| Item | Definition for decision |
 |---|---|
-| ASK-12 | 所有下滑项或固定 Top N。整个负向榜的参考已留存。 |
-| ASK-15 | 采用最终订单状态回顾，或要求 7 月 31 日之前已实际送达。两个参考各有 15 个 SKU，重合 12 个。 |
-| ASK-27 | 商家按单卖家还是参与订单，平台分母是否与商家同口径。所有合理组合均有独立参考。 |
-| ASK-30 | 正贡献商品完整列表或固定长度。快照有 17 个正向商品。 |
-| ASK-38 | 经过时长或自然日，P90 连续插值或离散秩，以及相应的展示单位。 |
-| 实现授权 | 确认上述业务决策与整改优先顺序后，显式批准开始改动。 |
+| ASK-12 | All declining items, or a fixed Top N. The reference for the entire negative ranking has been retained. |
+| ASK-15 | Use a final-order-status retrospective, or require actual delivery before July 31. Each of the two references has 15 SKUs, 12 of which overlap. |
+| ASK-27 | Whether merchants are counted by single-seller orders or by orders they took part in, and whether the platform denominator uses the same definition as the merchant. All reasonable combinations have an independent reference. |
+| ASK-30 | The complete list of positively contributing products, or a fixed length. The snapshot has 17 positive products. |
+| ASK-38 | Elapsed duration or calendar days, P90 by continuous interpolation or discrete rank, and the corresponding display unit. |
+| Implementation authorization | After confirming the business decisions above and the remediation priority order, explicitly approve the start of changes. |

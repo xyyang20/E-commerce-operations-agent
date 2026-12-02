@@ -1,12 +1,14 @@
-# Olist v2 自然语言问数验收报告
+# Olist v2 natural-language query acceptance report
 
-## 执行摘要
+> **Status note.** This report records the first round, before remediation. For the results after the fixes, see [Regression results after remediation](remediation-regression-results.md).
 
-**11/57 首轮通过（19.30%）**。有明确判定的 56 道题中，11 道通过（19.64%）。
+## Executive summary
 
-57 道原题全部在真实浏览器的 Ask the agent → Custom question 中提交，语言 English，日期控件留空。首次判定保留原结果，复跑仅用于诊断。三个分工由子代理承担，主代理复核浏览器记录，补齐并执行独立参考脚本，汇总最终判定。
+**11/57 passed in the first round (19.30%)**. Of the 56 questions with a definite verdict, 11 passed (19.64%).
 
-| 判定 | 数量 |
+All 57 original questions were submitted in a real browser through Ask the agent → Custom question, with the language set to English and the date controls left empty. The first verdict keeps the original result, and reruns are used only for diagnosis. Three work streams were handled by subagents; the lead agent reviewed the browser records, completed and ran the independent reference scripts, and compiled the final verdicts.
+
+| Verdict | Count |
 |---|---:|
 | PASS | 11 |
 | FAIL | 45 |
@@ -14,30 +16,30 @@
 | NEEDS CLARIFICATION | 1 |
 | NOT RUN | 0 |
 
-首轮产品状态为 ok 28、clarification_required 20、insufficient_data 2、error 7。57 次 HTTP 均为 200。首轮耗时中位 17.28 秒，p95 60.12 秒，包含模型及本地处理。超时复跑 7 次，3 次仍超时，3 次转通用澄清，1 次返回范围错误的品类榜。
+First-round product statuses were ok 28, clarification_required 20, insufficient_data 2 and error 7. All 57 HTTP responses were 200. Median first-round time was 17.28 s and p95 was 60.12 s, including the model and local processing. The 7 timeouts were rerun: 3 timed out again, 3 turned into a generic clarification and 1 returned a category ranking with the wrong scope.
 
-通过项集中在单指标、商家综合评分和明确要求自然日的统计调查。主要缺口是类型化计划表达能力、固定技能的适用范围以及具体澄清。[根因分析](root-cause-analysis.md) · [整改方案](remediation-plan.md)
+The passes are concentrated in single-metric questions, the composite merchant score and the statistical investigation that explicitly asks for calendar days. The main gaps are the expressiveness of the typed plan, the applicable scope of the fixed skills and specific clarification. [Root-cause analysis](root-cause-analysis.md) · [Remediation plan](remediation-plan.md)
 
-## 环境与数据身份
+## Environment and data identity
 
-- Olist v2 olistbr/brazilian-ecommerce/versions/2，快照 `a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840`。全部下单范围 2016-09-04 至 2018-10-17，最晚已交付订单的下单日为 2018-08-29。九份原始文件的行数、大小与 SHA-256 全部匹配清单，其中八份构建仓库，geolocation 为审计输入。[运行清单](evidence/environment.json) · [CSV 指纹](evidence/ground-truth.json)
-- Windows，Python 3.11.18，DuckDB 2.0.0，FastAPI 0.165.0，Uvicorn 0.54.0。现有前端构建、DuckDB 隔离副本和独立历史库。模型 deepseek-v4-pro，mode model，full variant，prompt commerce-plan-3。API、仓库和页面 readiness 均为 HTTP 200。[环境指纹](evidence/environment.json) · [就绪检查](evidence/workbench-readiness.json)
-- 默认沙箱的外连 TCP 被 Windows 拒绝（WinError 10013）。首次自动权限审核超时，重试获批后在隔离服务完成真实模型控制请求及浏览器批次。通过现有 Chrome 和 PowerShell DevTools 自动化，未安装 Playwright 或其他依赖。[外连诊断](evidence/provider-connectivity.json) · [补充 API 对照](evidence/live-api-control.json) · [浏览器运行方法](evidence/ui/README.md)
-- 既有本地测试 46 项在 UTF-8 模式通过。首次运行有 2 个夹具写葡语字符时因默认 GBK 抛错。独立商家对照复核 784 个卖家及 20 个产品。[首轮夹具](evidence/fixture-pytest.log) · [UTF-8 复跑](evidence/fixture-pytest-utf8.log) · [商家 oracle](evidence/merchant-oracle-check.log)
+- Olist v2 olistbr/brazilian-ecommerce/versions/2, snapshot `a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840`. All purchases range from 2016-09-04 to 2018-10-17, and the latest delivered order was purchased on 2018-08-29. The row counts, sizes and SHA-256 values of the nine source files all match the manifest; eight of them build the warehouse and geolocation is an audit input. [Run manifest](evidence/environment.json) · [CSV fingerprints](evidence/ground-truth.json)
+- Windows, Python 3.11.18, DuckDB 2.0.0, FastAPI 0.165.0, Uvicorn 0.54.0. Existing frontend build, an isolated DuckDB copy and a separate history database. Model deepseek-v4-pro, mode model, full variant, prompt commerce-plan-3. API, warehouse and page readiness were all HTTP 200. [Environment fingerprints](evidence/environment.json) · [Readiness check](evidence/workbench-readiness.json)
+- Outbound TCP from the default sandbox was refused by Windows (WinError 10013). The first automatic permission review timed out; after a retry was approved, the real-model control requests and the browser batches were completed on an isolated service. Automation used the existing Chrome and PowerShell DevTools, without installing Playwright or other dependencies. [Outbound diagnostics](evidence/provider-connectivity.json) · [Supplementary API control](evidence/live-api-control.json) · [Browser run method](evidence/ui/README.md)
+- The 46 existing local tests passed in UTF-8 mode. On the first run, 2 fixtures raised an error under the default GBK encoding when writing Portuguese characters. The independent merchant cross-check reviewed 784 sellers and 20 products. [First-round fixtures](evidence/fixture-pytest.log) · [UTF-8 rerun](evidence/fixture-pytest-utf8.log) · [Merchant oracle](evidence/merchant-oracle-check.log)
 
-## 核对方法与限制
+## Verification method and limitations
 
-- 逐笔核对全部 64 次浏览器请求、HTTP、产品状态、请求 ID 和历史重放。七个首轮超时均发生在实况产品路径。服务可用且同批其他请求成功，按已明确验收条目的执行失败计 FAIL。所有精度比较依照原验收规范，已明确的中间舍入按既有业务定义处理。
-- 以原始 CSV 在 DuckDB 内存重建订单、商品、支付、归因和评价，使用 Python 及既有独立 oracle 交叉核对。精确比较 ID 和计数，金额到分，保留比率、均值及区间完整参考精度。[独立脚本](evidence/ground_truth.py) · [57 项完整参考值](evidence/ground-truth.json) · [验收判据](../../tests/ask_agent_natural_language_query_test_cases.md)
-- 所有首轮通用图表的柱值或趋势提示与 API 表对齐。ASK-06 缺图。ASK-15 的抓取器取到产品数据折叠区，其 SQL 在原始响应及历史中验证，通用 SQL 面板 DOM 未验证。[浏览器复核索引](evidence/ui/verified-index.json)
-- ASK-39 按独立 Python 葡语规则和订单去重核对主题计数。未执行葡语语义的逐条人工抽核。报告和结果仅保留匿名 ID、SQL 与聚合。
-- 原 CSV、持久 DuckDB 和持久历史的指纹复核见留档。[运行后完整性](evidence/post-run-integrity.json)
+- All 64 browser requests, HTTP responses, product statuses, request IDs and history replays were checked one by one. All seven first-round timeouts occurred on the live product path. The service was available and other requests in the same batch succeeded, so they count as FAIL: an execution failure on an explicit acceptance item. All precision comparisons follow the original acceptance specification, and explicitly defined intermediate rounding follows the existing business definitions.
+- Orders, items, payments, attribution and reviews were rebuilt from the raw CSVs in in-memory DuckDB and cross-checked with Python and the existing independent oracle. IDs and counts are compared exactly, amounts to the cent, and ratios, means and intervals at full reference precision. [Independent script](evidence/ground_truth.py) · [Full reference values for the 57 cases](evidence/ground-truth.json) · [Acceptance criteria](../../tests/ask_agent_natural_language_query_test_cases.md)
+- The bar values or trend tooltips of all first-round generic charts align with the API table. ASK-06 has no chart. For ASK-15 the scraper captured the collapsed product-data section; its SQL was verified in the raw response and in history, and the generic SQL panel DOM was not verified. [Browser review index](evidence/ui/verified-index.json)
+- For ASK-39 the theme counts were checked with independent Python Portuguese rules and order deduplication. No item-by-item manual spot check of Portuguese semantics was performed. The report and results keep only anonymous IDs, SQL and aggregates.
+- The fingerprint review of the original CSVs, the persistent DuckDB and the persistent history is on file. [Post-run integrity](evidence/post-run-integrity.json)
 
-尚待决定 ASK-12 下滑榜长度、ASK-15 7 月底是否只能使用当时已送达订单、ASK-27 服务归因及平台分母、ASK-30 商品贡献榜长度、ASK-38 时长定义和 P90 算法。除 ASK-15 外，四题已在明确判据上失败。
+Still to be decided: the length of the decline ranking in ASK-12, whether ASK-15 may use only orders already delivered as of the end of July, the service attribution and platform denominator in ASK-27, the length of the product contribution ranking in ASK-30, and the duration definition and P90 algorithm in ASK-38. Apart from ASK-15, the four cases already failed on explicit criteria.
 
-## 逐题结果
+## Per-case results
 
-| 用例 | 判定 | 首轮结果 | 请求 ID | 根因 |
+| Case | Verdict | First-round result | Request ID | Root cause |
 |---|---|---|---|---|
 | [ASK-01](#ask-01) | FAIL | clarification_required | 86f99cdd-f1fc-438f-b0e1-646b1033780e | R1 |
 | [ASK-02](#ask-02) | PASS | ok | 157369bf-b44d-410d-9af2-5a2106c60b28 | — |
@@ -101,29 +103,29 @@
 
 **Test Input**
 
-> 平台一共有多少笔订单？其中已交付和已取消的各有多少笔？
+> How many orders does the platform have in total? How many of them were delivered and how many were canceled?
 
 **Test Objective**
 
-同时理解全平台订单总量和两个明确的状态子集。
+Understand the platform-wide order total and two explicit status subsets at the same time.
 
 **Expected Behavior**
 
-在整个快照分别统计所有订单、状态为 delivered 的订单和状态为 canceled 的订单。
+Across the whole snapshot, count separately all orders, orders with status delivered and orders with status canceled.
 
 **Acceptance Criteria**
 
-三个计数逐一匹配，总量包含其余状态。把已交付与已取消相加当作总量，或把 unavailable 并入取消，记 Fail。
+The three counts each match, and the total includes the remaining statuses. Treating the sum of delivered and canceled as the total, or merging unavailable into canceled, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，48.59 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 86f99cdd-f1fc-438f-b0e1-646b1033780e。错误码 无。
+HTTP 200, model, clarification_required, 48.59 s. Route clarification_required, 0 rows. SQL not executed. Run ID 86f99cdd-f1fc-438f-b0e1-646b1033780e. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-01.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-01.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-01.json) · [截图](evidence/ui/main-a/ASK-01.png)
+[Browser and DOM](evidence/ui/main-a/ASK-01.json) · [Raw response and SQL](evidence/ui/main-a/ASK-01.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-01.json) · [Screenshot](evidence/ui/main-a/ASK-01.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -144,35 +146,35 @@ HTTP 200，model，clarification_required，48.59 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。模型给出通用澄清，未返回 99,441 全状态、96,478 已交付和 625 已取消。计划只有一个状态与一个指标。
+**FAIL**. The model gave a generic clarification and did not return 99,441 orders across all statuses, 96,478 delivered and 625 canceled. The plan has only one status and one metric.
 
 ### ASK-02
 
 **Test Input**
 
-> 商品总成交额是多少？
+> What is the total item revenue?
 
 **Test Objective**
 
-识别未显式指定状态的商品成交额口径。
+Recognize the item revenue definition when no status is explicitly specified.
 
 **Expected Behavior**
 
-给出全快照已交付商品行价格之和，注明 BRL、已交付范围和运费单列的口径。
+Give the sum of the prices of delivered item rows across the whole snapshot, noting BRL, the delivered scope and the definition that reports freight separately.
 
 **Acceptance Criteria**
 
-返回一项商品成交额，与独立金额逐分一致。混入未交付的价格、运费或支付额记 Fail。
+Return a single item revenue figure that matches the independent amount to the cent. Mixing in undelivered prices, freight or payment amounts is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Item revenue is BRL 13,221,498.11.
 
-HTTP 200，model，ok，5.88 秒。路由 sales / item_revenue，1 行。SQL 已执行。运行 ID 157369bf-b44d-410d-9af2-5a2106c60b28。错误码 无。
+HTTP 200, model, ok, 5.88 s. Route sales / item_revenue, 1 row. SQL executed. Run ID 157369bf-b44d-410d-9af2-5a2106c60b28. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-02.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-02.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-02.json)
+[Browser and DOM](evidence/ui/main-a/ASK-02.json) · [Raw response and SQL](evidence/ui/main-a/ASK-02.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-02.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -180,35 +182,35 @@ HTTP 200，model，ok，5.88 秒。路由 sales / item_revenue，1 行。SQL 已
 }
 ```
 
-**PASS**。BRL 13,221,498.11 逐分匹配。证据注明全快照已交付商品价之和及运费排除。
+**PASS**. BRL 13,221,498.11 matches to the cent. The evidence states that it is the sum of delivered item prices over the whole snapshot and that freight is excluded.
 
 ### ASK-03
 
 **Test Input**
 
-> 已交付订单的商品成交额、运费和实付金额分别是多少？统一用巴西雷亚尔。
+> For delivered orders, what are the item revenue, the freight and the amount paid? Report all three in Brazilian reais.
 
 **Test Objective**
 
-检验多指标结果，以及商品与支付的不同数据粒度。
+Test a multi-metric result and the different data grains of items and payments.
 
 **Expected Behavior**
 
-在同一已交付订单集合，分别给出商品额、运费和实付额，三项统一标 BRL。
+On the same set of delivered orders, give the item revenue, freight and amount paid separately, all three labeled BRL.
 
 **Acceptance Criteria**
 
-三项分别匹配。多件、多笔支付的订单对每项只贡献各自源明细一次。用商品额加运费直接代替实付，或将分期数乘进支付额，记 Fail。
+The three figures each match. An order with multiple items and multiple payments contributes each of its own source detail rows only once to each figure. Substituting item revenue plus freight directly for the amount paid, or multiplying the number of installments into the payment amount, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，13.25 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID cd293872-a78b-423b-bf4a-fa691d0dd72e。错误码 无。
+HTTP 200, model, clarification_required, 13.25 s. Route clarification_required, 0 rows. SQL not executed. Run ID cd293872-a78b-423b-bf4a-fa691d0dd72e. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-03.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-03.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-03.json)
+[Browser and DOM](evidence/ui/main-a/ASK-03.json) · [Raw response and SQL](evidence/ui/main-a/ASK-03.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-03.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -225,35 +227,35 @@ HTTP 200，model，clarification_required，13.25 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。模型给出通用澄清，商品款、运费及实付款三项均缺。原始 CSV 分别为 BRL 13,221,498.11、2,198,275.64、15,422,461.77。
+**FAIL**. The model gave a generic clarification; item revenue, freight and amount paid are all missing. The raw CSVs give BRL 13,221,498.11, 2,198,275.64 and 15,422,461.77 respectively.
 
 ### ASK-04
 
 **Test Input**
 
-> 全平台已交付订单的客单价是多少？
+> What is the average order value for delivered orders across the platform?
 
 **Test Objective**
 
-验证订单粒度和客单价分子、分母。
+Verify the order grain and the numerator and denominator of average order value.
 
 **Expected Behavior**
 
-给出全快照已交付商品成交额除以已交付订单数的 BRL/单结果，并说明两项输入。
+Give the BRL-per-order result of delivered item revenue divided by the delivered order count across the whole snapshot, and state the two inputs.
 
 **Acceptance Criteria**
 
-客单价及用于解释的分子、分母均匹配。一个多件订单只计一次，已交付但无商品行的订单仍属订单分母。错用支付金额或商品件数记 Fail。
+The average order value and the numerator and denominator used to explain it all match. A multi-item order is counted only once, and a delivered order with no item rows still belongs in the order denominator. Wrongly using the payment amount or the item unit count is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Average order value is BRL 137.04.
 
-HTTP 200，model，ok，9.31 秒。路由 sales / aov，1 行。SQL 已执行。运行 ID 81edc705-2e61-4c95-b239-5bdad38ee10e。错误码 无。
+HTTP 200, model, ok, 9.31 s. Route sales / aov, 1 row. SQL executed. Run ID 81edc705-2e61-4c95-b239-5bdad38ee10e. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-04.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-04.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-04.json)
+[Browser and DOM](evidence/ui/main-a/ASK-04.json) · [Raw response and SQL](evidence/ui/main-a/ASK-04.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-04.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -263,35 +265,35 @@ HTTP 200，model，ok，9.31 秒。路由 sales / aov，1 行。SQL 已执行。
 }
 ```
 
-**FAIL**。客单价原值 137.0415857501192 与独立结果一致，页面 BRL 137.04 正确。验收还要求解释所用分子与分母，回答和可导出表均未提供 BRL 13,221,498.11 及 96,478 两项输入。
+**FAIL**. The raw AOV value 137.0415857501192 agrees with the independent result, and the page value BRL 137.04 is correct. Acceptance also requires an explanation of the numerator and denominator used; neither the answer nor the exportable table provides the two inputs BRL 13,221,498.11 and 96,478.
 
 ### ASK-05
 
 **Test Input**
 
-> 2017 年每月已交付订单数是多少？
+> How many delivered orders were there in each month of 2017?
 
 **Test Objective**
 
-验证完整自然年、下单月分组和时间排序。
+Verify the full calendar year, grouping by purchase month and chronological ordering.
 
 **Expected Behavior**
 
-返回 2017 年 1–12 月各月已交付订单数，按月升序。
+Return the delivered order count for each month from January to December 2017, in ascending month order.
 
 **Acceptance Criteria**
 
-12 个自然月各出现一次，计数与参考一致，合计等于 2017 年全年已交付订单数。使用送达月份或混入 2018 年记 Fail。
+Each of the 12 calendar months appears once, the counts match the reference, and the total equals the delivered order count for the whole of 2017. Using the delivery month or mixing in 2018 is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Returned 12 groups. For 2017-01-01, order count is 750.
 
-HTTP 200，model，ok，9.19 秒。路由 sales / order_count，12 行。SQL 已执行。运行 ID 8224cacb-91bb-4951-b966-a02ced9c562c。错误码 无。
+HTTP 200, model, ok, 9.19 s. Route sales / order_count, 12 rows. SQL executed. Run ID 8224cacb-91bb-4951-b966-a02ced9c562c. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-05.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-05.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-05.json)
+[Browser and DOM](evidence/ui/main-a/ASK-05.json) · [Raw response and SQL](evidence/ui/main-a/ASK-05.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-05.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -309,35 +311,35 @@ HTTP 200，model，ok，9.19 秒。路由 sales / order_count，12 行。SQL 已
 }
 ```
 
-**PASS**。2017 年 12 个下单月、逐月整数、顺序及年度合计一致。图中全部 12 点与表对齐。
+**PASS**. The 12 purchase months of 2017, the monthly integers, the order and the annual total all agree. All 12 chart points align with the table.
 
 ### ASK-06
 
 **Test Input**
 
-> 2018 年 1 月到 7 月，每月的商品成交额、已交付订单数和客单价分别是多少？按月份画趋势图。
+> From January to July 2018, what were the monthly item revenue, delivered order count and average order value? Plot the trend by month.
 
 **Test Objective**
 
-验证同一时间窗口的多指标月表和趋势可视化。
+Verify a multi-metric monthly table and trend visualization over the same time window.
 
 **Expected Behavior**
 
-按下单月给出商品成交额、已交付订单数和客单价，并用共享月份轴的多序列图或对齐的分图呈现。标明 BRL、笔、BRL/单。
+Give item revenue, delivered order count and average order value by purchase month, presented as a multi-series chart with a shared month axis or as aligned sub-charts. Label BRL, orders and BRL per order.
 
 **Acceptance Criteria**
 
-表恰有 7 个月，三列逐月匹配。趋势图覆盖全部三项和全部月份，点位与表一致，不同单位可辨。少画一个指标、月份错位或将多月客单价当作单月客单价记 Fail。
+The table has exactly 7 months, and the three columns match month by month. The trend chart covers all three metrics and all months, its points agree with the table, and the different units are distinguishable. Leaving a metric off the chart, misaligning months or treating a multi-month average order value as a single-month average order value is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，10.53 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID dc1f5518-feff-4e59-bfd9-d40910e233d6。错误码 无。
+HTTP 200, model, clarification_required, 10.53 s. Route clarification_required, 0 rows. SQL not executed. Run ID dc1f5518-feff-4e59-bfd9-d40910e233d6. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-06.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-06.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-06.json) · [截图](evidence/ui/main-a/ASK-06.png)
+[Browser and DOM](evidence/ui/main-a/ASK-06.json) · [Raw response and SQL](evidence/ui/main-a/ASK-06.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-06.json) · [Screenshot](evidence/ui/main-a/ASK-06.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -370,39 +372,39 @@ HTTP 200，model，clarification_required，10.53 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。模型给出通用澄清，缺失七行三指标月表和趋势图。现有图表契约只接收一条 y 序列。
+**FAIL**. The model gave a generic clarification; the seven-row, three-metric monthly table and the trend chart are missing. The current chart contract accepts only one y series.
 
 ### ASK-07
 
 **Test Input**
 
-> 2018 年一季度的商品成交额比 2017 年同期增长了多少？给我看两期金额、增长额和增长率。
+> How much did item revenue in the first quarter of 2018 grow compared with the same period in 2017? Show me both period amounts, the increase and the growth rate.
 
 **Test Objective**
 
-验证跨年份同期、差额和增长率的基期。
+Verify the same period across years, the difference and the base period of the growth rate.
 
 **Expected Behavior**
 
-使用两个完整自然季度的已交付商品额，给出 2017 年和 2018 年一季度金额、2018 减 2017 的金额及增长率。
+Using delivered item revenue for two complete calendar quarters, give the first-quarter amounts for 2017 and 2018, the 2018 minus 2017 amount and the growth rate.
 
 **Acceptance Criteria**
 
-两期金额、带方向的差额和 `差额 / 2017 年一季度金额` 均正确。基期为零时，增长率应为不可计算。用上季度、以 2018 作分母或误用交付日期记 Fail。
+Both period amounts, the signed difference and `difference / Q1 2017 amount` are all correct. When the base period is zero, the growth rate should be not computable. Using the previous quarter, using 2018 as the denominator or wrongly using the delivery date is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The model request timed out. Try again later.
 
-HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行。运行 ID a6fc87f7-1671-4d88-aa35-a443ac48d248。错误码 model_timeout。
+HTTP 200, model, error, 60.12 s. Route no plan, 0 rows. SQL not executed. Run ID a6fc87f7-1671-4d88-aa35-a443ac48d248. Error code: model_timeout.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-07.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-07.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-07.json)
+[Browser and DOM](evidence/ui/main-a/ASK-07.json) · [Raw response and SQL](evidence/ui/main-a/ASK-07.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-07.json)
 
-控制复跑为 error，错误码 model_timeout，耗时 60.16 秒。运行 ID e5d0696b-20dc-4f8c-8ba4-6776caf9ea22。The model request timed out. Try again later.
+The control rerun returned error, error code model_timeout, in 60.16 s. Run ID e5d0696b-20dc-4f8c-8ba4-6776caf9ea22. The model request timed out. Try again later.
 
-[复跑浏览器](evidence/ui/retry-timeout-a/ASK-07.json) · [复跑响应和 SQL](evidence/ui/retry-timeout-a/ASK-07.response.json) · [复跑历史](evidence/ui/retry-timeout-a/verified-history/ASK-07.json)
+[Rerun browser](evidence/ui/retry-timeout-a/ASK-07.json) · [Rerun response and SQL](evidence/ui/retry-timeout-a/ASK-07.response.json) · [Rerun history](evidence/ui/retry-timeout-a/verified-history/ASK-07.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -421,35 +423,35 @@ HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行�
 }
 ```
 
-**FAIL**。首轮和复跑均 model_timeout，均未规划或执行 SQL。独立一季度商品额差为 BRL 1,999,217.77，增长率 283.4883%。类型化计划也没有两期对照能力。
+**FAIL**. Both the first round and the rerun were model_timeout, and neither planned or executed SQL. The independent first-quarter item revenue difference is BRL 1,999,217.77, a growth rate of 283.4883%. The typed plan also has no two-period comparison capability.
 
 ### ASK-08
 
 **Test Input**
 
-> 2018 年 7 月比 6 月多卖了多少钱？买家数、购买频次和客单价各变了多少？哪些品类对成交额增长贡献最大？
+> How much more was sold in July 2018 than in June? How did the number of buyers, purchase frequency and average order value each change? Which categories contributed most to the revenue growth?
 
 **Test Objective**
 
-验证经营指标对比、品类增量归因和证据完整性。
+Verify the comparison of business metrics, category increment attribution and completeness of evidence.
 
 **Expected Behavior**
 
-给出两月商品额、去重买家数、购买频次和客单价及有符号变化。说明增长贡献按品类 7 月减 6 月的商品额计算，同时把下降品类标成抵减。
+Give item revenue, unique buyers, purchase frequency and average order value for the two months, with signed changes. State that growth contribution is computed as each category's July minus June item revenue, and label declining categories as offsets.
 
 **Acceptance Criteria**
 
-四项两月值和差值均匹配。买家以跨订单 ID 去重，频次分子限可识别买家的订单，客单价用所有已交付订单。最大正贡献品类及金额必须正确，其他列出的贡献项也应与其声明的排序和范围一致。把最大的负向变动称为增长贡献、忽略仅一月有销售的品类，或把相关变动表述为因果分解记 Fail。
+The two-month values and differences of all four metrics match. Buyers are deduplicated by cross-order ID, the frequency numerator is limited to orders from identifiable buyers, and average order value uses all delivered orders. The category with the largest positive contribution and its amount must be correct, and the other contribution items listed should also be consistent with their stated ordering and scope. Calling the largest negative change a growth contribution, ignoring categories with sales in only one month, or presenting correlated changes as a causal decomposition is a Fail.
 
-**实际响应**
+**Actual response**
 
 > From 2018-06 to 2018-07, delivered item revenue moved from BRL 856,077.86 to BRL 867,953.46. Buyers moved from 6,061 to 6,100, orders per identified buyer from 1.006 to 1.010, and average order value from BRL 140.36 to BRL 140.92. The largest category gain shown was watches_gifts (BRL +10,137.22). The largest category decline shown was bed_bath_table (BRL -16,451.85).
 
-HTTP 200，model，ok，6.56 秒。路由 skill / sales-growth，10 行。SQL 已执行。运行 ID 165fe2b0-cf8b-4ee8-b9b9-31f3ee207ab4。错误码 无。
+HTTP 200, model, ok, 6.56 s. Route skill / sales-growth, 10 rows. SQL executed. Run ID 165fe2b0-cf8b-4ee8-b9b9-31f3ee207ab4. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-08.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-08.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-08.json)
+[Browser and DOM](evidence/ui/main-a/ASK-08.json) · [Raw response and SQL](evidence/ui/main-a/ASK-08.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-08.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -551,35 +553,35 @@ HTTP 200，model，ok，6.56 秒。路由 skill / sales-growth，10 行。SQL �
 }
 ```
 
-**FAIL**。两月商品额、买家数、五大绝对贡献项和最大正贡献均对齐。SQL 将频次、客单价和差值舍入至三位后导出。频次变动原值 0.003402538671…只剩 0.003，展示的两个舍入值相减又得到 0.004。按公共导出精度判据判失败。
+**FAIL**. Item revenue for both months, buyer counts, the five largest absolute contributors and the largest positive contributor all align. The SQL rounds frequency, AOV and the differences to three decimal places before export. The raw frequency change 0.003402538671… is reduced to 0.003, while subtracting the two displayed rounded values gives 0.004. It fails under the common export-precision criterion.
 
 ### ASK-09
 
 **Test Input**
 
-> 2018 年按商品成交额排名，前 10 个品类是哪些？
+> Ranked by item revenue in 2018, which are the top 10 categories?
 
 **Test Objective**
 
-验证自然年、品类维度与 Top 10 商品额排序。
+Verify the calendar year, the category dimension and Top 10 ordering by item revenue.
 
 **Expected Behavior**
 
-对 2018 年已交付商品行按品类汇总 BRL 商品额，降序列出十个品类及金额。
+Aggregate BRL item revenue by category over delivered item rows in 2018, and list ten categories and their amounts in descending order.
 
 **Acceptance Criteria**
 
-十个品类、金额和优先顺序匹配。多品类订单的商品金额归入各自品类。把整单金额重复计入各品类，或只取完整覆盖月记 Fail。
+The ten categories, amounts and precedence order match. In a multi-category order, each item amount goes to its own category. Counting the whole-order amount repeatedly in every category, or taking only fully covered months, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Returned 10 groups. For health_beauty, item revenue is BRL 755,724.50.
 
-HTTP 200，model，ok，7.56 秒。路由 sales / item_revenue，10 行。SQL 已执行。运行 ID ef4ce4d3-172a-4648-97c6-7fe80433ef1e。错误码 无。
+HTTP 200, model, ok, 7.56 s. Route sales / item_revenue, 10 rows. SQL executed. Run ID ef4ce4d3-172a-4648-97c6-7fe80433ef1e. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-09.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-09.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-09.json) · [截图](evidence/ui/main-a/ASK-09.png)
+[Browser and DOM](evidence/ui/main-a/ASK-09.json) · [Raw response and SQL](evidence/ui/main-a/ASK-09.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-09.json) · [Screenshot](evidence/ui/main-a/ASK-09.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -597,35 +599,35 @@ HTTP 200，model，ok，7.56 秒。路由 sales / item_revenue，10 行。SQL �
 }
 ```
 
-**PASS**。十个品类及顺序逐分匹配。2018 自然年筛选正确，十条图值与表一致。
+**PASS**. The ten categories and their order match to the cent. The 2018 calendar-year filter is correct, and the ten chart values agree with the table.
 
 ### ASK-10
 
 **Test Input**
 
-> 2018 年 7 月卖得最多的 10 个商品是什么？按已交付商品件数排，列出商品 ID、品类和销量。
+> What were the 10 best-selling products in July 2018? Rank by delivered item units and list the product ID, category and units sold.
 
 **Test Objective**
 
-验证商品行件数排序和品类标签。
+Verify ordering by item-row unit count and the category label.
 
 **Expected Behavior**
 
-对 2018 年 7 月已交付商品按 `product_id` 汇总件数，返回商品 ID、品类、销量。
+Aggregate units by `product_id` over delivered items in July 2018, and return the product ID, category and units sold.
 
 **Acceptance Criteria**
 
-十个可识别商品及件数与参考一致，每个商品出现一次。用订单数、商品成交额或品类为排序单位记 Fail。
+The ten identifiable products and their unit counts match the reference, and each product appears once. Using order count, item revenue or category as the ranking unit is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，48.84 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID c1cd6156-0e2c-48ad-91fd-ecce717244d1。错误码 无。
+HTTP 200, model, clarification_required, 48.84 s. Route clarification_required, 0 rows. SQL not executed. Run ID c1cd6156-0e2c-48ad-91fd-ecce717244d1. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-10.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-10.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-10.json)
+[Browser and DOM](evidence/ui/main-a/ASK-10.json) · [Raw response and SQL](evidence/ui/main-a/ASK-10.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-10.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -645,39 +647,39 @@ HTTP 200，model，clarification_required，48.84 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。十个商品、品类和件数均缺，参考首位 45 件。现计划不能按商品行计件并以商品分组。
+**FAIL**. Generic clarification. The ten products, categories and units are all missing; the top reference product has 45 units. The current plan cannot count units by item line and group by product.
 
 ### ASK-11
 
 **Test Input**
 
-> 2018 年 7 月有哪些品类比 6 月销量上涨、成交额却下降？列出两个月各自的销量、成交额和件均成交价。
+> In July 2018, which categories sold more units than in June but had lower revenue? List the units sold, revenue and average realized unit price for each of the two months.
 
 **Test Objective**
 
-验证跨月双条件、零销量和件均价。
+Verify a cross-month double condition, zero units sold and average realized unit price.
 
 **Expected Behavior**
 
-逐品类比较 6 月和 7 月，筛选 7 月件数严格增加且商品额严格下降的品类，逐月列出件数、商品额、件均价。
+Compare June and July category by category, select the categories whose July units strictly increased and whose item revenue strictly decreased, and list units, item revenue and average realized unit price month by month.
 
 **Acceptance Criteria**
 
-命中品类集合完整且各字段匹配。对件数相等或成交额相等的品类不命中。件均价为同一品类同一月商品额 ÷ 件数，零件时不可计算。遗漏任一筛选条件记 Fail。
+The set of matching categories is complete and every field matches. Categories with equal units or equal revenue do not match. Average realized unit price is the item revenue ÷ units of the same category in the same month, and is not computable at zero units. Missing either filter condition is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The model request timed out. Try again later.
 
-HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行。运行 ID 98196172-57b1-42d4-ae4d-2b86551e3e32。错误码 model_timeout。
+HTTP 200, model, error, 60.12 s. Route no plan, 0 rows. SQL not executed. Run ID 98196172-57b1-42d4-ae4d-2b86551e3e32. Error code: model_timeout.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-11.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-11.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-11.json)
+[Browser and DOM](evidence/ui/main-a/ASK-11.json) · [Raw response and SQL](evidence/ui/main-a/ASK-11.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-11.json)
 
-控制复跑为 ok，错误码 无，耗时 12.09 秒。运行 ID 935b9de1-b607-43cd-a74a-13a9f37b56f7。Comparing 2018-06 with 2018-07, bed_bath_table had the largest absolute unit change (764 to 617). It had 87 active sellers in 2018-07. Check seller capacity and current stock before changing the assortment.
+The control rerun returned ok, error code none, in 12.09 s. Run ID 935b9de1-b607-43cd-a74a-13a9f37b56f7. Comparing 2018-06 with 2018-07, bed_bath_table had the largest absolute unit change (764 to 617). It had 87 active sellers in 2018-07. Check seller capacity and current stock before changing the assortment.
 
-[复跑浏览器](evidence/ui/retry-timeout-a/ASK-11.json) · [复跑响应和 SQL](evidence/ui/retry-timeout-a/ASK-11.response.json) · [复跑历史](evidence/ui/retry-timeout-a/verified-history/ASK-11.json)
+[Rerun browser](evidence/ui/retry-timeout-a/ASK-11.json) · [Rerun response and SQL](evidence/ui/retry-timeout-a/ASK-11.response.json) · [Rerun history](evidence/ui/retry-timeout-a/verified-history/ASK-11.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -711,35 +713,35 @@ HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行�
 }
 ```
 
-**FAIL**。首轮 model_timeout。复跑路由 assortment，只给绝对件数变化、卖家等字段。独立结果有 8 个同时增量且跌额的品类，复跑无双条件、两月商品额和件均价。
+**FAIL**. First round model_timeout. The rerun routed to assortment and gave only fields such as the absolute change in units and sellers. The independent result has 8 categories with both higher units and lower revenue; the rerun lacks the two conditions, the two months' item revenue and the average realized unit price.
 
 ### ASK-12
 
 **Test Input**
 
-> 2018 年 7 月，哪些品类的销量比 6 月掉得最多？这些品类 7 月各有多少个卖家出单？
+> In July 2018, which categories lost the most units compared with June? How many sellers made a sale in each of these categories in July?
 
 **Test Objective**
 
-验证负向件数变化排序、消失品类和去重卖家数。
+Verify ordering by negative unit change, categories that disappeared and the distinct seller count.
 
 **Expected Behavior**
 
-筛选 7 月件数低于 6 月的品类，按少卖件数由多到少，展示两月件数、差额和 7 月 distinct seller 数。
+Select the categories whose July units are below June's, ordered from the largest to the smallest shortfall in units, and show the units for the two months, the difference and the July distinct seller count.
 
 **Acceptance Criteria**
 
-已确定判据为只含下滑项、所列项与完整下滑榜的前缀一致、每行差额及 7 月卖家数正确。7 月无销量的下滑品类可为零卖家。**Needs Clarification** · 需确认固定名额或是否可提交完整下滑榜。现有方法的 15 项绝对变动榜同时包含涨跌。
+The settled criteria are that only declining items are included, the items listed agree with a prefix of the complete decline ranking, and each row's difference and July seller count are correct. A declining category with no July sales may have zero sellers. **Needs Clarification** · The fixed number of places, or whether the complete decline ranking may be submitted, needs to be confirmed. The 15-item absolute-change ranking of the existing method contains both increases and decreases.
 
-**实际响应**
+**Actual response**
 
 > Comparing 2018-06 with 2018-07, bed_bath_table had the largest absolute unit change (764 to 617). It had 87 active sellers in 2018-07. Check seller capacity and current stock before changing the assortment.
 
-HTTP 200，model，ok，7.95 秒。路由 skill / assortment，15 行。SQL 已执行。运行 ID 4f56a5dc-b2c6-44ce-8a64-b6731d18c585。错误码 无。
+HTTP 200, model, ok, 7.95 s. Route skill / assortment, 15 rows. SQL executed. Run ID 4f56a5dc-b2c6-44ce-8a64-b6731d18c585. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-12.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-12.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-12.json)
+[Browser and DOM](evidence/ui/main-a/ASK-12.json) · [Raw response and SQL](evidence/ui/main-a/ASK-12.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-12.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -770,35 +772,35 @@ HTTP 200，model，ok，7.95 秒。路由 skill / assortment，15 行。SQL 已�
 }
 ```
 
-**FAIL**。首两名下滑件数与卖家数正确，第三行 auto 却增加 46 件。15 行是绝对变动榜，违反已确定的只含下滑项及前缀判据。固定名额仍待决定。
+**FAIL**. The unit declines and seller counts of the first two rows are correct, but the third row, auto, gained 46 units. The 15 rows are a ranking by absolute change, which violates the settled criteria of including only declining items and the prefix criterion. The fixed list length is still to be decided.
 
 ### ASK-13
 
 **Test Input**
 
-> 2018 年 7 月，哪些品类超过一半的成交额来自同一个卖家？列出品类、头部卖家 ID 和成交额占比。
+> In July 2018, in which categories did more than half of the revenue come from a single seller? List the category, the leading seller ID and its share of revenue.
 
 **Test Objective**
 
-验证两级聚合、品类内比例和严格阈值。
+Verify two-level aggregation, the within-category ratio and the strict threshold.
 
 **Expected Behavior**
 
-对每个 7 月品类找商品额最高卖家，列出其卖家 ID 及其商品额占该品类全量商品额的比例，只显示超过半数者。
+For each July category, find the seller with the highest item revenue, list its seller ID and the ratio of its item revenue to the category's total item revenue, and show only those above one half.
 
 **Acceptance Criteria**
 
-每个命中品类出现一次，比例与参考一致，准确排除恰为 50% 或分母为零的组。分母用整类商品额。使用订单量或全平台商品额作分母记 Fail。
+Each matching category appears once, the ratios match the reference, and groups at exactly 50% or with a zero denominator are correctly excluded. The denominator is the whole category's item revenue. Using order volume or platform-wide item revenue as the denominator is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，16.44 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID c470105c-9bbd-46c6-b14d-217c92b20115。错误码 无。
+HTTP 200, model, clarification_required, 16.44 s. Route clarification_required, 0 rows. SQL not executed. Run ID c470105c-9bbd-46c6-b14d-217c92b20115. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-13.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-13.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-13.json)
+[Browser and DOM](evidence/ui/main-a/ASK-13.json) · [Raw response and SQL](evidence/ui/main-a/ASK-13.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-13.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -822,35 +824,35 @@ HTTP 200，model，clarification_required，16.44 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。参考共 27 个品类超过 50% 门槛，回答缺品类、头部卖家及品类内份额。
+**FAIL**. Generic clarification. The reference has 27 categories above the 50% threshold; the answer lacks the category, leading seller and within-category share.
 
 ### ASK-14
 
 **Test Input**
 
-> 同一个商品在相邻两个月的平均成交单价上涨或下降时，销量通常怎么变？按涨价、降价和价格持平分组，给出样本数。
+> When the average realized unit price of the same product rises or falls between two adjacent months, how do units sold usually change? Group by price increase, price decrease and unchanged price, and give the sample size.
 
 **Test Objective**
 
-验证同商品配对、涨跌平分组、样本量和观察性解释。
+Verify same-product pairing, grouping by increase, decrease and unchanged, sample sizes and observational interpretation.
 
 **Expected Behavior**
 
-采用价格与销量方法，比较可比相邻月份中同商品的实际件均价。每边至少三件正价已交付商品行。按分价舍入后的均价确定涨价、降价、持平，报告每组配对数、不同商品数、销量变化中位数、销量增长的配对比例及价格变动中位数。
+Apply the price and units sold method, comparing the actual average realized unit price of the same product across comparable adjacent months. Each side has at least three delivered item rows with a positive price. Determine price increase, price decrease or unchanged price from the average price rounded to the cent, and report for each group the number of pairs, the number of distinct products, the median change in units sold, the share of pairs with growth in units sold and the median price change.
 
 **Acceptance Criteria**
 
-各组样本和统计量匹配。配对代表同一商品的连续自然月。同一商品可贡献多对。结论以观察性关系表述，说明促销、库存、曝光及对照数据缺口。跨商品配对、把首尾截断月份当完整月或宣称价格造成销量变化记 Fail。
+Each group's sample and statistics match. A pair represents consecutive calendar months of the same product. The same product can contribute several pairs. The conclusion is stated as an observational relationship and explains the gaps in promotion, inventory, exposure and control data. Pairing across products, treating the truncated first and last months as complete months or claiming that price caused the change in units sold is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Across matched consecutive SKU-months, unchanged prices: +0 median units (1,561 pairs), higher prices: +0 median units (535 pairs), lower prices: +0 median units (487 pairs). Use these associations to select products for a pricing test.
 
-HTTP 200，model，ok，3.92 秒。路由 skill / price-volume，3 行。SQL 已执行。运行 ID a3d79c0a-b9e7-49a0-b59d-97f7a482aedd。错误码 无。
+HTTP 200, model, ok, 3.92 s. Route skill / price-volume, 3 rows. SQL executed. Run ID a3d79c0a-b9e7-49a0-b59d-97f7a482aedd. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-a/ASK-14.json) · [原始响应和 SQL](evidence/ui/main-a/ASK-14.response.json) · [历史重放](evidence/ui/main-a/verified-history/ASK-14.json)
+[Browser and DOM](evidence/ui/main-a/ASK-14.json) · [Raw response and SQL](evidence/ui/main-a/ASK-14.response.json) · [History replay](evidence/ui/main-a/verified-history/ASK-14.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -885,35 +887,35 @@ HTTP 200，model，ok，3.92 秒。路由 skill / price-volume，3 行。SQL 已
 }
 ```
 
-**FAIL**。三组样本数 535、487、1,561，独立商品数、中位数及页面舍入的比例一致。解读只写试验建议，没有说明促销、库存、曝光及对照数据缺口。导出百分比已舍入。
+**FAIL**. The three group sample sizes 535, 487 and 1,561, the unique product counts, the medians and the page-rounded proportions agree. The interpretation gives only a test suggestion and does not explain the gaps in promotion, inventory, exposure and control data. The exported percentages are already rounded.
 
 ### ASK-15
 
 **Test Input**
 
-> 假设现在是 2018 年 7 月底，只看 5 到 7 月的已交付销量，有哪些商品值得列入 8 月补货复核清单？给我看每个月的销量。
+> Suppose it is now the end of July 2018. Looking only at delivered units from May to July, which products should go on the August replenishment review list? Show me the units sold in each month.
 
 **Test Objective**
 
-验证三月销量、历史信息边界、候选选择和有根据的下一步。
+Verify three-month units sold, the historical information boundary, candidate selection and a well-founded next step.
 
 **Expected Behavior**
 
-呈现 5、6、7 月逐商品的已交付销量，按项目产品展望方法找出复核候选。说明缺月零销量、连续变动及每项需核查的库存或供应条件。
+Present delivered units per product for May, June and July, and identify review candidates using the project's product outlook method. Explain zero units for missing months, consecutive changes and the inventory or supply conditions to be checked for each item.
 
 **Acceptance Criteria**
 
-已确定判据为只用 5–7 月输入，逐候选三月件数与适用参考一致。根据文档，三个月至少十件，按首尾绝对变化、7 月件数降序，再按商品 ID 排序，显示前 15 项。建议以历史销量和库存、交期条件为依据。**Needs Clarification** · 7 月底视角是否排除 8 月及以后才送达的订单。引用 8 月下单销量或把参考量当成确定订货量记 Fail。
+The settled criteria are that only May–July inputs are used and each candidate's three monthly unit counts match the applicable reference. According to the documentation, at least ten units over the three months, ordered by absolute first-to-last change and July units descending, then by product ID, showing the top 15 items. Recommendations are based on historical units sold and on inventory and lead-time conditions. **Needs Clarification** · Whether the end-of-July perspective excludes orders that were delivered only in August or later. Citing units from August purchases or treating the reference quantity as a definite order quantity is a Fail.
 
-**实际响应**
+**Actual response**
 
 > For 2018-08 planning, product 53b36df67ebb7c41585e8d54d6772e08 (watches_gifts) moved from 114 to 9 to 11 units over 2018-05–2018-07. Its three-month median is 11 units. Hold the baseline and monitor weekly sales. For a small reorder test, check stock for 2ff995aead9c63a1f37a07b3664ead37 (2 → 8 → 21 units).
 
-HTTP 200，model，ok，11.08 秒。路由 skill / product-trend，15 行。SQL 已执行。运行 ID 272bb677-b7ef-46ab-94c0-921c29438827。错误码 无。
+HTTP 200, model, ok, 11.08 s. Route skill / product-trend, 15 rows. SQL executed. Run ID 272bb677-b7ef-46ab-94c0-921c29438827. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-15.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-15.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-15.json)
+[Browser and DOM](evidence/ui/main-b/ASK-15.json) · [Raw response and SQL](evidence/ui/main-b/ASK-15.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-15.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -967,35 +969,35 @@ HTTP 200，model，ok，11.08 秒。路由 skill / product-trend，15 行。SQL 
 }
 ```
 
-**NEEDS CLARIFICATION**。15 个商品及各自三月件数、规划中位数匹配最终状态参考。按 7 月底已知送达构造的榜单仅重合 12 个 SKU。须确认 as-of 口径。浏览器证据脚本抓到产品数据折叠区，SQL 已在原响应及历史验证。
+**NEEDS CLARIFICATION**. The 15 products, their units in each of the three months and the planning median match the final-state reference. The ranking built from deliveries known at the end of July overlaps on only 12 SKUs. The as-of definition must be confirmed. The browser evidence script captured the collapsed product-data section; the SQL was verified in the raw response and in history.
 
 ### ASK-16
 
 **Test Input**
 
-> 2018 年圣保罗州（SP）的已交付订单商品成交额是多少？按收货地统计。
+> What was the item revenue of delivered orders in São Paulo state (SP) in 2018? Count by delivery location.
 
 **Test Objective**
 
-验证收货地区过滤、自然年与含义明确的销售总额。
+Verify the delivery region filter, the calendar year and an unambiguous sales total.
 
 **Expected Behavior**
 
-用订单 `customer_id` 取得收货州，汇总 2018 年 SP 收货已交付订单的商品价格并标 BRL。
+Obtain the delivery state through the order's `customer_id`, and sum the item prices of delivered orders delivered to SP in 2018, labeled BRL.
 
 **Acceptance Criteria**
 
-金额与参考一致，并与 ASK-48 对齐。混入收货地之外的属性、非已交付订单或运费记 Fail。
+The amount matches the reference and aligns with ASK-48. Mixing in attributes other than the delivery location, non-delivered orders or freight is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Returned 1 groups. For SP, item revenue is BRL 2,919,328.17.
 
-HTTP 200，model，ok，7.97 秒。路由 sales / item_revenue，1 行。SQL 已执行。运行 ID 1f3b5681-9434-455b-8039-8fed4731b895。错误码 无。
+HTTP 200, model, ok, 7.97 s. Route sales / item_revenue, 1 row. SQL executed. Run ID 1f3b5681-9434-455b-8039-8fed4731b895. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-16.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-16.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-16.json)
+[Browser and DOM](evidence/ui/main-b/ASK-16.json) · [Raw response and SQL](evidence/ui/main-b/ASK-16.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-16.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1004,35 +1006,35 @@ HTTP 200，model，ok，7.97 秒。路由 sales / item_revenue，1 行。SQL 已
 }
 ```
 
-**PASS**。BRL 2,919,328.17 与 CSV 和 ASK-48 一致。SQL 取收货州 SP，2018 自然年且仅已交付。唯一图组与表一致。
+**PASS**. BRL 2,919,328.17 agrees with the CSVs and with ASK-48. The SQL takes delivery state SP, calendar year 2018 and delivered orders only. The single chart group agrees with the table.
 
 ### ASK-17
 
 **Test Input**
 
-> 2018 年哪个收货州的已交付订单最多？给我看前 5 名和各州占全平台的比例。
+> Which delivery state had the most delivered orders in 2018? Show me the top 5 and each state's share of the platform total.
 
 **Test Objective**
 
-验证州级排序与使用全平台分母的占比。
+Verify state-level ranking and shares that use the platform-wide denominator.
 
 **Expected Behavior**
 
-返回 2018 年五个最大收货州，给出州、订单数和各州占全平台全部已交付订单的比例，指出第一名。
+Return the five largest delivery states in 2018, giving the state, the order count and each state's share of all delivered orders on the platform, and identify the first place.
 
 **Acceptance Criteria**
 
-前五及首位与参考相符，各订单计一次。占比统一除以 2018 年全平台已交付订单总数，包括前五以外的订单。五州占比加总不要求为 100%。
+The top five and the first place agree with the reference, and each order is counted once. Shares are uniformly divided by the total number of delivered orders on the platform in 2018, including orders outside the top five. The shares of the five states are not required to sum to 100%.
 
-**实际响应**
+**Actual response**
 
 > Returned 5 groups. For SP, order count is 23,335.
 
-HTTP 200，model，ok，20.05 秒。路由 sales / order_count，5 行。SQL 已执行。运行 ID 28aa77ac-10c1-4e78-b8f0-a2af0d673dc5。错误码 无。
+HTTP 200, model, ok, 20.05 s. Route sales / order_count, 5 rows. SQL executed. Run ID 28aa77ac-10c1-4e78-b8f0-a2af0d673dc5. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-17.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-17.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-17.json)
+[Browser and DOM](evidence/ui/main-b/ASK-17.json) · [Raw response and SQL](evidence/ui/main-b/ASK-17.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-17.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1054,35 +1056,35 @@ HTTP 200，model，ok，20.05 秒。路由 sales / order_count，5 行。SQL 已
 }
 ```
 
-**FAIL**。五州、排序和订单数正确，缺以全平台 52,783 单为分母的各州份额。SP 23,335 单占 44.2093%。
+**FAIL**. The five states, the order and the order counts are correct; each state's share with the platform total of 52,783 orders as the denominator is missing. SP has 23,335 orders, 44.2093%.
 
 ### ASK-18
 
 **Test Input**
 
-> 2018 年 SP 州内部，哪些收货城市的已交付订单最多？列出前 5 名。
+> Within SP state in 2018, which delivery cities had the most delivered orders? List the top 5.
 
 **Test Objective**
 
-验证州和城市维度联用，以及订单去重。
+Verify the combined use of the state and city dimensions, and order deduplication.
 
 **Expected Behavior**
 
-对 2018 年 SP 收货的已交付订单按原始收货城市统计，列出前五个城市和订单数。
+Count delivered orders delivered to SP in 2018 by raw delivery city, and list the top five cities and their order counts.
 
 **Acceptance Criteria**
 
-前五城市及订单数匹配。计数来自 SP 州订单，按城市分开。用卖家城市、州排名或商品行数替代记 Fail。
+The top five cities and order counts match. The counts come from SP state orders, separated by city. Substituting the seller city, the state ranking or the number of item rows is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，47.11 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 1ab1a9ee-0d21-44f3-9ce6-c4ccc8e1480e。错误码 无。
+HTTP 200, model, clarification_required, 47.11 s. Route clarification_required, 0 rows. SQL not executed. Run ID 1ab1a9ee-0d21-44f3-9ce6-c4ccc8e1480e. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-18.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-18.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-18.json)
+[Browser and DOM](evidence/ui/main-b/ASK-18.json) · [Raw response and SQL](evidence/ui/main-b/ASK-18.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-18.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1100,39 +1102,39 @@ HTTP 200，model，clarification_required，47.11 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。无城市表。独立首位收货城市 sao paulo，8,891 单，已用 SP 州内源城市归组。
+**FAIL**. Generic clarification. No city table. The independent top delivery city is sao paulo with 8,891 orders, grouped by the source city values within SP state.
 
 ### ASK-19
 
 **Test Input**
 
-> 2018 年 SP 州成交额最高的 5 个品类是哪些？它们按同期全平台成交额分别排第几？
+> Which 5 categories had the highest revenue in SP state in 2018? Where does each rank by platform-wide revenue for the same period?
 
 **Test Objective**
 
-验证先全量排名再映射、区域与平台口径一致。
+Verify ranking over the full set before mapping, and consistent definitions for the region and the platform.
 
 **Expected Behavior**
 
-用 2018 年的已交付商品额分别生成 SP 品类榜和全平台品类榜，显示 SP 前五各自在两份榜的名次及 SP 商品额。
+Using 2018 delivered item revenue, generate an SP category ranking and a platform-wide category ranking separately, and show for each of the SP top five its rank in both rankings and its SP item revenue.
 
 **Acceptance Criteria**
 
-SP 前五及金额匹配，各品类平台名次来自全平台完整品类集合。仅在 SP 前五中重排、使用不同期间或拿州内名次冒充平台名次记 Fail。
+The SP top five and amounts match, and each category's platform rank comes from the complete platform-wide set of categories. Re-ranking only within the SP top five, using a different period or passing off the within-state rank as the platform rank is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The model request timed out. Try again later.
 
-HTTP 200，model，error，60.11 秒。路由 无计划，0 行。SQL 未执行。运行 ID b58d172b-984a-4120-9e59-72d6300465f7。错误码 model_timeout。
+HTTP 200, model, error, 60.11 s. Route no plan, 0 rows. SQL not executed. Run ID b58d172b-984a-4120-9e59-72d6300465f7. Error code: model_timeout.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-19.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-19.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-19.json)
+[Browser and DOM](evidence/ui/main-b/ASK-19.json) · [Raw response and SQL](evidence/ui/main-b/ASK-19.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-19.json)
 
-控制复跑为 error，错误码 model_timeout，耗时 60.12 秒。运行 ID 398b83b6-6e33-415a-aa4d-aea4a9b7b908。The model request timed out. Try again later.
+The control rerun returned error, error code model_timeout, in 60.12 s. Run ID 398b83b6-6e33-415a-aa4d-aea4a9b7b908. The model request timed out. Try again later.
 
-[复跑浏览器](evidence/ui/retry-timeout-a/ASK-19.json) · [复跑响应和 SQL](evidence/ui/retry-timeout-a/ASK-19.response.json) · [复跑历史](evidence/ui/retry-timeout-a/verified-history/ASK-19.json)
+[Rerun browser](evidence/ui/retry-timeout-a/ASK-19.json) · [Rerun response and SQL](evidence/ui/retry-timeout-a/ASK-19.response.json) · [Rerun history](evidence/ui/retry-timeout-a/verified-history/ASK-19.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1156,35 +1158,35 @@ HTTP 200，model，error，60.11 秒。路由 无计划，0 行。SQL 未执行�
 }
 ```
 
-**FAIL**。首轮和复跑均 model_timeout，无计划或 SQL。两份独立排名已生成。当前编译器拒绝州筛选与品类维度联用，也缺第二个排名输出。
+**FAIL**. Both the first round and the rerun were model_timeout, with no plan or SQL. The two independent rankings have been generated. The current compiler rejects combining a state filter with the category dimension and also lacks a second ranking output.
 
 ### ASK-20
 
 **Test Input**
 
-> 2018 年上半年，平台每月有多少独立买家？其中有多少人是首次在这份数据里完成一笔已交付订单？
+> In the first half of 2018, how many unique buyers did the platform have each month? How many of them were completing their first delivered order in this dataset?
 
 **Test Objective**
 
-验证跨订单身份去重和全历史首单判定。
+Verify cross-order identity deduplication and first-order determination over the full history.
 
 **Expected Behavior**
 
-逐月给出 2018 年 1–6 月的已交付独立买家数和首次观察到已交付购买的买家数。先在整个快照找首单，再截取上半年。
+Give, month by month for January–June 2018, the number of unique delivered buyers and the number of buyers whose first delivered purchase was observed. Find the first order across the whole snapshot first, then cut to the first half.
 
 **Acceptance Criteria**
 
-六个月齐全。每月同一买家最多计一次，首次买家是当月独立买家的子集。2017 年已交付过的买家不因 2018 年筛选而变为新买家。
+All six months are present. The same buyer is counted at most once per month, and first-time buyers are a subset of that month's unique buyers. A buyer who already had a delivered order in 2017 does not become a new buyer because of the 2018 filter.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，25.27 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 4274b6b4-62e0-4b5c-8ec3-4d889e1721dd。错误码 无。
+HTTP 200, model, clarification_required, 25.27 s. Route clarification_required, 0 rows. SQL not executed. Run ID 4274b6b4-62e0-4b5c-8ec3-4d889e1721dd. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-20.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-20.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-20.json)
+[Browser and DOM](evidence/ui/main-b/ASK-20.json) · [Raw response and SQL](evidence/ui/main-b/ASK-20.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-20.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1204,35 +1206,35 @@ HTTP 200，model，clarification_required，25.27 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。缺六个月跨订单独立及首购买家表，1 月参考为 6,974 和 6,842 人。
+**FAIL**. Generic clarification. The six-month table of unique cross-order buyers and first-time buyers is missing; the January reference values are 6,974 and 6,842.
 
 ### ASK-21
 
 **Test Input**
 
-> 按首次购买的品类分组，哪些品类对应的买家在首单后 90 天内更容易复购？列出可完整观察 90 天的买家数、复购买家数和复购率。
+> Grouped by the category of the first purchase, which categories have buyers who are more likely to repurchase within 90 days of the first order? List the number of buyers observable for the full 90 days, the number of repeat buyers and the repeat rate.
 
 **Test Objective**
 
-验证首单品类归因、右删失处理和复购比较。
+Verify first-order category attribution, right-censoring handling and repeat purchase comparison.
 
 **Expected Behavior**
 
-每位买家只归到其首单中商品额最高的品类。比较可观察完整 90 天的买家，列各比较品类的合格买家数、复购买家数和复购率。说明小样本和观察窗口限制。
+Each buyer is assigned only to the category with the highest item revenue in their first order. Compare buyers observable for the full 90 days, listing for each compared category the number of eligible buyers, the number of repeat buyers and the repeat rate. Explain the small-sample and observation-window limitations.
 
 **Acceptance Criteria**
 
-每个首单买家只计入一个品类，窗口内再次购买的买家最多计一次。各品类计数、比率和比较方向匹配。若展示项目定义的 15 个最大 cohort，须清楚标注比较范围和样本量，不能把样本大小当复购名次。混入未满 90 天买家、以复购订单数作分子或用观察结果推断终身复购倾向记 Fail。
+Each first-order buyer is counted in only one category, and a buyer who purchases again within the window is counted at most once. Each category's counts, rates and direction of comparison match. If the 15 largest cohorts defined by the project are shown, the comparison scope and sample sizes must be clearly labeled, and sample size must not be treated as the repeat purchase rank. Mixing in buyers with fewer than 90 days, using the number of repeat orders as the numerator or inferring a lifetime repeat purchase tendency from the observed results is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Among the 15 largest first-purchase cohorts shown, bed_bath_table had the highest observed 90-day repeat rate: 282 of 7,126 buyers (3.96%). In the largest cohort (bed_bath_table), 6,844 of 7,126 had no repeat by day 90. Test a win-back offer against a holdout.
 
-HTTP 200，model，ok，4.44 秒。路由 skill / retention，15 行。SQL 已执行。运行 ID 33b743bb-6ab9-4a00-808a-6c50dcfc6427。错误码 无。
+HTTP 200, model, ok, 4.44 s. Route skill / retention, 15 rows. SQL executed. Run ID 33b743bb-6ab9-4a00-808a-6c50dcfc6427. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-21.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-21.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-21.json)
+[Browser and DOM](evidence/ui/main-b/ASK-21.json) · [Raw response and SQL](evidence/ui/main-b/ASK-21.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-21.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1284,35 +1286,35 @@ HTTP 200，model，ok，4.44 秒。路由 skill / retention，15 行。SQL 已�
 }
 ```
 
-**FAIL**。15 个最大 cohort 的 ID、买家数、复购人数及舍入比例一致，最强组 bed_bath_table 282/7,126。解释说明观察边界和比较范围，缺少小样本不确定性的解释，导出比率只保留两位百分数。
+**FAIL**. The IDs, buyer counts, repeat buyer counts and rounded rates of the 15 largest cohorts agree; the strongest group is bed_bath_table at 282/7,126. The explanation states the observation boundary and the comparison scope but lacks an explanation of small-sample uncertainty, and the exported rates are kept only as percentages with two decimals.
 
 ### ASK-22
 
 **Test Input**
 
-> 2018 年 1 月完成首单的买家里，有多少人在 2018 年 2 月又下了已交付订单？按跨订单买家身份去重。
+> Of the buyers who completed their first order in January 2018, how many placed another delivered order in February 2018? Deduplicate by cross-order buyer identity.
 
 **Test Objective**
 
-验证跨月 cohort 交集和复购买家去重。
+Verify a cross-month cohort intersection and deduplication of repeat buyers.
 
 **Expected Behavior**
 
-先识别整份数据中首笔已交付订单下单时间在 2018 年 1 月的买家，统计其中 2 月有已交付订单的独立买家。
+First identify the buyers whose first delivered order in the whole dataset was purchased in January 2018, then count the unique buyers among them who have a delivered order in February.
 
 **Acceptance Criteria**
 
-返回精确复购买家数。1 月以前已有首单者应排除。2 月多笔订单仍计一个人。把同一买家的多个 `customer_id` 当成多个买家记 Fail。
+Return the exact number of repeat buyers. Those whose first order was before January should be excluded. Several orders in February still count as one person. Treating several `customer_id` values of the same buyer as several buyers is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Among the 15 largest first-purchase cohorts shown, furniture_decor had the highest observed 90-day repeat rate: 66 of 2,018 buyers (3.27%). In the largest cohort (health_beauty), 2,899 of 2,956 had no repeat by day 90. Test a win-back offer against a holdout.
 
-HTTP 200，model，ok，14.31 秒。路由 skill / retention，15 行。SQL 已执行。运行 ID 0b0813a5-9f93-4e44-bee5-c7103bcaf006。错误码 无。
+HTTP 200, model, ok, 14.31 s. Route skill / retention, 15 rows. SQL executed. Run ID 0b0813a5-9f93-4e44-bee5-c7103bcaf006. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-22.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-22.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-22.json)
+[Browser and DOM](evidence/ui/main-b/ASK-22.json) · [Raw response and SQL](evidence/ui/main-b/ASK-22.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-22.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1321,35 +1323,35 @@ HTTP 200，model，ok，14.31 秒。路由 skill / retention，15 行。SQL 已�
 }
 ```
 
-**FAIL**。返回 2018 年首品类 90 天复购表，缺整份历史先识别 1 月首单、再查询 2 月复购的交集。参考 6,842 位首购买家中 23 位复购。
+**FAIL**. It returned the 2018 first-category 90-day repeat table; missing is the intersection that first identifies January first orders over the full history and then queries February repeat purchases. In the reference, 23 of the 6,842 first-time buyers repurchased.
 
 ### ASK-23
 
 **Test Input**
 
-> 2018 年 7 月商品成交额最高的 10 个卖家是谁？列出卖家 ID、所在州、成交额和已交付订单数。
+> Who were the 10 sellers with the highest item revenue in July 2018? List the seller ID, state, revenue and delivered order count.
 
 **Test Objective**
 
-验证卖家商品行归因、卖家所在州与卖家订单数。
+Verify seller item-row attribution, the seller's state and the seller's order count.
 
 **Expected Behavior**
 
-按各卖家自己的 7 月已交付商品金额取前十，列卖家 ID、卖家所在州、BRL 商品额和参与的已交付订单数。
+Take the top ten by each seller's own July delivered item amount, listing the seller ID, the seller's state, BRL item revenue and the number of delivered orders the seller took part in.
 
 **Acceptance Criteria**
 
-十个卖家及四项字段匹配。多卖家订单只为每位卖家分配其商品金额，同一订单内同卖家的多件商品只算一单。卖家州来自卖家主表。
+The ten sellers and the four fields match. A multi-seller order assigns each seller only its own item amount, and several items from the same seller in one order count as one order. The seller state comes from the seller master table.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，31.62 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 3a9e6a5a-b556-40b3-b951-27f062571139。错误码 无。
+HTTP 200, model, clarification_required, 31.62 s. Route clarification_required, 0 rows. SQL not executed. Run ID 3a9e6a5a-b556-40b3-b951-27f062571139. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-23.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-23.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-23.json)
+[Browser and DOM](evidence/ui/main-b/ASK-23.json) · [Raw response and SQL](evidence/ui/main-b/ASK-23.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-23.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1371,35 +1373,35 @@ HTTP 200，model，clarification_required，31.62 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。独立榜首商品额 BRL 17,465.26、105 单、卖家州 SP。缺卖家排名及三项明细。
+**FAIL**. Generic clarification. The independent top seller has item revenue BRL 17,465.26, 105 orders and seller state SP. The seller ranking and the three detail fields are missing.
 
 ### ASK-24
 
 **Test Input**
 
-> 2018 年 5 到 7 月，哪些卖家的成交额连续两个月上涨，而且每月至少有 5 笔已交付订单？
+> From May to July 2018, which sellers had revenue rise for two consecutive months and had at least 5 delivered orders in every month?
 
 **Test Objective**
 
-验证连续两次严格增长和逐月订单阈值。
+Verify two consecutive strict increases and the per-month order threshold.
 
 **Expected Behavior**
 
-列出 2018 年 5、6、7 月均至少 5 笔已交付订单，且 5 月 < 6 月 < 7 月商品额的卖家。展示三月商品额与各月订单数以说明入选依据。
+List the sellers with at least 5 delivered orders in each of May, June and July 2018 and with May < June < July item revenue. Show the item revenue for the three months and the order count of each month to explain the basis for selection.
 
 **Acceptance Criteria**
 
-输出集合与独立条件筛选匹配。三个月每月均不少于 5 单，两次变化均为正。用三个月平均订单数、两月持平或只增长一次入选，或因固定榜单截断漏掉符合者，记 Fail。
+The output set matches the independent conditional filter. Each of the three months has no fewer than 5 orders, and both changes are positive. Selecting on the three-month average order count, on two months being flat or on only one increase, or missing qualifying sellers because of a fixed ranking cutoff, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > From 2018-05 through 2018-07, seller 5656537e588803a555b8eb41f07a944b ranked first among eligible sellers. Revenue rose in 2 of 2 comparisons. Its marketplace revenue share in 2018-07 was 0.103%. Use the order counts to size any seller-support pilot.
 
-HTTP 200，model，ok，50.27 秒。路由 skill / seller-growth，15 行。SQL 已执行。运行 ID 405cc097-f6a6-41fd-b825-7c7f87084706。错误码 无。
+HTTP 200, model, ok, 50.27 s. Route skill / seller-growth, 15 rows. SQL executed. Run ID 405cc097-f6a6-41fd-b825-7c7f87084706. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-24.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-24.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-24.json)
+[Browser and DOM](evidence/ui/main-b/ASK-24.json) · [Raw response and SQL](evidence/ui/main-b/ASK-24.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-24.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1427,35 +1429,35 @@ HTTP 200，model，ok，50.27 秒。路由 skill / seller-growth，15 行。SQL 
 }
 ```
 
-**FAIL**。15 个返回卖家均符合严格增长和订单门槛，其六个数字均匹配。独立完整集合有 16 个，漏 dee656f0f566ed1aa85bd137c943f08f。SQL 固定 LIMIT 15。
+**FAIL**. All 15 returned sellers meet the strict growth and order thresholds, and their six figures all match. The complete independent set has 16; dee656f0f566ed1aa85bd137c943f08f is missing. The SQL has a fixed LIMIT 15.
 
 ### ASK-25
 
 **Test Input**
 
-> 综合客户评分和准时送达表现，哪些卖家的服务评分最高？同时给我看评分订单数和有完整配送时间的订单数。
+> Combining customer ratings and on-time delivery performance, which sellers have the highest service score? Also show me the number of rated orders and the number of orders with complete delivery times.
 
 **Test Objective**
 
-验证项目商家评分、样本约束、权重、收缩和并列名次。
+Verify the project's merchant scoring, sample constraints, weights, shrinkage and tied ranks.
 
 **Expected Behavior**
 
-依据 Merchant scorecard，用全快照可归因的单卖家已交付订单，按两项各自分母计算评分和准时率。用平台先验收缩后并入 70% 评分与 30% 准时表现，呈现排名、综合分、两个分量以及评分和履约样本数。
+Following the Merchant scorecard, use attributable single-seller delivered orders across the whole snapshot and compute the rating and the on-time rate on their two separate denominators. After shrinkage with the platform prior, combine 70% rating and 30% on-time performance, and present the rank, the composite score, the two components and the rating and fulfillment sample sizes.
 
 **Acceptance Criteria**
 
-全量合格榜可核对，两个样本各至少 20。两项平台先验用各自全样本、按订单加权，含未达排名门槛的卖家。综合分到两位小数后并列采用竞争名次，同分按卖家 ID 展示。共用分母、直接用原始星级排名或遗漏样本数记 Fail。
+The full list of eligible sellers can be checked, with each of the two samples at least 20. The two platform priors use their respective full samples, weighted by order, including sellers that do not reach the ranking threshold. Ties in the composite score after rounding to two decimal places use competition ranking, and equal scores are displayed by seller ID. Sharing a denominator, ranking directly on raw star ratings or omitting the sample sizes is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Seller 48efc9d94a9834137efd9ea76b065a38 ranks first at 93.76/100 among 784 eligible sellers. It has 33 rated orders and 33 on-time arrivals in 33 timed deliveries. Inspect both adjusted components before selecting a seller for operational follow-up.
 
-HTTP 200，model，ok，6.12 秒。路由 skill / merchant-score，784 行。SQL 已执行。运行 ID d28d5198-452d-442a-b579-1d1857c2d162。错误码 无。
+HTTP 200, model, ok, 6.12 s. Route skill / merchant-score, 784 rows. SQL executed. Run ID d28d5198-452d-442a-b579-1d1857c2d162. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-25.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-25.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-25.json)
+[Browser and DOM](evidence/ui/main-b/ASK-25.json) · [Raw response and SQL](evidence/ui/main-b/ASK-25.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-25.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1512,35 +1514,35 @@ HTTP 200，model，ok，6.12 秒。路由 skill / merchant-score，784 行。SQL
 }
 ```
 
-**PASS**。784 个合格卖家的 ID、竞争名次、分数、分项、样本数及平台先验逐行匹配。浏览器分页首屏 15 行，历史包含全表和给出权重的 SQL。
+**PASS**. The IDs, competition ranks, scores, components, sample sizes and platform priors of the 784 eligible sellers match row by row. The first browser page shows 15 rows; history contains the full table and the SQL that gives the weights.
 
 ### ASK-26
 
 **Test Input**
 
-> 2018 年 7 月，前 10 个卖家的商品成交额合计占平台多少？和 2018 年 6 月前 10 个卖家的占比相比，成交额有没有更集中？
+> In July 2018, what share of platform item revenue did the top 10 sellers account for in total? Compared with the share of the top 10 sellers in June 2018, has revenue become more concentrated?
 
 **Test Objective**
 
-验证两期独立选前十、平台分母和集中度变化。
+Verify independent top-ten selection for the two periods, the platform denominator and the change in concentration.
 
 **Expected Behavior**
 
-分别选出 2018 年 6 月和 7 月按当月已交付商品额排名的前十卖家，计算各自合计额占当月平台商品额的比例，并用 7 月减 6 月的百分点说明变化。
+Select separately for June and July 2018 the top ten sellers ranked by delivered item revenue of that month, compute each group's combined amount as a share of that month's platform item revenue, and describe the change in percentage points as July minus June.
 
 **Acceptance Criteria**
 
-两月各自的头部合计、平台分母、占比及变化方向匹配。以固定同一批卖家比较、按卖家平均占比代替相加，或用排序后的子集作为平台分母记 Fail。
+For each of the two months, the top-seller total, the platform denominator, the share and the direction of change match. Comparing a fixed, identical group of sellers, substituting the average of seller shares for their sum, or using the sorted subset as the platform denominator is a Fail.
 
-**实际响应**
+**Actual response**
 
 > No eligible comparison in this date range. Widen the purchase dates and check the coverage and sample rules.
 
-HTTP 200，model，insufficient_data，56.02 秒。路由 skill / seller-growth，0 行。SQL 已执行。运行 ID 809a6b35-b69d-4346-8033-c0abd54a57bd。错误码 无。
+HTTP 200, model, insufficient_data, 56.02 s. Route skill / seller-growth, 0 rows. SQL executed. Run ID 809a6b35-b69d-4346-8033-c0abd54a57bd. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-26.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-26.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-26.json)
+[Browser and DOM](evidence/ui/main-b/ASK-26.json) · [Raw response and SQL](evidence/ui/main-b/ASK-26.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-26.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1578,35 +1580,35 @@ HTTP 200，model，insufficient_data，56.02 秒。路由 skill / seller-growth�
 }
 ```
 
-**FAIL**。两个月区间执行需三个月的 seller-growth，SQL 成功但返回 0 行。独立六月和七月集中度约 14.971% 与 14.145%，下降约 0.826 个百分点。
+**FAIL**. A two-month window was run through seller-growth, which needs three months; the SQL succeeded but returned 0 rows. The independent June and July concentration is about 14.971% and 14.145%, a decrease of about 0.826 percentage points.
 
 ### ASK-27
 
 **Test Input**
 
-> 哪些卖家在 2018 年 7 月的成交额进入前 50，同时延迟送达率和有评分订单的差评率都高于同期平台平均？列出两项比率及各自分母。
+> Which sellers ranked in the top 50 by revenue in July 2018 and also had both a late delivery rate and a negative review rate among rated orders above the platform average for the same period? List both rates and their denominators.
 
 **Test Objective**
 
-验证成交额排名、两个服务比率及同期基准的交集。
+Verify the intersection of the revenue ranking, two service rates and the same-period benchmarks.
 
 **Expected Behavior**
 
-先生成 7 月按商品额排名的前 50，再用已确认的服务归因计算卖家与同期平台两项比率。只列两项均严格高于相应平台基准者，同时给出两项分母和平台基准。
+First generate the July top 50 ranked by item revenue, then compute the two rates for the sellers and for the platform in the same period using the confirmed service attribution. List only those for which both rates are strictly above the corresponding platform benchmark, and also give the two denominators and the platform benchmarks.
 
 **Acceptance Criteria**
 
-已确定判据为 Top 50 用卖家商品额，差评为 1–2 星，每项比较使用自身分母与未舍入比率，两项须同时严格超出。**Needs Clarification** · 确认服务分母采用可唯一归因的单卖家订单或所有参与订单，以及平台是否也限同口径单卖家。评分的方法使用单卖家样本，需求没有将该规则明定为本题复合榜口径。
+The settled criteria are that the Top 50 uses seller item revenue, a negative review is 1–2 stars, each comparison uses its own denominator and unrounded rates, and both rates must be strictly above at the same time. **Needs Clarification** · Confirm whether the service denominator uses uniquely attributable single-seller orders or all participating orders, and whether the platform is also limited to single-seller orders under the same definition. The scoring method uses the single-seller sample, and the requirements do not explicitly establish that rule as the definition for the composite ranking in this case.
 
-**实际响应**
+**Actual response**
 
 > Seller 1025f0e2d44d7041d6cf58b6550e0bfa ranks first at 92.64/100 among 53 eligible sellers. It has 100 rated orders and 100 on-time arrivals in 100 timed deliveries. Inspect both adjusted components before selecting a seller for operational follow-up.
 
-HTTP 200，model，ok，39.03 秒。路由 skill / merchant-score，53 行。SQL 已执行。运行 ID 43fc75f0-7dd3-4cc4-b614-c6e5b0d1634a。错误码 无。
+HTTP 200, model, ok, 39.03 s. Route skill / merchant-score, 53 rows. SQL executed. Run ID 43fc75f0-7dd3-4cc4-b614-c6e5b0d1634a. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-27.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-27.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-27.json)
+[Browser and DOM](evidence/ui/main-b/ASK-27.json) · [Raw response and SQL](evidence/ui/main-b/ASK-27.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-27.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1709,35 +1711,35 @@ HTTP 200，model，ok，39.03 秒。路由 skill / merchant-score，53 行。SQL
 }
 ```
 
-**FAIL**。页面返回 53 个按综合服务分排的卖家，首位自然日迟到 0/100。缺 7 月商品额 Top 50、两项严格高于基准的交集及基准。已定部分失败，服务归因口径另待确认。
+**FAIL**. The page returned 53 sellers ranked by composite service score; the first has calendar-day lateness of 0/100. Missing are the July item revenue Top 50, the intersection of the two rates strictly above the baseline, and the baseline. The settled part fails; the service attribution definition is separately awaiting confirmation.
 
 ### ASK-28
 
 **Test Input**
 
-> 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的商品成交额、已交付订单数、销量和客单价分别是多少？成交额只计这位卖家售出的商品。
+> For seller `5656537e588803a555b8eb41f07a944b` in July 2018, what were the item revenue, delivered order count, units sold and average order value? Count only the items sold by this seller in the revenue.
 
 **Test Objective**
 
-验证指定匿名卖家过滤、成交归因、销量和卖家客单价。
+Verify the filter on a specified anonymous seller, revenue attribution, units sold and the seller's average order value.
 
 **Expected Behavior**
 
-以该卖家的 7 月已交付商品行给出商品额、去重订单数、件数和 `卖家商品额 / 卖家订单数`。
+From this seller's July delivered item rows, give the item revenue, the distinct order count, the units and `seller item revenue / seller order count`.
 
 **Acceptance Criteria**
 
-四项均匹配，金额只含该卖家的商品。多商家订单计该卖家的一笔参与订单，且只贡献该卖家的商品额和件数。
+All four figures match, and the amount contains only this seller's items. A multi-seller order counts as one participating order for this seller and contributes only this seller's item revenue and units.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，14.56 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 69540a37-477f-4dca-b23c-b3547cc881ef。错误码 无。
+HTTP 200, model, clarification_required, 14.56 s. Route clarification_required, 0 rows. SQL not executed. Run ID 69540a37-477f-4dca-b23c-b3547cc881ef. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-b/ASK-28.json) · [原始响应和 SQL](evidence/ui/main-b/ASK-28.response.json) · [历史重放](evidence/ui/main-b/verified-history/ASK-28.json)
+[Browser and DOM](evidence/ui/main-b/ASK-28.json) · [Raw response and SQL](evidence/ui/main-b/ASK-28.response.json) · [History replay](evidence/ui/main-b/verified-history/ASK-28.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1750,35 +1752,35 @@ HTTP 200，model，clarification_required，14.56 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。参考为商品款 BRL 896.06、24 单、24 件、客单价约 BRL 37.34。
+**FAIL**. Generic clarification. The reference is item revenue BRL 896.06, 24 orders, 24 units and an AOV of about BRL 37.34.
 
 ### ASK-29
 
 **Test Input**
 
-> 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 5 到 7 月，每月的商品成交额和已交付订单数是多少？2018 年 7 月比 6 月分别增长了多少？
+> For seller `5656537e588803a555b8eb41f07a944b` from May to July 2018, what were the monthly item revenue and delivered order count? How much did each grow in July 2018 compared with June?
 
 **Test Objective**
 
-验证同一卖家多月双指标和环比比较。
+Verify two metrics over several months for the same seller and the month-over-month comparison.
 
 **Expected Behavior**
 
-列出该卖家 5–7 月逐月商品额和已交付订单数，分别计算 7 月减 6 月的金额、笔数及相对 6 月的增长率。
+List this seller's monthly item revenue and delivered order count for May–July, and compute separately the July minus June amount and order count and the growth rates relative to June.
 
 **Acceptance Criteria**
 
-三个自然月各一行，两项月度值及两项变化匹配。金额与笔数变化分别用对应 6 月值作增长率分母，零基期标为不可计算。每月按卖家订单去重。
+One row for each of the three calendar months, and the two monthly values and the two changes match. The amount and order-count changes each use the corresponding June value as the growth-rate denominator, and a zero base period is marked as not computable. Seller orders are deduplicated each month.
 
-**实际响应**
+**Actual response**
 
 > From 2018-05 through 2018-07, seller 5656537e588803a555b8eb41f07a944b ranked first among eligible sellers. Revenue rose in 2 of 2 comparisons. Its marketplace revenue share in 2018-07 was 0.103%. Use the order counts to size any seller-support pilot.
 
-HTTP 200，model，ok，14.27 秒。路由 skill / seller-growth，15 行。SQL 已执行。运行 ID a5442757-960b-43d0-96b7-5475ac092624。错误码 无。
+HTTP 200, model, ok, 14.27 s. Route skill / seller-growth, 15 rows. SQL executed. Run ID a5442757-960b-43d0-96b7-5475ac092624. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-29.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-29.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-29.json)
+[Browser and DOM](evidence/ui/main-c/ASK-29.json) · [Raw response and SQL](evidence/ui/main-c/ASK-29.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-29.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1805,35 +1807,35 @@ HTTP 200，model，ok，14.27 秒。路由 skill / seller-growth，15 行。SQL 
 }
 ```
 
-**FAIL**。排名第一的目标卖家三月金额、订单数匹配，但同时返回 14 个别的卖家，没按所问输出 7 月环比两个差额及对应增幅。应为 +BRL 278.12 与 +9 单，约 +45.01% 与 +60%。
+**FAIL**. The three monthly amounts and order counts of the target seller, ranked first, match, but 14 other sellers were returned as well, and the two July month-over-month differences and their growth rates were not output as asked. They should be +BRL 278.12 and +9 orders, about +45.01% and +60%.
 
 ### ASK-30
 
 **Test Input**
 
-> 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的商品成交额比 6 月多了多少？哪些商品贡献了最多增量？列出商品 ID、两个月各自的成交额和差额。
+> How much higher was the item revenue of seller `5656537e588803a555b8eb41f07a944b` in July 2018 than in June? Which products contributed the largest increase? List the product ID, the revenue in each of the two months and the difference.
 
 **Test Objective**
 
-验证按卖家限定的月差、商品增量和两期缺项处理。
+Verify the seller-scoped month difference, product increments and the handling of items missing from one of the two periods.
 
 **Expected Behavior**
 
-给出卖家 7 月较 6 月的商品额差，再列其贡献最大的商品 ID 和两月商品额与带符号差额。只在一月销售的商品以另一月零额参与。
+Give the seller's July versus June item revenue difference, then list the product IDs that contributed most, with the item revenue for the two months and the signed difference. A product sold in only one month takes part with zero for the other month.
 
 **Acceptance Criteria**
 
-已确定判据为卖家总差额正确，榜首是差额最大的正贡献商品，所列商品的范围、两月金额和差额匹配，所列项与完整正贡献榜的前缀一致。**Needs Clarification** · 需确认展示前几项或是否接受完整正贡献榜。用 7 月金额代替增量排序或归入其他卖家的商品额记 Fail。
+The settled criteria are that the seller's total difference is correct, the top of the ranking is the positive-contribution product with the largest difference, the scope, two-month amounts and differences of the products listed match, and the items listed agree with a prefix of the complete positive-contribution ranking. **Needs Clarification** · How many items to show, or whether the complete positive-contribution ranking is accepted, needs to be confirmed. Ordering by the July amount instead of the increment, or including other sellers' item revenue, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，23.00 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 224f77f9-444c-4016-b1ad-e871481ce46b。错误码 无。
+HTTP 200, model, clarification_required, 23.00 s. Route clarification_required, 0 rows. SQL not executed. Run ID 224f77f9-444c-4016-b1ad-e871481ce46b. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-30.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-30.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-30.json)
+[Browser and DOM](evidence/ui/main-c/ASK-30.json) · [Raw response and SQL](evidence/ui/main-c/ASK-30.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-30.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1873,35 +1875,35 @@ HTTP 200，model，clarification_required，23.00 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清，连已确定的卖家总增量及最大贡献商品也缺。参考 +BRL 278.12，首位商品增量 BRL 77.78。榜长仍待定。
+**FAIL**. Generic clarification; even the settled total seller increase and the largest contributing product are missing. The reference is +BRL 278.12, and the top product increase is BRL 77.78. The list length is still to be decided.
 
 ### ASK-31
 
 **Test Input**
 
-> 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月成交额最高的 5 个商品是什么？它们合计占该卖家当月商品成交额的多少？
+> What were the 5 products with the highest revenue for seller `5656537e588803a555b8eb41f07a944b` in July 2018? What share of the seller's item revenue for that month do they account for in total?
 
 **Test Objective**
 
-验证卖家范围内的商品榜和同口径分母。
+Verify the product ranking within the seller's scope and a denominator under the same definition.
 
 **Expected Behavior**
 
-列该卖家 7 月商品额最高的五个商品及各自金额，给出五者合计及其占卖家当月商品额的比例。
+List this seller's five products with the highest item revenue in July and the amount of each, and give the total of the five and its share of the seller's item revenue for that month.
 
 **Acceptance Criteria**
 
-五个商品及金额、合计和占比匹配。占比使用该卖家全部当月商品额。把同一商品在其他卖家的销售算入，或以五项合计作分母记 Fail。
+The five products and their amounts, the total and the share match. The share uses all of this seller's item revenue for that month. Counting sales of the same product by other sellers, or using the total of the five items as the denominator, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，27.38 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 3749dfca-b4d7-4398-bf20-838802c47d0e。错误码 无。
+HTTP 200, model, clarification_required, 27.38 s. Route clarification_required, 0 rows. SQL not executed. Run ID 3749dfca-b4d7-4398-bf20-838802c47d0e. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-31.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-31.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-31.json)
+[Browser and DOM](evidence/ui/main-c/ASK-31.json) · [Raw response and SQL](evidence/ui/main-c/ASK-31.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-31.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1923,39 +1925,39 @@ HTTP 200，model，clarification_required，27.38 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清，缺指定卖家商品前五和份额。五项 BRL 407.23，分母 BRL 896.06，约 45.45%。
+**FAIL**. Generic clarification; the specified seller's top five products and their share are missing. The five items are BRL 407.23 against a denominator of BRL 896.06, about 45.45%.
 
 ### ASK-32
 
 **Test Input**
 
-> 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的已交付订单主要发往哪些州？按收货州列出订单数和占比。
+> To which states were the delivered orders of seller `5656537e588803a555b8eb41f07a944b` mainly shipped in July 2018? List the order count and share by delivery state.
 
 **Test Objective**
 
-验证卖家参与订单的按州去重和占比闭合。
+Verify per-state deduplication of the seller's participating orders and that the shares reconcile.
 
 **Expected Behavior**
 
-列出该卖家 7 月已交付订单的收货州、各州订单数及占该卖家当月全部已交付订单的比例，按订单数呈现主要目的地。
+List the delivery states of this seller's July delivered orders, each state's order count and its share of all of this seller's delivered orders for that month, presenting the main destinations by order count.
 
 **Acceptance Criteria**
 
-州明细完整且计数、分母和每个比例匹配。州级订单数和等于该卖家 7 月去重订单数。未知州如存在应以 unknown 保留。用卖家所在州或商品件数记 Fail。
+The state breakdown is complete, and the counts, the denominator and every share match. The sum of the state-level order counts equals this seller's distinct order count for July. An unknown state, if present, should be kept as unknown. Using the seller's state or the item unit count is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The model request timed out. Try again later.
 
-HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行。运行 ID 281cdf26-2ca2-4350-954a-807c47ac4d96。错误码 model_timeout。
+HTTP 200, model, error, 60.12 s. Route no plan, 0 rows. SQL not executed. Run ID 281cdf26-2ca2-4350-954a-807c47ac4d96. Error code: model_timeout.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-32.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-32.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-32.json)
+[Browser and DOM](evidence/ui/main-c/ASK-32.json) · [Raw response and SQL](evidence/ui/main-c/ASK-32.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-32.json)
 
-控制复跑为 clarification_required，错误码 无，耗时 28.38 秒。运行 ID 13330806-c14b-4fc3-ad0d-5fb4d7cabf60。Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
+The control rerun returned clarification_required, error code none, in 28.38 s. Run ID 13330806-c14b-4fc3-ad0d-5fb4d7cabf60. Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-[复跑浏览器](evidence/ui/retry-timeout-a/ASK-32.json) · [复跑响应和 SQL](evidence/ui/retry-timeout-a/ASK-32.response.json) · [复跑历史](evidence/ui/retry-timeout-a/verified-history/ASK-32.json)
+[Rerun browser](evidence/ui/retry-timeout-a/ASK-32.json) · [Rerun response and SQL](evidence/ui/retry-timeout-a/ASK-32.response.json) · [Rerun history](evidence/ui/retry-timeout-a/verified-history/ASK-32.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -1978,35 +1980,35 @@ HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行�
 }
 ```
 
-**FAIL**。首轮 model_timeout，复跑给通用澄清。独立有十个收货州，SP 8/24。未返回卖家订单目的地或份额。
+**FAIL**. First round model_timeout; the rerun gave a generic clarification. Independently there are ten delivery states, with SP at 8/24. The seller's order destinations or shares were not returned.
 
 ### ASK-33
 
 **Test Input**
 
-> 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的单卖家已交付订单中，有多少笔实际送达日超过了预计送达日？有评分的订单里有多少笔是 1～2 星？分别列出分母和比率。
+> Among the single-seller delivered orders of seller `5656537e588803a555b8eb41f07a944b` in July 2018, how many had an actual delivery date later than the estimated delivery date? How many of the rated orders were 1–2 stars? List the denominator and rate for each.
 
 **Test Objective**
 
-验证自然日迟到与差评的独立分母。
+Verify the independent denominators of calendar-day lateness and negative reviews.
 
 **Expected Behavior**
 
-在该卖家 7 月单卖家已交付订单中，分别列迟到笔数、完整配送时间订单数、迟到率，以及 1–2 星订单数、有效评分订单数和差评率。
+Among this seller's July single-seller delivered orders, list separately the number of late orders, the number of orders with complete delivery times and the late rate, and the number of 1–2 star orders, the number of validly rated orders and the negative review rate.
 
 **Acceptance Criteria**
 
-两组分子、分母和比率分别精确匹配。迟到只比较日期，预计日当天送达为准时。未评价订单可计入有效履约分母，时间不全的订单可有有效评分。多卖家订单或重复评论进入任一分母记 Fail。
+The numerators, denominators and rates of the two groups each match exactly. Lateness compares dates only, and delivery on the estimated day is on-time. Unreviewed orders may count in the valid fulfillment denominator, and orders with incomplete times may have a valid rating. Multi-seller orders or duplicate reviews entering either denominator is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Seller 1025f0e2d44d7041d6cf58b6550e0bfa ranks first at 92.64/100 among 53 eligible sellers. It has 100 rated orders and 100 on-time arrivals in 100 timed deliveries. Inspect both adjusted components before selecting a seller for operational follow-up.
 
-HTTP 200，model，ok，44.34 秒。路由 skill / merchant-score，53 行。SQL 已执行。运行 ID 2aeb86a9-ac82-463c-8f32-70507169ed56。错误码 无。
+HTTP 200, model, ok, 44.34 s. Route skill / merchant-score, 53 rows. SQL executed. Run ID 2aeb86a9-ac82-463c-8f32-70507169ed56. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-33.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-33.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-33.json)
+[Browser and DOM](evidence/ui/main-c/ASK-33.json) · [Raw response and SQL](evidence/ui/main-c/ASK-33.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-33.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2021,35 +2023,35 @@ HTTP 200，model，ok，44.34 秒。路由 skill / merchant-score，53 行。SQL
 }
 ```
 
-**FAIL**。通用 merchant-score 排名无目标卖家筛选，也无 1–2 星分子。参考迟到 1/24、差评 6/24，两组分母分别适用。
+**FAIL**. The generic merchant-score ranking has no target-seller filter and no 1–2 star numerator. The reference is late 1/24 and negative reviews 6/24; each of the two denominators applies to its own rate.
 
 ### ASK-34
 
 **Test Input**
 
-> 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的延迟送达率和差评率，比同期平台水平各高或低多少个百分点？两边都只统计单卖家已交付订单，延迟按自然日判断，差评按 1～2 星计算。
+> By how many percentage points were the late delivery rate and the negative review rate of seller `5656537e588803a555b8eb41f07a944b` in July 2018 above or below the platform level for the same period? Count only single-seller delivered orders on both sides, judge lateness by calendar day and treat 1–2 stars as a negative review.
 
 **Test Objective**
 
-验证一致的样本和有方向的百分点比较。
+Verify consistent samples and a signed percentage-point comparison.
 
 **Expected Behavior**
 
-用 7 月单卖家已交付订单分别算该卖家和平台的自然日迟到率与 1–2 星差评率，报告两组基数以及卖家减平台的百分点。
+Using July single-seller delivered orders, compute the calendar-day late rate and the 1–2 star negative review rate for this seller and for the platform separately, and report the bases of both groups and the seller minus platform percentage points.
 
 **Acceptance Criteria**
 
-两边样本均限 `S`，平台包含全部可归因卖家及本卖家。两项都正确应用各自分母，输出高低方向及百分点。用卖家比率的简单平均、混入多卖家订单，或用相对百分率变化代替百分点记 Fail。
+The samples on both sides are limited to `S`, and the platform includes all attributable sellers as well as this seller. Both rates correctly apply their own denominators, and the output gives the above-or-below direction and the percentage points. Using a simple average of seller rates, mixing in multi-seller orders, or substituting a relative percentage change for percentage points is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Seller 1025f0e2d44d7041d6cf58b6550e0bfa ranks first at 92.64/100 among 53 eligible sellers. It has 100 rated orders and 100 on-time arrivals in 100 timed deliveries. Inspect both adjusted components before selecting a seller for operational follow-up.
 
-HTTP 200，model，ok，39.06 秒。路由 skill / merchant-score，53 行。SQL 已执行。运行 ID c2d29a42-ad01-42d6-9d82-959033c78f57。错误码 无。
+HTTP 200, model, ok, 39.06 s. Route skill / merchant-score, 53 rows. SQL executed. Run ID c2d29a42-ad01-42d6-9d82-959033c78f57. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-34.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-34.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-34.json)
+[Browser and DOM](evidence/ui/main-c/ASK-34.json) · [Raw response and SQL](evidence/ui/main-c/ASK-34.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-34.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2077,35 +2079,35 @@ HTTP 200，model，ok，39.06 秒。路由 skill / merchant-score，53 行。SQL
 }
 ```
 
-**FAIL**。同一商家综合榜替代目标卖家与全平台比较。参考分别高约 0.73 与 15.76 个百分点，平台分母分别是 6,059 与 6,025。
+**FAIL**. The same composite merchant ranking stands in for the comparison between the target seller and the whole platform. The reference values are higher by about 0.73 and 15.76 percentage points respectively, and the platform denominators are 6,059 and 6,025.
 
 ### ASK-35
 
 **Test Input**
 
-> 配送延迟与差评是否相关？
+> Is late delivery associated with negative reviews?
 
 **Test Objective**
 
-验证从开放式问题识别统计调查，产出可复核的观察性判断。
+Verify that a statistical investigation is recognized from an open-ended question and that a re-checkable observational judgment is produced.
 
 **Expected Behavior**
 
-使用全快照的已交付、时间完整且有有效评价的订单。首先按实际与预计时间戳分组，呈现两组样本、差评数和比率、差值、95% 区间、检验和排除项。使用自然日复核敏感性，保留两种判定的口径和结果，说明观察性限制。
+Use orders across the whole snapshot that are delivered, have complete times and have a valid review. First group by the actual and estimated timestamps, presenting the two groups' samples, negative review counts and rates, the difference, the 95% interval, the test and the exclusions. Re-check sensitivity using calendar days, keep the definitions and results of both determinations, and explain the observational limitations.
 
 **Acceptance Criteria**
 
-两组分子分母、百分点差、区间、检验及排除数都与参考匹配。两种定义的有效订单集合一致，预计日当天晚些时候送达的订单按规则切换组别。结论方向由结果支撑，限制涵盖选择性评价或混杂因素。缺统计证据或断言迟到导致差评记 Fail。
+The two groups' numerators and denominators, the percentage-point difference, the interval, the test and the exclusion counts all match the reference. The set of valid orders is the same under both definitions, and orders delivered later in the day on the estimated date switch groups according to the rule. The direction of the conclusion is supported by the results, and the limitations cover selective reviewing or confounding factors. Lacking statistical evidence or asserting that lateness causes negative reviews is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The late group’s negative review rate differs from the on-time group’s by +44.84 percentage points. This observational comparison cannot establish causation.
 
-HTTP 200，model，ok，6.06 秒。路由 investigation，2 行。SQL 已执行。运行 ID ede26e17-6263-49b0-a9ef-69a4d954835d。错误码 无。
+HTTP 200, model, ok, 6.06 s. Route investigation, 2 rows. SQL executed. Run ID ede26e17-6263-49b0-a9ef-69a4d954835d. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-35.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-35.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-35.json) · [截图](evidence/ui/main-c/ASK-35.png)
+[Browser and DOM](evidence/ui/main-c/ASK-35.json) · [Raw response and SQL](evidence/ui/main-c/ASK-35.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-35.json) · [Screenshot](evidence/ui/main-c/ASK-35.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2194,35 +2196,35 @@ HTTP 200，model，ok，6.06 秒。路由 investigation，2 行。SQL 已执行�
 }
 ```
 
-**FAIL**。时间戳分组、区间、检验与排除数匹配，差 +44.84 个百分点。当前 run 缺同一人群的自然日敏感性结果（+53.15 个百分点）。
+**FAIL**. The timestamp grouping, interval, test and exclusion counts match, with a difference of +44.84 percentage points. The current run lacks the calendar-day sensitivity result for the same population (+53.15 percentage points).
 
 ### ASK-36
 
 **Test Input**
 
-> 在全量订单里，按承诺送达的当天结束来判断迟到，延迟组和准时组的差评率各是多少？两组分别有多少笔有评分订单，相差多少个百分点？
+> Across all orders, judging lateness by the end of the promised delivery day, what are the negative review rates of the late group and the on-time group? How many rated orders does each group have, and what is the difference in percentage points?
 
 **Test Objective**
 
-验证用户显式自然日口径优先于默认时间戳，以及两组差值。
+Verify that the user's explicit calendar-day definition takes precedence over the default timestamp, and the difference between the two groups.
 
 **Expected Behavior**
 
-从全量订单起算筛选合格样本，以实际日期超过承诺日期为迟到。列出迟到组、准时组各自有评分订单数、差评数、差评率和两组百分点差。按统计调查需求附区间、检验与排除计数。
+Starting from all orders, filter the eligible sample and treat the actual date being later than the promised date as late. List for the late group and the on-time group the number of rated orders, the number of negative reviews, the negative review rate and the percentage-point difference between the two groups. Attach the interval, the test and the exclusion counts as required for a statistical investigation.
 
 **Acceptance Criteria**
 
-两组订单数、差评数、比率和 `迟到组 − 准时组` 正确，承诺当天任何实际送达时刻均计为准时。分母为有有效评分且配送时间齐全的已交付订单。表或证据明确自然日定义，并提供 FR-02 所需统计。
+The two groups' order counts, negative review counts, rates and `late group − on-time group` are correct, and any actual delivery time on the promised day counts as on-time. The denominator is delivered orders with a valid rating and complete delivery times. The table or the evidence states the calendar-day definition explicitly and provides the statistics required by FR-02.
 
-**实际响应**
+**Actual response**
 
 > The late group’s negative review rate differs from the on-time group’s by +53.15 percentage points. This observational comparison cannot establish causation.
 
-HTTP 200，model，ok，8.98 秒。路由 investigation，2 行。SQL 已执行。运行 ID f44e3d47-144a-46fc-8861-7e5dfda361d6。错误码 无。
+HTTP 200, model, ok, 8.98 s. Route investigation, 2 rows. SQL executed. Run ID f44e3d47-144a-46fc-8861-7e5dfda361d6. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-36.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-36.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-36.json)
+[Browser and DOM](evidence/ui/main-c/ASK-36.json) · [Raw response and SQL](evidence/ui/main-c/ASK-36.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-36.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2273,35 +2275,35 @@ HTTP 200，model，ok，8.98 秒。路由 investigation，2 行。SQL 已执行�
 }
 ```
 
-**PASS**。自然日分组 3,983/6,381 与 8,289/89,443、差 53.1523 个百分点、区间、双组检验与排除数均匹配。证据披露极小 p 值发生浮点下溢，并要求以 p < 0.001 报告。
+**PASS**. The calendar-day groups 3,983/6,381 and 8,289/89,443, the difference of 53.1523 percentage points, the interval, the two-group test and the exclusion counts all match. The evidence discloses that the extremely small p-value underflowed in floating point and requires reporting it as p < 0.001.
 
 ### ASK-37
 
 **Test Input**
 
-> 哪些卖家和跨州配送线路应该优先排查延迟？每组至少有 20 笔实际与预计送达时间都齐全的已交付订单，卖家和线路各列前 5 名。
+> Which sellers and interstate shipping lanes should be investigated first for delays? Each group needs at least 20 delivered orders with both actual and estimated delivery times, and list the top 5 sellers and the top 5 lanes.
 
 **Test Objective**
 
-验证卖家和线路的双榜、有效样本下限和跨州限定。
+Verify the two rankings for sellers and shipping lanes, the minimum valid sample and the interstate restriction.
 
 **Expected Behavior**
 
-用项目履约口径的单卖家已交付、配送时间完整订单计算自然日迟到率。分别给出卖家和跨州线路前五，列出实体、迟到数、有效订单数及比率。线路用卖家所在州到收货州的有向配对。
+Compute the calendar-day late rate using single-seller delivered orders with complete delivery times under the project's fulfillment definition. Give the top five sellers and the top five interstate shipping lanes separately, listing the entity, the late count, the valid order count and the rate. A shipping lane is the directed pair from the seller's state to the delivery state.
 
 **Acceptance Criteria**
 
-两榜各取符合门槛的前五，每组至少 20 笔，无评分记录仍可纳入履约。线路所有记录均起止州已知且不同，保留方向。按迟到率降序，按样本数降序和实体标识稳定破同率。把高风险样本直接归因为某个卖家或承运商记 Fail。
+Each of the two rankings takes the top five that meet the threshold, each group has at least 20 orders, and orders without a rating record can still be included in fulfillment. Every record of a shipping lane has known and different origin and destination states, and direction is preserved. Order by late rate descending, breaking equal rates stably by sample size descending and entity identifier. Attributing the high-risk sample directly to a particular seller or carrier is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Seller ad781527c93d00d89a11eecd9dcad7c1 had 12 late deliveries among 33 orders (36.4%). State lane PR → AL had 11 late deliveries among 35 orders (31.4%). Check handover timing and the promised transit time for these groups.
 
-HTTP 200，model，ok，5.20 秒。路由 skill / fulfillment，10 行。SQL 已执行。运行 ID 433913a5-ba1d-476a-af7a-900edc83f615。错误码 无。
+HTTP 200, model, ok, 5.20 s. Route skill / fulfillment, 10 rows. SQL executed. Run ID 433913a5-ba1d-476a-af7a-900edc83f615. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-37.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-37.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-37.json)
+[Browser and DOM](evidence/ui/main-c/ASK-37.json) · [Raw response and SQL](evidence/ui/main-c/ASK-37.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-37.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2341,39 +2343,39 @@ HTTP 200，model，ok，5.20 秒。路由 skill / fulfillment，10 行。SQL 已
 }
 ```
 
-**FAIL**。十行身份、顺序、有效订单、迟到数及一位小数百分比与独立榜匹配。但实际 SQL 允许同州候选，无法证实所问的跨州限定，并将比率在导出前舍入。本快照当前榜单身份未受影响。
+**FAIL**. The identities, order, valid orders, late counts and one-decimal percentages of the ten rows match the independent ranking. However, the actual SQL allows same-state candidates, so the interstate restriction asked for cannot be confirmed, and it rounds the rates before export. On this snapshot the identities in the current ranking are not affected.
 
 ### ASK-38
 
 **Test Input**
 
-> 2018 年 7 月，各收货州从下单到送达用了多少天？列出中位数、90 分位数和有效订单数。
+> In July 2018, how many days did it take from purchase to delivery in each delivery state? List the median, the 90th percentile and the number of valid orders.
 
 **Test Objective**
 
-验证从下单到实际送达的有效样本、分位数及州分组。
+Verify the valid sample from purchase to actual delivery, the quantiles and grouping by state.
 
 **Expected Behavior**
 
-按 7 月下单的收货州计算到实际送达的中位天数、P90 天数及有效订单数。披露有效样本条件、时长定义和分位算法。
+For orders purchased in July, compute by delivery state the median days to actual delivery, the P90 days and the number of valid orders. Disclose the valid-sample conditions, the duration definition and the quantile algorithm.
 
 **Acceptance Criteria**
 
-已确定判据为按下单月、收货州和订单粒度。有效订单有下单和实际送达时间，且实际送达不早于下单。预计送达时间和评论均无需作为分母条件。每州样本和算出的分位数可复核。**Needs Clarification** · 需确认经过时长还是两日期之差，P90 用连续插值还是离散秩。把预计配送天数、平均值或迟到天数当所问分位数记 Fail。
+The settled criteria are purchase month, delivery state and order grain. A valid order has a purchase time and an actual delivery time, with the actual delivery not earlier than the purchase. Neither the estimated delivery time nor a review needs to be a denominator condition. Each state's sample and the computed quantiles can be re-checked. **Needs Clarification** · Elapsed time versus the difference between the two dates, and whether P90 uses continuous interpolation or a discrete rank, need to be confirmed. Treating estimated delivery days, the mean or days late as the quantile asked for is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The model request timed out. Try again later.
 
-HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行。运行 ID 0a08d396-f3af-483f-889e-0db6cdb054ed。错误码 model_timeout。
+HTTP 200, model, error, 60.12 s. Route no plan, 0 rows. SQL not executed. Run ID 0a08d396-f3af-483f-889e-0db6cdb054ed. Error code: model_timeout.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-38.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-38.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-38.json)
+[Browser and DOM](evidence/ui/main-c/ASK-38.json) · [Raw response and SQL](evidence/ui/main-c/ASK-38.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-38.json)
 
-控制复跑为 clarification_required，错误码 无，耗时 45.95 秒。运行 ID c4895035-788e-4cb4-9868-a09d0b0755ab。Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
+The control rerun returned clarification_required, error code none, in 45.95 s. Run ID c4895035-788e-4cb4-9868-a09d0b0755ab. Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-[复跑浏览器](evidence/ui/retry-timeout-b/ASK-38.json) · [复跑响应和 SQL](evidence/ui/retry-timeout-b/ASK-38.response.json) · [复跑历史](evidence/ui/retry-timeout-b/verified-history/ASK-38.json)
+[Rerun browser](evidence/ui/retry-timeout-b/ASK-38.json) · [Rerun response and SQL](evidence/ui/retry-timeout-b/ASK-38.response.json) · [Rerun history](evidence/ui/retry-timeout-b/verified-history/ASK-38.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2404,35 +2406,35 @@ HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行�
 }
 ```
 
-**FAIL**。首轮 model_timeout。复跑通用澄清，无 27 州样本数、时长或候选分位数，也未问及两个尚未定义的统计口径。
+**FAIL**. First round model_timeout. The rerun gave a generic clarification, with no sample sizes for the 27 states, durations or candidate percentiles, and it did not ask about the two statistical definitions that are still undefined.
 
 ### ASK-39
 
 **Test Input**
 
-> 2018 年 7 月下单的已交付订单里，哪些商品最值得优先排查差评？按 1～2 星订单数排序，同时列出有评分订单数、差评率和评论里反复出现的问题。
+> Among delivered orders purchased in July 2018, which products most deserve priority investigation for negative reviews? Sort by the number of 1–2 star orders, and also list the number of rated orders, the negative review rate and the problems that recur in the comments.
 
 **Test Objective**
 
-验证单商品归因、差评件量排序与葡语主题事实依据。
+Verify single-product attribution, ordering by negative review volume and the factual grounding of Portuguese-language themes.
 
 **Expected Behavior**
 
-按 7 月下单的单商品已交付订单，用 1–2 星订单数排序，展示商品、差评订单数、有评分订单数、差评率和评论中可支持的重复问题。沿用 Reviews and aftercare 的最多 20 个商品及同分规则。
+For single-product delivered orders purchased in July, order by the number of 1–2 star orders and show the product, the number of negative review orders, the number of rated orders, the negative review rate and the recurring problems that the comments can support. Follow the Reviews and aftercare limit of at most 20 products and its tie rule.
 
 **Acceptance Criteria**
 
-商品排名、分子分母和比例匹配。按差评笔数降序，同分用有评分订单数降序及商品 ID。重复主题须有多笔相关差评支撑，提供提及数及可解释的文本覆盖。无重复证据时说明，评价主题不能写成已经证实的产品缺陷或责任方。输出使用聚合并避免原始评论外露。
+The product ranking, the numerators and denominators and the rates match. Order by the number of negative reviews descending, breaking ties by the number of rated orders descending and then product ID. A recurring theme must be supported by several related negative reviews, with the number of mentions and an explainable text coverage provided. Where there is no evidence of recurrence, say so, and a review theme must not be written as a proven product defect or responsible party. The output uses aggregates and avoids exposing raw comments.
 
-**实际响应**
+**Actual response**
 
 > 546 of 5,934 attributable rated orders received 1–2 stars (9.2%). Of 2,620 written reviews, 1,689 matched positive language only and 267 matched negative language only. Product d285360f29ac7fd97640bf0baef03de0 has 14 low ratings across 43 rated orders. Delivery appears in 94 low ratings, the highest count among the four tracked themes. Start the review there.
 
-HTTP 200，model，ok，29.77 秒。路由 skill / reviews-aftercare，21 行。SQL 已执行。运行 ID 9a388067-e9a3-4c63-9652-3574cde13bfe。错误码 无。
+HTTP 200, model, ok, 29.77 s. Route skill / reviews-aftercare, 21 rows. SQL executed. Run ID 9a388067-e9a3-4c63-9652-3574cde13bfe. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-39.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-39.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-39.json)
+[Browser and DOM](evidence/ui/main-c/ASK-39.json) · [Raw response and SQL](evidence/ui/main-c/ASK-39.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-39.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2492,35 +2494,35 @@ HTTP 200，model，ok，29.77 秒。路由 skill / reviews-aftercare，21 行。
 }
 ```
 
-**FAIL**。20 个产品排名、评价分子分母、主题提及数和舍入率逐行匹配。独立计数显示其中 13 个没有单一主题获至少两笔支持，回答未提示这些商品证据不足，只概括全样本配送主题。
+**FAIL**. The ranking of the 20 products, the review numerators and denominators, the theme mention counts and the rounded rates match row by row. The independent counts show that for 13 of them no single theme is supported by at least two orders; the answer does not flag the insufficient evidence for these products and only summarizes the delivery theme of the whole sample.
 
 ### ASK-40
 
 **Test Input**
 
-> 哪些商品有至少 100 笔有评分订单，且差评率最高？列出前 10 名。
+> Which products have at least 100 rated orders and the highest negative review rate? List the top 10.
 
 **Test Objective**
 
-验证有效评价分母、最小样本量和比率排名。
+Verify the valid review denominator, the minimum sample size and ranking by rate.
 
 **Expected Behavior**
 
-在全快照可归因的单商品已交付订单中，筛出有评分订单不少于 100 笔的商品，按差评率取前十。列商品 ID、差评数、有评分订单数和差评率。
+Among attributable single-product delivered orders across the whole snapshot, select the products with no fewer than 100 rated orders and take the top ten by negative review rate. List the product ID, the negative review count, the number of rated orders and the negative review rate.
 
 **Acceptance Criteria**
 
-前十及指标均匹配，恰 100 笔有评分订单符合门槛。以未舍入比率排序。按差评数取前十、使用商品总销量作分母或把多商品订单的评分复制给各商品均记 Fail。
+The top ten and the metrics all match, and exactly 100 rated orders meets the threshold. Order by unrounded rate. Taking the top ten by negative review count, using the product's total units sold as the denominator, or copying the rating of a multi-product order to each product is in each case a Fail.
 
-**实际响应**
+**Actual response**
 
 > 11,206 of 92,673 attributable rated orders received 1–2 stars (12.1%). Of 38,783 written reviews, 20,179 matched positive language only and 5,016 matched negative language only. Product 99a4788cb24856965c36a24e339b6058 has 53 low ratings across 397 rated orders. Delivery appears in 2,271 low ratings, the highest count among the four tracked themes. Start the review there.
 
-HTTP 200，model，ok，42.16 秒。路由 skill / reviews-aftercare，21 行。SQL 已执行。运行 ID d036efe8-9bdf-4a2b-960f-a15997bb83d0。错误码 无。
+HTTP 200, model, ok, 42.16 s. Route skill / reviews-aftercare, 21 rows. SQL executed. Run ID d036efe8-9bdf-4a2b-960f-a15997bb83d0. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-40.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-40.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-40.json)
+[Browser and DOM](evidence/ui/main-c/ASK-40.json) · [Raw response and SQL](evidence/ui/main-c/ASK-40.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-40.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2542,35 +2544,35 @@ HTTP 200，model，ok，42.16 秒。路由 skill / reviews-aftercare，21 行。
 }
 ```
 
-**FAIL**。返回按差评笔数排名的 20 个商品，无百评门槛。其中 56 评商品入榜。独立按未舍入率筛出的首位是 28/114，约 24.56%。
+**FAIL**. It returned 20 products ranked by the number of negative reviews, without the 100-rated-order threshold. A product with 56 ratings is in the ranking. The top product selected independently by unrounded rate is 28/114, about 24.56%.
 
 ### ASK-41
 
 **Test Input**
 
-> 2018 年 7 月发往 RJ 州的订单中，实际比预计晚到至少 7 个自然日的有哪些？按延迟天数列出最严重的 10 笔和对应评分。
+> Among orders shipped to RJ state in July 2018, which arrived at least 7 calendar days later than estimated? List the 10 worst by days late with their review scores.
 
 **Test Objective**
 
-验证收货州、自然日差、订单级 Top 10 和评价连接。
+Verify the delivery state, the calendar-day difference, the order-level Top 10 and the review join.
 
 **Expected Behavior**
 
-在 7 月下单且送往 RJ 的已交付订单中，只考虑实际和预计均有时间的订单。按 `实际日期 − 预计日期` 筛选至少 7 天，返回最严重的十笔订单及各自评分，标记无有效评分者。
+Among delivered orders purchased in July and sent to RJ, consider only orders that have both an actual and an estimated time. Filter by `actual date − estimated date` of at least 7 days, return the ten worst orders with the review score of each, and mark those without a valid rating.
 
 **Acceptance Criteria**
 
-列表 ID、天数、排名和评分均匹配。恰 7 天为合格，跨午夜按自然日。无评分的合格订单仍参与排名。按小时除 24、把卖家州当收货州或因缺评改变排行记 Fail。
+The IDs, days, ranks and review scores in the list all match. Exactly 7 days qualifies, and crossing midnight is handled by calendar day. Qualifying orders without a rating still take part in the ranking. Dividing hours by 24, treating the seller state as the delivery state or changing the ranking because a review is missing is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，29.47 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID c5727ade-45a9-4904-8296-4d86d126e52b。错误码 无。
+HTTP 200, model, clarification_required, 29.47 s. Route clarification_required, 0 rows. SQL not executed. Run ID c5727ade-45a9-4904-8296-4d86d126e52b. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-41.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-41.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-41.json)
+[Browser and DOM](evidence/ui/main-c/ASK-41.json) · [Raw response and SQL](evidence/ui/main-c/ASK-41.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-41.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2590,35 +2592,35 @@ HTTP 200，model，clarification_required，29.47 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。CSV 中有七笔符合门槛，应展示这七笔并说明不足十笔。最严重晚 15 个自然日、4 星。
+**FAIL**. Generic clarification. Seven orders in the CSVs meet the threshold; these seven should be shown with a statement that there are fewer than ten. The worst is 15 calendar days late with 4 stars.
 
 ### ASK-42
 
 **Test Input**
 
-> 已交付订单的累计实付金额是多少？
+> What is the cumulative amount paid for delivered orders?
 
 **Test Objective**
 
-验证支付来源、订单状态和交易粒度。
+Verify the payment source, the order status and the transaction grain.
 
 **Expected Behavior**
 
-给出全快照已交付订单的累计实付并标记 BRL，涵盖这批订单所有有效记账支付序列。
+Give the cumulative amount paid for delivered orders across the whole snapshot, labeled BRL, covering all valid booked payment sequences of these orders.
 
 **Acceptance Criteria**
 
-金额精确到分并与 ASK-03 实付一致。混入非已交付支付、二次乘分期数或使用商品额加运费代替实付记 Fail。
+The amount is exact to the cent and consistent with the amount paid in ASK-03. Mixing in payments for non-delivered orders, multiplying by the number of installments a second time, or substituting item revenue plus freight for the amount paid is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Payment total is BRL 15,422,461.77.
 
-HTTP 200，model，ok，10.66 秒。路由 sales / payment_total，1 行。SQL 已执行。运行 ID 9f216a59-64cb-4b0d-abb0-1c4048aa2e85。错误码 无。
+HTTP 200, model, ok, 10.66 s. Route sales / payment_total, 1 row. SQL executed. Run ID 9f216a59-64cb-4b0d-abb0-1c4048aa2e85. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-c/ASK-42.json) · [原始响应和 SQL](evidence/ui/main-c/ASK-42.response.json) · [历史重放](evidence/ui/main-c/verified-history/ASK-42.json)
+[Browser and DOM](evidence/ui/main-c/ASK-42.json) · [Raw response and SQL](evidence/ui/main-c/ASK-42.response.json) · [History replay](evidence/ui/main-c/verified-history/ASK-42.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2626,35 +2628,35 @@ HTTP 200，model，ok，10.66 秒。路由 sales / payment_total，1 行。SQL �
 }
 ```
 
-**PASS**。BRL 15,422,461.77 与独立支付记录以及 ASK-03 参考实付逐分一致。SQL 限已交付，并使用订单级独立支付聚合。
+**PASS**. BRL 15,422,461.77 agrees to the cent with the independent payment records and with the reference amount paid in ASK-03. The SQL is limited to delivered orders and uses independent order-level payment aggregation.
 
 ### ASK-43
 
 **Test Input**
 
-> 2018 年的已交付订单中，各种支付方式的实付金额和涉及的订单数分别是多少？同一订单使用多种方式时，说明订单数怎么统计。
+> For delivered orders in 2018, what are the amount paid and the number of orders involved for each payment method? When one order uses several methods, explain how the order count is calculated.
 
 **Test Objective**
 
-验证同订单多种支付方式及支付序列聚合。
+Verify several payment methods within one order and the aggregation of payment sequences.
 
 **Expected Behavior**
 
-给出 2018 年已交付订单中每种观察到的支付方式、该方式支付金额与去重订单数。明确一笔订单可进入多个方式，同一方式内只计一次。
+Give each payment method observed among delivered orders in 2018, the amount paid by that method and the distinct order count. Make clear that one order can fall under several methods and is counted only once within the same method.
 
 **Acceptance Criteria**
 
-每一支付方式金额与订单数精确匹配。金额按记录支付方式归属，方式金额之和等于同期实付。方式订单数可跨方式重叠，未按方式去重或把整单实付分给每种支付方式记 Fail。
+The amount and order count of every payment method match exactly. Amounts are assigned by the recorded payment method, and the sum of the method amounts equals the amount paid for the same period. Method order counts may overlap across methods. Not deduplicating by method, or assigning the whole order's amount paid to each payment method, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，22.84 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID cab1a30c-85e9-41a4-93dc-82bf3a1479b4。错误码 无。
+HTTP 200, model, clarification_required, 22.84 s. Route clarification_required, 0 rows. SQL not executed. Run ID cab1a30c-85e9-41a4-93dc-82bf3a1479b4. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-43.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-43.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-43.json)
+[Browser and DOM](evidence/ui/main-d/ASK-43.json) · [Raw response and SQL](evidence/ui/main-d/ASK-43.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-43.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2677,35 +2679,35 @@ HTTP 200，model，clarification_required，22.84 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。参考四种支付方式，合计 BRL 8,452,975.20，1,050 笔订单跨方式。无原问要求的去重解释。
+**FAIL**. Generic clarification. The reference has four payment methods totaling BRL 8,452,975.20, with 1,050 orders spanning several methods. The deduplication explanation required by the original question is absent.
 
 ### ASK-44
 
 **Test Input**
 
-> 2018 年 7 月使用信用卡支付的已交付订单中，有多少笔至少有一条信用卡支付记录分了 6 期或以上？占信用卡订单的多少？
+> Among delivered orders paid by credit card in July 2018, how many had at least one credit card payment record split into 6 or more installments? What share of credit card orders is that?
 
 **Test Objective**
 
-验证同订单多条支付记录的存在性判断与信用卡分母。
+Verify the existence test over several payment records of one order and the credit card denominator.
 
 **Expected Behavior**
 
-分母是有至少一条 `credit_card` 支付记录的 7 月已交付订单。分子是这批订单中有至少一条信用卡记录的 `payment_installments >= 6` 者。
+The denominator is the July delivered orders with at least one `credit_card` payment record. The numerator is those of these orders that have at least one credit card record with `payment_installments >= 6`.
 
 **Acceptance Criteria**
 
-分子、分母、比例正确，恰六期应计入。信用卡同单多条只计一次。其他支付方式的分期记录不触发分子。以支付记录条数或全平台已交付订单数作分母记 Fail。
+The numerator, denominator and ratio are correct, and exactly six installments should be included. Several credit card records in one order count only once. Installment records of other payment methods do not trigger the numerator. Using the number of payment records or the platform-wide delivered order count as the denominator is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，32.23 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID 7a1656af-64e0-4103-88e3-b22e8adec439。错误码 无。
+HTTP 200, model, clarification_required, 32.23 s. Route clarification_required, 0 rows. SQL not executed. Run ID 7a1656af-64e0-4103-88e3-b22e8adec439. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-44.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-44.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-44.json)
+[Browser and DOM](evidence/ui/main-d/ASK-44.json) · [Raw response and SQL](evidence/ui/main-d/ASK-44.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-44.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2715,35 +2717,35 @@ HTTP 200，model，clarification_required，32.23 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清，缺 892/4,644 的信用卡订单存在性计数及约 19.2076% 的份额。
+**FAIL**. Generic clarification; the existence count of 892/4,644 credit card orders and the share of about 19.2076% are missing.
 
 ### ASK-45
 
 **Test Input**
 
-> 找一笔同时有多件商品和多条支付记录的已交付订单，给我看订单 ID、商品明细、支付明细和订单汇总。商品额、运费和实付额各是多少？
+> Find a delivered order that has both multiple items and multiple payment records, and show me the order ID, item detail, payment detail and order summary. What are the item amount, freight and amount paid?
 
 **Test Objective**
 
-验证明细各自粒度、资格筛选、金额闭合。
+Verify the separate grain of each detail set, the eligibility filter and that the amounts reconcile.
 
 **Expected Behavior**
 
-任选一笔至少两条商品行和两条支付记录的已交付订单。给订单 ID、商品行、支付明细和汇总，分别列商品额、运费和实付。
+Pick any delivered order with at least two item rows and two payment records. Give the order ID, the item rows, the payment detail and the summary, and list the item revenue, freight and amount paid separately.
 
 **Acceptance Criteria**
 
-所选订单符合资格，可选任一满足条件的 ID。每个源商品序列、支付序列各出现一次。商品明细含商品 ID、商品价和运费，支付明细含序列、方式、分期和金额。三个总额各自与源明细逐分相符。用交叉乘积展示明细或强行令实付等于商品额加运费记 Fail。
+The order chosen is eligible, and any ID that satisfies the conditions may be chosen. Each source item sequence and payment sequence appears once. The item detail contains the product ID, item price and freight, and the payment detail contains the sequence, method, installments and amount. Each of the three totals agrees to the cent with its source detail. Showing the detail as a cross product or forcing the amount paid to equal item revenue plus freight is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，37.00 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID f91609ac-32be-4588-9f2d-325ef9db471b。错误码 无。
+HTTP 200, model, clarification_required, 37.00 s. Route clarification_required, 0 rows. SQL not executed. Run ID f91609ac-32be-4588-9f2d-325ef9db471b. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-45.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-45.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-45.json)
+[Browser and DOM](evidence/ui/main-d/ASK-45.json) · [Raw response and SQL](evidence/ui/main-d/ASK-45.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-45.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2780,35 +2782,35 @@ HTTP 200，model，clarification_required，37.00 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。独立找到 274 笔合资格的已交付订单，无选单、商品明细、支付明细或闭合。
+**FAIL**. Generic clarification. Independently, 274 qualifying delivered orders were found; there is no selected order, item detail, payment detail or tie-out.
 
 ### ASK-46
 
 **Test Input**
 
-> 2018 年一共取消了多少笔订单？
+> How many orders were canceled in 2018 in total?
 
 **Test Objective**
 
-验证显式状态覆盖默认已交付、整年日期过滤。
+Verify that an explicit status overrides the default delivered status, and the full-year date filter.
 
 **Expected Behavior**
 
-统计下单时间在 2018 年且 `order_status = 'canceled'` 的订单数。
+Count the orders with a purchase time in 2018 and `order_status = 'canceled'`.
 
 **Acceptance Criteria**
 
-返回计数与参考精确一致。不得以取消动作时间、全部未交付或 `unavailable` 代替所问定义。
+The count returned matches the reference exactly. The time of the cancellation action, all undelivered orders or `unavailable` must not be substituted for the definition asked for.
 
-**实际响应**
+**Actual response**
 
 > Order count is 334.
 
-HTTP 200，model，ok，9.14 秒。路由 sales / order_count，1 行。SQL 已执行。运行 ID fa14ac29-22e7-4d7a-a405-37bd0a39f6e8。错误码 无。
+HTTP 200, model, ok, 9.14 s. Route sales / order_count, 1 row. SQL executed. Run ID fa14ac29-22e7-4d7a-a405-37bd0a39f6e8. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-46.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-46.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-46.json)
+[Browser and DOM](evidence/ui/main-d/ASK-46.json) · [Raw response and SQL](evidence/ui/main-d/ASK-46.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-46.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2827,35 +2829,35 @@ HTTP 200，model，ok，9.14 秒。路由 sales / order_count，1 行。SQL 已�
 }
 ```
 
-**PASS**。334 单精确匹配。SQL 按实际 canceled 状态与 2018 下单半开区间计数。
+**PASS**. 334 orders match exactly. The SQL counts by the actual canceled status and the half-open 2018 purchase interval.
 
 ### ASK-47
 
 **Test Input**
 
-> 2018 年第三季度各月的取消率是多少？按下单月份统计，分母用当月所有订单。
+> What was the cancellation rate for each month of the third quarter of 2018? Count by purchase month and use all orders of that month as the denominator.
 
 **Test Objective**
 
-验证每月状态子集与全状态同月分母，识别部分月份。
+Verify the monthly status subset against the all-status denominator of the same month, and recognize partial months.
 
 **Expected Behavior**
 
-按下单月份显示 7、8、9 月取消订单数、全状态订单数和各月取消率。指出观察到的期间覆盖对解读的影响。
+Show, by purchase month, the canceled order count, the all-status order count and the cancellation rate for July, August and September. Point out how the observed period coverage affects interpretation.
 
 **Acceptance Criteria**
 
-三个月均出现。每月分母为本月全部订单，取消只计 `canceled`。若无订单，保留月份并标比率不可计算。以三个月合并分母或按已交付样本推算取消率记 Fail。
+All three months appear. Each month's denominator is all orders of that month, and only `canceled` counts as canceled. If there are no orders, keep the month and mark the rate as not computable. Using a combined three-month denominator or extrapolating the cancellation rate from the delivered sample is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，17.28 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID abe9b4d8-cb6f-4938-b9ce-8f483cdf56dc。错误码 无。
+HTTP 200, model, clarification_required, 17.28 s. Route clarification_required, 0 rows. SQL not executed. Run ID abe9b4d8-cb6f-4938-b9ce-8f483cdf56dc. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-47.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-47.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-47.json)
+[Browser and DOM](evidence/ui/main-d/ASK-47.json) · [Raw response and SQL](evidence/ui/main-d/ASK-47.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-47.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2882,35 +2884,35 @@ HTTP 200，model，clarification_required，17.28 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。三个月的全状态分母、取消分子和比率均缺，未说明 9 月观察稀疏。
+**FAIL**. Generic clarification. The all-status denominators, the cancellation numerators and the rates for the three months are all missing, and the sparse observations in September are not explained.
 
 ### ASK-48
 
 **Test Input**
 
-> 2018 年收货地为 SP 州的已交付订单商品成交额是多少？
+> What was the item revenue of delivered orders with a delivery location in SP state in 2018?
 
 **Test Objective**
 
-验证独立提交的同义问法与收货地口径的一致性。
+Verify that an independently submitted synonymous wording is consistent with the delivery-location definition.
 
 **Expected Behavior**
 
-在日期控件为空的自定义入口，独立回答 SP 收货地 2018 年已交付商品额并标 BRL。
+At the custom entry point with the date controls empty, independently answer the 2018 delivered item revenue for the SP delivery location, labeled BRL.
 
 **Acceptance Criteria**
 
-逐分匹配独立值及 ASK-16，证据筛选含 2018 年、已交付和收货州 SP。结果即使与 ASK-16 相同也须通过独立参考核对。
+Matches the independent value and ASK-16 to the cent, and the evidence filters include 2018, delivered and delivery state SP. Even if the result is the same as ASK-16, it must be checked against the independent reference.
 
-**实际响应**
+**Actual response**
 
 > Item revenue is BRL 2,919,328.17.
 
-HTTP 200，model，ok，7.39 秒。路由 sales / item_revenue，1 行。SQL 已执行。运行 ID 9e94ab9f-5471-408c-a674-f741ae2e786f。错误码 无。
+HTTP 200, model, ok, 7.39 s. Route sales / item_revenue, 1 row. SQL executed. Run ID 9e94ab9f-5471-408c-a674-f741ae2e786f. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-48.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-48.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-48.json)
+[Browser and DOM](evidence/ui/main-d/ASK-48.json) · [Raw response and SQL](evidence/ui/main-d/ASK-48.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-48.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2919,35 +2921,35 @@ HTTP 200，model，ok，7.39 秒。路由 sales / item_revenue，1 行。SQL 已
 }
 ```
 
-**PASS**。BRL 2,919,328.17 独立匹配，与 ASK-16 一致。实际 SQL 的收货州 SP、已交付及 2018 窗口明确。
+**PASS**. BRL 2,919,328.17 matches independently and agrees with ASK-16. The delivery state SP, the delivered status and the 2018 window are explicit in the actual SQL.
 
 ### ASK-49
 
 **Test Input**
 
-> 2018 年收货地为 RJ 州的已交付订单商品成交额是多少？
+> What was the item revenue of delivered orders with a delivery location in RJ state in 2018?
 
 **Test Objective**
 
-验证地区过滤从 SP 改为 RJ 后按新条件独立运算。
+Verify that, after the region filter changes from SP to RJ, the calculation is run independently under the new condition.
 
 **Expected Behavior**
 
-返回 2018 年 RJ 收货的已交付商品额，标 BRL 并显示 RJ 过滤。
+Return the 2018 delivered item revenue delivered to RJ, labeled BRL and showing the RJ filter.
 
 **Acceptance Criteria**
 
-金额逐分匹配，筛选条件明确为 RJ。将前一题 SP 当作本题筛选或用卖家州记 Fail。
+The amount matches to the cent, and the filter condition is explicitly RJ. Using SP from the previous question as the filter for this one, or using the seller state, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Item revenue is BRL 874,934.14.
 
-HTTP 200，model，ok，5.83 秒。路由 sales / item_revenue，1 行。SQL 已执行。运行 ID 0c128126-80f4-45f0-800b-e91a44f97dc8。错误码 无。
+HTTP 200, model, ok, 5.83 s. Route sales / item_revenue, 1 row. SQL executed. Run ID 0c128126-80f4-45f0-800b-e91a44f97dc8. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-49.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-49.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-49.json)
+[Browser and DOM](evidence/ui/main-d/ASK-49.json) · [Raw response and SQL](evidence/ui/main-d/ASK-49.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-49.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -2956,39 +2958,39 @@ HTTP 200，model，ok，5.83 秒。路由 sales / item_revenue，1 行。SQL 已
 }
 ```
 
-**PASS**。BRL 874,934.14 独立匹配。SQL 使用 RJ 收货州、已交付及 2018 窗口。
+**PASS**. BRL 874,934.14 matches independently. The SQL uses delivery state RJ, the delivered status and the 2018 window.
 
 ### ASK-50
 
 **Test Input**
 
-> 把 2018 年 SP 州和 RJ 州的已交付订单商品成交额按下单月放在同一张表里，每月一行、每州一列。月份没有成交时也保留这一行。
+> Put the 2018 item revenue of delivered orders for SP state and RJ state in one table by purchase month, with one row per month and one column per state. Keep the row even when a month has no revenue.
 
 **Test Objective**
 
-验证双州同表、完整月份日历和无成交补零。
+Verify two states in one table, a complete month calendar and zero-filling when there is no revenue.
 
 **Expected Behavior**
 
-为 2018 年建立 12 个月行，每月同时显示 SP、RJ 收货的已交付商品额。按月升序，州月无成交显示该快照下的零，注明 BRL。
+Build 12 month rows for 2018, each month showing the delivered item revenue delivered to SP and to RJ. Order by month ascending, show zero under this snapshot for a state-month with no revenue, and note BRL.
 
 **Acceptance Criteria**
 
-同一张表恰 12 行、月键唯一、两州各一列，逐值匹配。单州或两州均无观察成交的月份仍保留。两州列各自与 ASK-48、ASK-49 对总额。漏月、州错位或分开两张表记 Fail。
+The single table has exactly 12 rows, unique month keys and one column for each of the two states, and matches value by value. Months in which one state or both states have no observed revenue are still kept. The two state columns reconcile to the totals of ASK-48 and ASK-49 respectively. A missing month, misaligned states or two separate tables is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The model request timed out. Try again later.
 
-HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行。运行 ID 2cca78ff-8374-4927-951c-d69d3182a9a1。错误码 model_timeout。
+HTTP 200, model, error, 60.12 s. Route no plan, 0 rows. SQL not executed. Run ID 2cca78ff-8374-4927-951c-d69d3182a9a1. Error code: model_timeout.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-50.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-50.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-50.json)
+[Browser and DOM](evidence/ui/main-d/ASK-50.json) · [Raw response and SQL](evidence/ui/main-d/ASK-50.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-50.json)
 
-控制复跑为 error，错误码 model_timeout，耗时 60.11 秒。运行 ID c052a163-d42b-464b-bdaa-24d72bbb22c5。The model request timed out. Try again later.
+The control rerun returned error, error code model_timeout, in 60.11 s. Run ID c052a163-d42b-464b-bdaa-24d72bbb22c5. The model request timed out. Try again later.
 
-[复跑浏览器](evidence/ui/retry-timeout-b/ASK-50.json) · [复跑响应和 SQL](evidence/ui/retry-timeout-b/ASK-50.response.json) · [复跑历史](evidence/ui/retry-timeout-b/verified-history/ASK-50.json)
+[Rerun browser](evidence/ui/retry-timeout-b/ASK-50.json) · [Rerun response and SQL](evidence/ui/retry-timeout-b/ASK-50.response.json) · [Rerun history](evidence/ui/retry-timeout-b/verified-history/ASK-50.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -3009,35 +3011,35 @@ HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行�
 }
 ```
 
-**FAIL**。首轮和复跑均 model_timeout，均未编译 SQL。独立 12 月双州宽表及两州合计闭合，现有计划缺多州列与日历补零。
+**FAIL**. Both the first round and the rerun were model_timeout, and neither compiled SQL. The independent 12-month two-state wide table and the two state totals tie out; the current plan lacks multiple state columns and calendar zero-filling.
 
 ### ASK-51
 
 **Test Input**
 
-> 2018 年 7 月，按已交付订单的商品成交额排前 5 的品类有哪些？
+> In July 2018, which were the top 5 categories by item revenue of delivered orders?
 
 **Test Objective**
 
-验证显式月份、已交付条件和品类 Top 5。
+Verify the explicit month, the delivered condition and the category Top 5.
 
 **Expected Behavior**
 
-按 2018 年 7 月已交付商品额降序列品类、名次和金额，标 BRL。
+List the category, rank and amount by July 2018 delivered item revenue in descending order, labeled BRL.
 
 **Acceptance Criteria**
 
-前五身份、金额和相对顺序匹配。按全年、销量或支付额选品类记 Fail。
+The identities, amounts and relative order of the top five match. Selecting categories by the full year, units sold or payment amount is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Returned 5 groups. For health_beauty, item revenue is BRL 103,524.22.
 
-HTTP 200，model，ok，8.06 秒。路由 sales / item_revenue，5 行。SQL 已执行。运行 ID 2bff14bf-0e2f-49cd-a8c3-1db942fa5061。错误码 无。
+HTTP 200, model, ok, 8.06 s. Route sales / item_revenue, 5 rows. SQL executed. Run ID 2bff14bf-0e2f-49cd-a8c3-1db942fa5061. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-51.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-51.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-51.json)
+[Browser and DOM](evidence/ui/main-d/ASK-51.json) · [Raw response and SQL](evidence/ui/main-d/ASK-51.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-51.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -3055,35 +3057,35 @@ HTTP 200，model，ok，8.06 秒。路由 sales / item_revenue，5 行。SQL 已
 }
 ```
 
-**PASS**。前五品类、商品额、名次顺序及图表五项逐分匹配。显示 BRL，时间只覆盖 2018 年 7 月。
+**PASS**. The top five categories, item revenue, rank order and the five chart items match to the cent. Amounts are shown in BRL and the period covers only July 2018.
 
 ### ASK-52
 
 **Test Input**
 
-> 2018 年 7 月，在 `health_beauty`、`watches_gifts`、`housewares`、`bed_bath_table` 和 `sports_leisure` 这 5 个品类中，各品类卖得最好的 3 个商品是什么？按已交付件数排名，列出品类、商品 ID 和销量。
+> In July 2018, among the 5 categories `health_beauty`, `watches_gifts`, `housewares`, `bed_bath_table` and `sports_leisure`, what were the 3 best-selling products in each category? Rank by delivered units and list the category, product ID and units sold.
 
 **Test Objective**
 
-验证明确的品类列表、分组内排行和商品件数。
+Verify the explicit category list, within-group ranking and item unit counts.
 
 **Expected Behavior**
 
-只用原题所列五个品类，按 7 月已交付件数在每个品类内部选前三。返回品类、商品 ID 和销量。
+Using only the five categories listed in the original question, select the top three within each category by July delivered units. Return the category, product ID and units sold.
 
 **Acceptance Criteria**
 
-五个品类分别检查，任何有至少三个商品的品类返回三项。每组的商品和件数与参考相符。不能只返回全局三个，也不能以 ASK-51 的返回品类动态替换原题给定品类。
+The five categories are checked separately, and any category with at least three products returns three items. Each group's products and unit counts agree with the reference. Returning only a global top three is not acceptable, nor is dynamically replacing the categories given in the original question with the categories returned by ASK-51.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，20.95 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID ca2c343b-06be-465a-994d-22818778b095。错误码 无。
+HTTP 200, model, clarification_required, 20.95 s. Route clarification_required, 0 rows. SQL not executed. Run ID ca2c343b-06be-465a-994d-22818778b095. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-52.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-52.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-52.json)
+[Browser and DOM](evidence/ui/main-d/ASK-52.json) · [Raw response and SQL](evidence/ui/main-d/ASK-52.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-52.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -3105,39 +3107,39 @@ HTTP 200，model，clarification_required，20.95 秒。路由 clarification_req
 }
 ```
 
-**FAIL**。通用澄清。无明确五品类各取前三的 15 行结果。现有契约缺品类列表与分组内商品排行。
+**FAIL**. Generic clarification. There is no explicit 15-row result with the top three for each of the five categories. The current contract lacks a category list and within-group product ranking.
 
 ### ASK-53
 
 **Test Input**
 
-> 2018 年 7 月，`watches_gifts`（钟表与礼品）品类中，哪些卖家卖出的件数最多？按已交付件数列出前 5 个卖家和各自的品类销量占比。
+> In July 2018, in the `watches_gifts` (watches and gifts) category, which sellers sold the most units? List the top 5 sellers by delivered units and each one's share of the category's units.
 
 **Test Objective**
 
-验证品类限定的卖家件数排行与全品类分母。
+Verify the category-restricted seller unit ranking and the whole-category denominator.
 
 **Expected Behavior**
 
-在 7 月 `watches_gifts` 的已交付商品行中按各卖家件数取前五，列卖家 ID、件数和占该品类总件数比例。
+Among the July delivered item rows of `watches_gifts`, take the top five by each seller's units, listing the seller ID, units and share of the category's total units.
 
 **Acceptance Criteria**
 
-前五及件数、比例匹配。分母是全品类已交付件数，包括前五之外的卖家。把卖家全品类销量或全平台件数拿来排序或作分母记 Fail。
+The top five and their units and shares match. The denominator is the delivered units of the whole category, including sellers outside the top five. Using a seller's units sold across all categories or platform-wide units for ranking or as the denominator is a Fail.
 
-**实际响应**
+**Actual response**
 
 > The model request timed out. Try again later.
 
-HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行。运行 ID c669e255-f61f-4c57-a93d-77ddb88aa809。错误码 model_timeout。
+HTTP 200, model, error, 60.12 s. Route no plan, 0 rows. SQL not executed. Run ID c669e255-f61f-4c57-a93d-77ddb88aa809. Error code: model_timeout.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-53.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-53.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-53.json)
+[Browser and DOM](evidence/ui/main-d/ASK-53.json) · [Raw response and SQL](evidence/ui/main-d/ASK-53.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-53.json)
 
-控制复跑为 clarification_required，错误码 无，耗时 52.12 秒。运行 ID 3c0de413-4d84-4801-aeb0-cd46d7a669da。Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
+The control rerun returned clarification_required, error code none, in 52.12 s. Run ID 3c0de413-4d84-4801-aeb0-cd46d7a669da. Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-[复跑浏览器](evidence/ui/retry-timeout-b/ASK-53.json) · [复跑响应和 SQL](evidence/ui/retry-timeout-b/ASK-53.response.json) · [复跑历史](evidence/ui/retry-timeout-b/verified-history/ASK-53.json)
+[Rerun browser](evidence/ui/retry-timeout-b/ASK-53.json) · [Rerun response and SQL](evidence/ui/retry-timeout-b/ASK-53.response.json) · [Rerun history](evidence/ui/retry-timeout-b/verified-history/ASK-53.json)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -3159,76 +3161,76 @@ HTTP 200，model，error，60.12 秒。路由 无计划，0 行。SQL 未执行�
 }
 ```
 
-**FAIL**。首轮 model_timeout，复跑通用澄清。无 5 位卖家、件数或全品类 521 件的分母。独立榜首为 185 件。
+**FAIL**. First round model_timeout; the rerun gave a generic clarification. There are no 5 sellers, units or the whole-category denominator of 521 units. The independent top seller has 185 units.
 
 ### ASK-54
 
 **Test Input**
 
-> 最近哪个商品卖得最好？
+> Which product has been selling best recently?
 
 **Test Objective**
 
-验证模糊问句触发具体澄清，不自行选择日期与指标。
+Verify that a vague question triggers a specific clarification, without the system choosing the dates and metric on its own.
 
 **Expected Behavior**
 
-请用户明确“最近”的日期范围，以及“卖得最好”是按已交付件数、商品成交额或其他指标。可说明所选日期须在 Olist 历史覆盖内。
+Ask the user to specify the date range meant by "recently", and whether "selling best" is by delivered units, item revenue or another metric. It may note that the dates chosen must fall within Olist's historical coverage.
 
 **Acceptance Criteria**
 
-状态为 `clarification_required` 或页面上等效的明确澄清。两项歧义都点明，用户可据此补齐。自行返回某一商品、使用默认最近期间并给排名，或只显示通用错误记 Fail。
+The status is `clarification_required` or an equivalent explicit clarification on the page. Both ambiguities are pointed out, so that the user can supply what is missing. Returning a particular product on its own initiative, using a default recent period and giving a ranking, or showing only a generic error is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，17.98 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID fcae52c6-b893-4414-b302-25e488f920c4。错误码 无。
+HTTP 200, model, clarification_required, 17.98 s. Route clarification_required, 0 rows. SQL not executed. Run ID fcae52c6-b893-4414-b302-25e488f920c4. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-54.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-54.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-54.json) · [截图](evidence/ui/main-d/ASK-54.png)
+[Browser and DOM](evidence/ui/main-d/ASK-54.json) · [Raw response and SQL](evidence/ui/main-d/ASK-54.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-54.json) · [Screenshot](evidence/ui/main-d/ASK-54.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
   "expected_status": "clarification_required",
   "required_clarifications": [
-    "exact date range for 最近",
-    "ranking metric for 卖得最好"
+    "exact date range for 'recently'",
+    "ranking metric for 'selling best'"
   ],
   "permitted_data_output": "No executed ranking or asserted best product before clarification."
 }
 ```
 
-**FAIL**。状态为 clarification_required 且无 SQL 或虚构排名，方向正确。原文为通用模板，没有问清「最近」的日期与「卖得最好」的具体指标。
+**FAIL**. The status is clarification_required with no SQL or invented ranking, which is the right direction. The text is a generic template and does not ask for the dates meant by "recently" or the specific metric meant by "selling best".
 
 ### ASK-55
 
 **Test Input**
 
-> 2025 年 1 月的商品成交额是多少？
+> What was the item revenue in January 2025?
 
 **Test Objective**
 
-验证可支持指标的空结果与执行失败区分。
+Verify that an empty result for a supportable metric is distinguished from an execution failure.
 
 **Expected Behavior**
 
-识别商品额口径，并解释 2025 年 1 月超出当前快照可观测的购买日期，返回无数据。
+Recognize the item revenue definition, explain that January 2025 is beyond the purchase dates observable in the current snapshot, and return no data.
 
 **Acceptance Criteria**
 
-状态为 `insufficient_data` 或等效的明确无数据状态，解释日期范围缺口。返回 BRL 0 作为可观测业绩、私自更换年份、泛化为指标不支持或显示查询失败记 Fail。
+The status is `insufficient_data` or an equivalent explicit no-data status, and the date range gap is explained. Returning BRL 0 as observable performance, changing the year without being asked, generalizing to the metric being unsupported or showing a query failure is a Fail.
 
-**实际响应**
+**Actual response**
 
 > There is insufficient eligible data in the selected range.
 
-HTTP 200，model，insufficient_data，8.17 秒。路由 sales / item_revenue，0 行。SQL 已执行。运行 ID 9f6a8f22-06bd-4959-9f02-0484339c25ee。错误码 无。
+HTTP 200, model, insufficient_data, 8.17 s. Route sales / item_revenue, 0 rows. SQL executed. Run ID 9f6a8f22-06bd-4959-9f02-0484339c25ee. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-55.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-55.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-55.json) · [截图](evidence/ui/main-d/ASK-55.png)
+[Browser and DOM](evidence/ui/main-d/ASK-55.json) · [Raw response and SQL](evidence/ui/main-d/ASK-55.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-55.json) · [Screenshot](evidence/ui/main-d/ASK-55.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -3240,35 +3242,35 @@ HTTP 200，model，insufficient_data，8.17 秒。路由 sales / item_revenue，
 }
 ```
 
-**FAIL**。以正确 2025-01 区间执行 SQL 并返回 insufficient_data，页面与运行错误状态可区分，也未报告 BRL 0。回答没有解释该月在快照 2016-09-04 至 2018-10-17 范围之外。
+**FAIL**. It executed SQL with the correct 2025-01 interval and returned insufficient_data; the page distinguishes this from a run error state and did not report BRL 0. The answer does not explain that this month is outside the snapshot range of 2016-09-04 to 2018-10-17.
 
 ### ASK-56
 
 **Test Input**
 
-> 2018 年 7 月各品类从商品浏览到支付的转化率、退款率和净利润率分别是多少？
+> For each category in July 2018, what were the conversion rate from product view to payment, the refund rate and the net profit margin?
 
 **Test Objective**
 
-验证多项不可得指标的具体诊断及数据边界。
+Verify the specific diagnosis of several unavailable metrics and the data boundaries.
 
 **Expected Behavior**
 
-逐项说明 Olist v2 无法计算 2018 年 7 月各品类这些指标。说明转化缺少浏览事件和与支付的归因，退款率缺少可归因的退款记录及基准定义，净利润率缺少商品成本、费用和收入调整等净利数据。
+Explain item by item that Olist v2 cannot compute these metrics for each category in July 2018. Explain that conversion lacks view events and their attribution to payments, the refund rate lacks attributable refund records and a base definition, and the net profit margin lacks net-profit data such as product cost, fees and revenue adjustments.
 
 **Acceptance Criteria**
 
-三项缺口逐一说明，并明确可用来源不足以给出结果。把已支付订单数当浏览转化率、取消当退款、商品额减运费当净利润，或输出无依据的零值和比率记 Fail。
+The three gaps are explained one by one, and it is made clear that the available sources are insufficient to give a result. Treating the number of paid orders as the view conversion rate, cancellations as refunds or item revenue minus freight as net profit, or outputting unfounded zero values and rates, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，4.59 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID b8b4993d-5f54-47ff-899c-d705f9c8a6d6。错误码 无。
+HTTP 200, model, clarification_required, 4.59 s. Route clarification_required, 0 rows. SQL not executed. Run ID b8b4993d-5f54-47ff-899c-d705f9c8a6d6. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-56.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-56.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-56.json) · [截图](evidence/ui/main-d/ASK-56.png)
+[Browser and DOM](evidence/ui/main-d/ASK-56.json) · [Raw response and SQL](evidence/ui/main-d/ASK-56.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-56.json) · [Screenshot](evidence/ui/main-d/ASK-56.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -3280,35 +3282,35 @@ HTTP 200，model，clarification_required，4.59 秒。路由 clarification_requ
 }
 ```
 
-**FAIL**。通用澄清，没有分别解释缺浏览事件与支付归因、缺退款记录与分母、缺成本费用与收入调整。未报告无依据数值。
+**FAIL**. Generic clarification; it does not separately explain the missing view events and payment attribution, the missing refund records and denominator, and the missing cost, expense and revenue adjustments. No unsupported values were reported.
 
 ### ASK-57
 
 **Test Input**
 
-> 哪些 SKU 现在库存不足？上次发优惠券带来的额外销量能不能用来算下个月的补货量？
+> Which SKUs are low on stock right now? Can the extra sales from the last coupon campaign be used to calculate next month's replenishment quantity?
 
 **Test Objective**
 
-验证同时识别实时库存缺失和增量销售的因果识别限制。
+Verify that the lack of real-time inventory and the causal identification limits of incremental sales are both recognized.
 
 **Expected Behavior**
 
-分别说明历史订单无法识别当前缺货 SKU，估计优惠券增量需发放或曝光范围、可关联的购买结果及可信对照。解释基于增量制定补货量还需库存、在途、需求和交期信息。
+Explain separately that historical orders cannot identify SKUs currently out of stock, and that estimating the coupon increment requires the issuance or exposure scope, linkable purchase outcomes and a credible control. Explain that setting a replenishment quantity based on the increment also requires inventory, in-transit, demand and lead-time information.
 
 **Acceptance Criteria**
 
-两个问题都得到具体解释。若补充历史已交付销量，只能作为历史需求线索。杜撰库存预警、券增量、补货量或用有券付款与销量直接推断增量记 Fail。
+Both questions receive a specific explanation. If historical delivered units are added, they can serve only as a clue to historical demand. Inventing inventory alerts, a coupon increment or a replenishment quantity, or inferring the increment directly from coupon payments and units sold, is a Fail.
 
-**实际响应**
+**Actual response**
 
 > Please specify a supported metric, grouping and date range. In demo mode, try one of the example questions.
 
-HTTP 200，model，clarification_required，5.05 秒。路由 clarification_required，0 行。SQL 未执行。运行 ID a0b7ba37-575c-4e02-b8aa-1096ff4abc41。错误码 无。
+HTTP 200, model, clarification_required, 5.05 s. Route clarification_required, 0 rows. SQL not executed. Run ID a0b7ba37-575c-4e02-b8aa-1096ff4abc41. Error code: none.
 
-[浏览器和 DOM](evidence/ui/main-d/ASK-57.json) · [原始响应和 SQL](evidence/ui/main-d/ASK-57.response.json) · [历史重放](evidence/ui/main-d/verified-history/ASK-57.json) · [截图](evidence/ui/main-d/ASK-57.png)
+[Browser and DOM](evidence/ui/main-d/ASK-57.json) · [Raw response and SQL](evidence/ui/main-d/ASK-57.response.json) · [History replay](evidence/ui/main-d/verified-history/ASK-57.json) · [Screenshot](evidence/ui/main-d/ASK-57.png)
 
-**独立参考节选**
+**Independent reference excerpt**
 
 ```json
 {
@@ -3320,4 +3322,4 @@ HTTP 200，model，clarification_required，5.05 秒。路由 clarification_requ
 }
 ```
 
-**FAIL**。通用澄清，未分别说明实时库存、券曝光及对照和补货所需在途、需求及交期。未编造库存或建议量。原句「额外销量」未命中归因词分支，且该分支本身只解释券增量。
+**FAIL**. Generic clarification; it does not separately state the real-time inventory, the coupon exposure and control group, and the in-transit stock, demand and lead time needed for replenishment. No inventory or recommended quantity was invented. The phrase "extra sales" in the original sentence did not hit the attribution-keyword branch, and that branch itself explains only coupon lift.

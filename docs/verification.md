@@ -1,6 +1,6 @@
 # Verification record
 
-The November 19, 2026 engineering check-in ran locally on an Apple M4 (10 cores, 16 GB) with Python 3.11, Node.js 22 and Chromium/Chrome. That check-in recorded **17 passing backend and integration tests**. A separate acceptance suite subsequently passed **15 of 15** cases against version 2 of the Brazilian E-Commerce Public Dataset by Olist. The figures below retain their original test conditions. [Olist acceptance report](../evaluation/kaggle_olist/verified/REPORT.md) · [CI runs by commit](https://github.com/Romanticjojo/ecommerce-operations-agent/actions)
+The November 19, 2026 engineering check-in ran locally on an Apple M4 (10 cores, 16 GB) with Python 3.11, Node.js 22 and Chromium/Chrome. That check-in recorded **17 passing backend and integration tests**. A separate acceptance suite subsequently passed **15 of 15** cases against version 2 of the Brazilian E-Commerce Public Dataset by Olist. The figures below retain their original test conditions. [Olist acceptance report](../evaluation/kaggle_olist/verified/REPORT.md) · [CI runs by commit](https://github.com/xyyang20/E-commerce-operations-agent/actions)
 
 ## Model-planned skills · v1.1.1
 
@@ -18,6 +18,15 @@ Qwen2.5-1.5B-Instruct ran through the production Chat Completions adapter agains
 | Build and model coverage | Built the production React bundle and started the native service. A local provider fixture tested skill routing and rejected unsupported restrictions. A live provider evaluation remains pending. |
 
 [Run the skill checks](../evaluation/skill_checks/REPORT.md) · [Independent ranking oracle](../evaluation/skill_checks/merchant_oracle.py) · [Desktop skill directory](images/analysis-skills.png) · [Merchant result](images/merchant-ranking.png)
+
+## 57-question natural-language suite · November 23, 2026
+
+| Round | Check | Result |
+|---|---|---|
+| First round, before remediation | 57 questions submitted in a real browser. A reviewer judged each response against the full acceptance criteria. | 11 passed, 45 failed and 1 needs clarification. |
+| API regression, after remediation | The same 57 questions through the HTTP API. Status, scope and figures were compared automatically with the independent CSV reference. | 56 of 57 match. |
+
+The two rounds apply different checks, so the figures are not directly comparable. In the final regression ASK-24 returned 15 of 16 sellers; it matched in two other runs. ASK-15 matches under one of two open definitions. The regression predates the last edits to four source files and has not been rerun on the current code. Human review of the regression is pending. [First-round report](../evaluation/reports/acceptance-test-report.md) · [Per-case regression results](../evaluation/reports/remediation-regression-results.md)
 
 ## Olist data and independent checks
 

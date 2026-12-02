@@ -10,7 +10,7 @@ KaggleHub resolves the dataset, then pytest builds a fresh DuckDB database and s
 
 Each request uses the same snapshot. The application saves query history in the temporary environment and the test session shuts down the server. Case timings cover requests and assertions. Dataset preparation happens once before the cases run.
 
-[Recorded results](results.json) · [Source file hashes and environment](manifest.json) · [Watch the K03 terminal run (MP4)](https://raw.githubusercontent.com/Romanticjojo/ecommerce-operations-agent/main/evaluation/kaggle_olist/media/K03-revenue.mp4)
+[Recorded results](results.json) · [Source file hashes and environment](manifest.json) · [Watch the K03 terminal run (MP4)](https://raw.githubusercontent.com/xyyang20/E-commerce-operations-agent/main/evaluation/kaggle_olist/media/K03-revenue.mp4)
 
 ## Reproduce the run
 

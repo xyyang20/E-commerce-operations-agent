@@ -1,87 +1,87 @@
-# Ask the agent 自然语言问数测试题
+# Ask the agent natural-language query test questions
 
-使用 `runtime/olist-v2` 中的 Olist v2 数据。把题目逐条复制到 **Ask the agent → Custom question**。每题均可独立提交，无需继承上一轮对话。第 54 题保留模糊问法，用来测试系统是否会主动澄清。
+Use the Olist v2 data in `runtime/olist-v2`. Copy the questions one at a time into **Ask the agent → Custom question**. Each question can be submitted on its own and does not depend on an earlier turn. Question 54 is deliberately vague, to test whether the system asks for clarification.
 
-## 一、平台销售与经营趋势
+## 1. Platform sales and business trends
 
-1. 平台一共有多少笔订单？其中已交付和已取消的各有多少笔？
-2. 商品总成交额是多少？
-3. 已交付订单的商品成交额、运费和实付金额分别是多少？统一用巴西雷亚尔。
-4. 全平台已交付订单的客单价是多少？
-5. 2017 年每月已交付订单数是多少？
-6. 2018 年 1 月到 7 月，每月的商品成交额、已交付订单数和客单价分别是多少？按月份画趋势图。
-7. 2018 年一季度的商品成交额比 2017 年同期增长了多少？给我看两期金额、增长额和增长率。
-8. 2018 年 7 月比 6 月多卖了多少钱？买家数、购买频次和客单价各变了多少？哪些品类对成交额增长贡献最大？
+1. How many orders does the platform have in total? How many of them were delivered and how many were canceled?
+2. What is the total item revenue?
+3. For delivered orders, what are the item revenue, the freight and the amount paid? Report all three in Brazilian reais.
+4. What is the average order value for delivered orders across the platform?
+5. How many delivered orders were there in each month of 2017?
+6. From January to July 2018, what were the monthly item revenue, delivered order count and average order value? Plot the trend by month.
+7. How much did item revenue in the first quarter of 2018 grow compared with the same period in 2017? Show me both period amounts, the increase and the growth rate.
+8. How much more was sold in July 2018 than in June? How did the number of buyers, purchase frequency and average order value each change? Which categories contributed most to the revenue growth?
 
-## 二、品类、商品与价格
+## 2. Categories, products and prices
 
-9. 2018 年按商品成交额排名，前 10 个品类是哪些？
-10. 2018 年 7 月卖得最多的 10 个商品是什么？按已交付商品件数排，列出商品 ID、品类和销量。
-11. 2018 年 7 月有哪些品类比 6 月销量上涨、成交额却下降？列出两个月各自的销量、成交额和件均成交价。
-12. 2018 年 7 月，哪些品类的销量比 6 月掉得最多？这些品类 7 月各有多少个卖家出单？
-13. 2018 年 7 月，哪些品类超过一半的成交额来自同一个卖家？列出品类、头部卖家 ID 和成交额占比。
-14. 同一个商品在相邻两个月的平均成交单价上涨或下降时，销量通常怎么变？按涨价、降价和价格持平分组，给出样本数。
-15. 假设现在是 2018 年 7 月底，只看 5 到 7 月的已交付销量，有哪些商品值得列入 8 月补货复核清单？给我看每个月的销量。
+9. Ranked by item revenue in 2018, which are the top 10 categories?
+10. What were the 10 best-selling products in July 2018? Rank by delivered item units and list the product ID, category and units sold.
+11. In July 2018, which categories sold more units than in June but had lower revenue? List the units sold, revenue and average realized unit price for each of the two months.
+12. In July 2018, which categories lost the most units compared with June? How many sellers made a sale in each of these categories in July?
+13. In July 2018, in which categories did more than half of the revenue come from a single seller? List the category, the leading seller ID and its share of revenue.
+14. When the average realized unit price of the same product rises or falls between two adjacent months, how do units sold usually change? Group by price increase, price decrease and unchanged price, and give the sample size.
+15. Suppose it is now the end of July 2018. Looking only at delivered units from May to July, which products should go on the August replenishment review list? Show me the units sold in each month.
 
-## 三、地区与买家
+## 3. Regions and buyers
 
-16. 2018 年圣保罗州（SP）的已交付订单商品成交额是多少？按收货地统计。
-17. 2018 年哪个收货州的已交付订单最多？给我看前 5 名和各州占全平台的比例。
-18. 2018 年 SP 州内部，哪些收货城市的已交付订单最多？列出前 5 名。
-19. 2018 年 SP 州成交额最高的 5 个品类是哪些？它们按同期全平台成交额分别排第几？
-20. 2018 年上半年，平台每月有多少独立买家？其中有多少人是首次在这份数据里完成一笔已交付订单？
-21. 按首次购买的品类分组，哪些品类对应的买家在首单后 90 天内更容易复购？列出可完整观察 90 天的买家数、复购买家数和复购率。
-22. 2018 年 1 月完成首单的买家里，有多少人在 2018 年 2 月又下了已交付订单？按跨订单买家身份去重。
+16. What was the item revenue of delivered orders in São Paulo state (SP) in 2018? Count by delivery location.
+17. Which delivery state had the most delivered orders in 2018? Show me the top 5 and each state's share of the platform total.
+18. Within SP state in 2018, which delivery cities had the most delivered orders? List the top 5.
+19. Which 5 categories had the highest revenue in SP state in 2018? Where does each rank by platform-wide revenue for the same period?
+20. In the first half of 2018, how many unique buyers did the platform have each month? How many of them were completing their first delivered order in this dataset?
+21. Grouped by the category of the first purchase, which categories have buyers who are more likely to repurchase within 90 days of the first order? List the number of buyers observable for the full 90 days, the number of repeat buyers and the repeat rate.
+22. Of the buyers who completed their first order in January 2018, how many placed another delivered order in February 2018? Deduplicate by cross-order buyer identity.
 
-## 四、平台商家运营
+## 4. Platform seller operations
 
-23. 2018 年 7 月商品成交额最高的 10 个卖家是谁？列出卖家 ID、所在州、成交额和已交付订单数。
-24. 2018 年 5 到 7 月，哪些卖家的成交额连续两个月上涨，而且每月至少有 5 笔已交付订单？
-25. 综合客户评分和准时送达表现，哪些卖家的服务评分最高？同时给我看评分订单数和有完整配送时间的订单数。
-26. 2018 年 7 月，前 10 个卖家的商品成交额合计占平台多少？和 2018 年 6 月前 10 个卖家的占比相比，成交额有没有更集中？
-27. 哪些卖家在 2018 年 7 月的成交额进入前 50，同时延迟送达率和有评分订单的差评率都高于同期平台平均？列出两项比率及各自分母。
+23. Who were the 10 sellers with the highest item revenue in July 2018? List the seller ID, state, revenue and delivered order count.
+24. From May to July 2018, which sellers had revenue rise for two consecutive months and had at least 5 delivered orders in every month?
+25. Combining customer ratings and on-time delivery performance, which sellers have the highest service score? Also show me the number of rated orders and the number of orders with complete delivery times.
+26. In July 2018, what share of platform item revenue did the top 10 sellers account for in total? Compared with the share of the top 10 sellers in June 2018, has revenue become more concentrated?
+27. Which sellers ranked in the top 50 by revenue in July 2018 and also had both a late delivery rate and a negative review rate among rated orders above the platform average for the same period? List both rates and their denominators.
 
-## 五、单商家经营分析
+## 5. Single-seller business analysis
 
-28. 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的商品成交额、已交付订单数、销量和客单价分别是多少？成交额只计这位卖家售出的商品。
-29. 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 5 到 7 月，每月的商品成交额和已交付订单数是多少？2018 年 7 月比 6 月分别增长了多少？
-30. 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的商品成交额比 6 月多了多少？哪些商品贡献了最多增量？列出商品 ID、两个月各自的成交额和差额。
-31. 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月成交额最高的 5 个商品是什么？它们合计占该卖家当月商品成交额的多少？
-32. 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的已交付订单主要发往哪些州？按收货州列出订单数和占比。
-33. 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的单卖家已交付订单中，有多少笔实际送达日超过了预计送达日？有评分的订单里有多少笔是 1～2 星？分别列出分母和比率。
-34. 卖家 `5656537e588803a555b8eb41f07a944b` 在 2018 年 7 月的延迟送达率和差评率，比同期平台水平各高或低多少个百分点？两边都只统计单卖家已交付订单，延迟按自然日判断，差评按 1～2 星计算。
+28. For seller `5656537e588803a555b8eb41f07a944b` in July 2018, what were the item revenue, delivered order count, units sold and average order value? Count only the items sold by this seller in the revenue.
+29. For seller `5656537e588803a555b8eb41f07a944b` from May to July 2018, what were the monthly item revenue and delivered order count? How much did each grow in July 2018 compared with June?
+30. How much higher was the item revenue of seller `5656537e588803a555b8eb41f07a944b` in July 2018 than in June? Which products contributed the largest increase? List the product ID, the revenue in each of the two months and the difference.
+31. What were the 5 products with the highest revenue for seller `5656537e588803a555b8eb41f07a944b` in July 2018? What share of the seller's item revenue for that month do they account for in total?
+32. To which states were the delivered orders of seller `5656537e588803a555b8eb41f07a944b` mainly shipped in July 2018? List the order count and share by delivery state.
+33. Among the single-seller delivered orders of seller `5656537e588803a555b8eb41f07a944b` in July 2018, how many had an actual delivery date later than the estimated delivery date? How many of the rated orders were 1–2 stars? List the denominator and rate for each.
+34. By how many percentage points were the late delivery rate and the negative review rate of seller `5656537e588803a555b8eb41f07a944b` in July 2018 above or below the platform level for the same period? Count only single-seller delivered orders on both sides, judge lateness by calendar day and treat 1–2 stars as a negative review.
 
-## 六、履约与评价
+## 6. Fulfillment and reviews
 
-35. 配送延迟与差评是否相关？
-36. 在全量订单里，按承诺送达的当天结束来判断迟到，延迟组和准时组的差评率各是多少？两组分别有多少笔有评分订单，相差多少个百分点？
-37. 哪些卖家和跨州配送线路应该优先排查延迟？每组至少有 20 笔实际与预计送达时间都齐全的已交付订单，卖家和线路各列前 5 名。
-38. 2018 年 7 月，各收货州从下单到送达用了多少天？列出中位数、90 分位数和有效订单数。
-39. 2018 年 7 月下单的已交付订单里，哪些商品最值得优先排查差评？按 1～2 星订单数排序，同时列出有评分订单数、差评率和评论里反复出现的问题。
-40. 哪些商品有至少 100 笔有评分订单，且差评率最高？列出前 10 名。
-41. 2018 年 7 月发往 RJ 州的订单中，实际比预计晚到至少 7 个自然日的有哪些？按延迟天数列出最严重的 10 笔和对应评分。
+35. Is late delivery associated with negative reviews?
+36. Across all orders, judging lateness by the end of the promised delivery day, what are the negative review rates of the late group and the on-time group? How many rated orders does each group have, and what is the difference in percentage points?
+37. Which sellers and interstate shipping lanes should be investigated first for delays? Each group needs at least 20 delivered orders with both actual and estimated delivery times, and list the top 5 sellers and the top 5 lanes.
+38. In July 2018, how many days did it take from purchase to delivery in each delivery state? List the median, the 90th percentile and the number of valid orders.
+39. Among delivered orders purchased in July 2018, which products most deserve priority investigation for negative reviews? Sort by the number of 1–2 star orders, and also list the number of rated orders, the negative review rate and the problems that recur in the comments.
+40. Which products have at least 100 rated orders and the highest negative review rate? List the top 10.
+41. Among orders shipped to RJ state in July 2018, which arrived at least 7 calendar days later than estimated? List the 10 worst by days late with their review scores.
 
-## 七、支付、订单明细与核对
+## 7. Payments, order detail and reconciliation
 
-42. 已交付订单的累计实付金额是多少？
-43. 2018 年的已交付订单中，各种支付方式的实付金额和涉及的订单数分别是多少？同一订单使用多种方式时，说明订单数怎么统计。
-44. 2018 年 7 月使用信用卡支付的已交付订单中，有多少笔至少有一条信用卡支付记录分了 6 期或以上？占信用卡订单的多少？
-45. 找一笔同时有多件商品和多条支付记录的已交付订单，给我看订单 ID、商品明细、支付明细和订单汇总。商品额、运费和实付额各是多少？
-46. 2018 年一共取消了多少笔订单？
-47. 2018 年第三季度各月的取消率是多少？按下单月份统计，分母用当月所有订单。
+42. What is the cumulative amount paid for delivered orders?
+43. For delivered orders in 2018, what are the amount paid and the number of orders involved for each payment method? When one order uses several methods, explain how the order count is calculated.
+44. Among delivered orders paid by credit card in July 2018, how many had at least one credit card payment record split into 6 or more installments? What share of credit card orders is that?
+45. Find a delivered order that has both multiple items and multiple payment records, and show me the order ID, item detail, payment detail and order summary. What are the item amount, freight and amount paid?
+46. How many orders were canceled in 2018 in total?
+47. What was the cancellation rate for each month of the third quarter of 2018? Count by purchase month and use all orders of that month as the denominator.
 
-## 八、地区对比与品类下钻
+## 8. Regional comparison and category drill-down
 
-48. 2018 年收货地为 SP 州的已交付订单商品成交额是多少？
-49. 2018 年收货地为 RJ 州的已交付订单商品成交额是多少？
-50. 把 2018 年 SP 州和 RJ 州的已交付订单商品成交额按下单月放在同一张表里，每月一行、每州一列。月份没有成交时也保留这一行。
-51. 2018 年 7 月，按已交付订单的商品成交额排前 5 的品类有哪些？
-52. 2018 年 7 月，在 `health_beauty`、`watches_gifts`、`housewares`、`bed_bath_table` 和 `sports_leisure` 这 5 个品类中，各品类卖得最好的 3 个商品是什么？按已交付件数排名，列出品类、商品 ID 和销量。
-53. 2018 年 7 月，`watches_gifts`（钟表与礼品）品类中，哪些卖家卖出的件数最多？按已交付件数列出前 5 个卖家和各自的品类销量占比。
+48. What was the item revenue of delivered orders with a delivery location in SP state in 2018?
+49. What was the item revenue of delivered orders with a delivery location in RJ state in 2018?
+50. Put the 2018 item revenue of delivered orders for SP state and RJ state in one table by purchase month, with one row per month and one column per state. Keep the row even when a month has no revenue.
+51. In July 2018, which were the top 5 categories by item revenue of delivered orders?
+52. In July 2018, among the 5 categories `health_beauty`, `watches_gifts`, `housewares`, `bed_bath_table` and `sports_leisure`, what were the 3 best-selling products in each category? Rank by delivered units and list the category, product ID and units sold.
+53. In July 2018, in the `watches_gifts` (watches and gifts) category, which sellers sold the most units? List the top 5 sellers by delivered units and each one's share of the category's units.
 
-## 九、歧义、空结果与数据边界
+## 9. Ambiguity, empty results and data boundaries
 
-54. 最近哪个商品卖得最好？
-55. 2025 年 1 月的商品成交额是多少？
-56. 2018 年 7 月各品类从商品浏览到支付的转化率、退款率和净利润率分别是多少？
-57. 哪些 SKU 现在库存不足？上次发优惠券带来的额外销量能不能用来算下个月的补货量？
+54. Which product has been selling best recently?
+55. What was the item revenue in January 2025?
+56. For each category in July 2018, what were the conversion rate from product view to payment, the refund rate and the net profit margin?
+57. Which SKUs are low on stock right now? Can the extra sales from the last coupon campaign be used to calculate next month's replenishment quantity?

@@ -5,7 +5,7 @@ Commerce Lens is the local workbench for the *E-commerce Operations Agent*. Ask 
 
 **The default is offline demo mode.** With the course dataset imported, all nine analysis skills run on real Olist records with no API key. A configured compatible model plans both free-form questions and skills selected in the workbench. The workbench identifies whether a particular run used a local skill or a provider.
 
-[Download the current complete project ZIP](https://github.com/Romanticjojo/ecommerce-operations-agent/releases/latest/download/commerce-lens.zip) · [Four-page course project update (PDF)](docs/course/project-update-spec.pdf) · [Original v1.0 walkthrough (MP4)](https://raw.githubusercontent.com/Romanticjojo/ecommerce-operations-agent/main/docs/media/K03-workbench.mp4)
+[Download the current complete project ZIP](https://github.com/xyyang20/E-commerce-operations-agent/archive/refs/heads/main.zip) · [Four-page course project update (PDF)](docs/course/project-update-spec.pdf) · [Original v1.0 walkthrough (MP4)](https://raw.githubusercontent.com/xyyang20/E-commerce-operations-agent/main/docs/media/K03-workbench.mp4)
 
 ![The English question workspace showing the skill directory and merchant scorecard scope](docs/images/analysis-skills.png)
 
@@ -121,13 +121,13 @@ The application suite checks imports, statistics, query restrictions, model-adap
 
 **Independent ground truth.** Of 99,441 orders, 96,478 were delivered with BRL 13,221,498.11 in item revenue, matching an independent pass over the CSVs. Among 95,824 eligible reviewed orders, 4,142 of 7,661 late orders (54.07%) and 8,130 of 88,163 on-time orders (9.22%) scored 1–2 stars by timestamp; by calendar date the rates are 62.42% and 9.27%. The timestamp risk difference is 44.84 points (95% interval 43.71 to 45.97), an association rather than a causal effect.
 
-**57-question natural-language suite.** We asked 57 Chinese business questions with a live model and checked every table against our own SQL over the raw CSVs. It exposed two defects we fixed: a January cohort that dropped January 31, and procedures that refused Chinese questions. Now 56 of 57 match; the last depends on an open definition (whether a planning cutoff counts only orders delivered before August 1).
+**57-question natural-language suite.** We asked 57 Chinese business questions with a live model and checked every table against our own SQL over the raw CSVs. The first browser round passed 11 of 57 against the full acceptance criteria. Testing and fixing exposed defects, including a January cohort that dropped January 31 and procedures that refused Chinese questions. In the API regression after the fixes, 56 of 57 results match the reference. The other case returned 15 of 16 sellers in that run and matched in two others, so its routing is not yet stable. [Per-case results](evaluation/reports/remediation-regression-results.md)
 
 ### Progress against the requirements
 
 | Requirement | Status and evidence |
 |---|---|
-| FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval pass in the 57-question suite and 15 acceptance cases. |
+| FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
 | NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
 | NFR-02 | In progress. Repeat import passes. The 55-question direct-SQL versus full-plan benchmark with a real model is pending. |
 | NFR-03 | Met locally. SQL p95 was 16.68 ms over 50 reference queries. Timeout recovery and the 1,000-row cap pass. |

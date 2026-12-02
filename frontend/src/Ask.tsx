@@ -93,7 +93,7 @@ export function Ask({ config, tool = '' }: { config?: Config; tool?: string }) {
               <h2>{skill.title}</h2><p className="skill-description">{skill.description}</p>
               <dl className="skill-brief"><div><dt>Scope</dt><dd>{skill.scope}</dd></div><div><dt>Question</dt><dd>{skill.question}</dd></div></dl>
               <Fold title="Analysis steps"><ol className="sop-steps">{skill.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
-                {['merchant-score', 'reviews-aftercare'].includes(skill.id) && <a className="report-link" href="https://github.com/Romanticjojo/ecommerce-operations-agent/blob/main/docs/merchant-scoring.md" target="_blank" rel="noreferrer">Scoring and review methodology<ArrowUpRight size={15}/></a>}
+                {['merchant-score', 'reviews-aftercare'].includes(skill.id) && <a className="report-link" href="https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/merchant-scoring.md" target="_blank" rel="noreferrer">Scoring and review methodology<ArrowUpRight size={15}/></a>}
               </Fold>
             </div> : <>
               <h2><label htmlFor="question">Business question</label></h2>

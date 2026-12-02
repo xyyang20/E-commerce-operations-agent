@@ -1,6 +1,6 @@
 # Project status and release history
 
-The November 19, 2026 check-in selected three outcomes from the original proposal: sales questions, a delivery and negative-review investigation, and traceable evidence. Commerce Lens is the local web interface for **E-commerce Operations Agent**. The course release uses Olist's Brazilian marketplace data for 2016–2018. [Verification record](verification.md) · [GitHub Actions](https://github.com/Romanticjojo/ecommerce-operations-agent/actions)
+The November 19, 2026 check-in selected three outcomes from the original proposal: sales questions, a delivery and negative-review investigation, and traceable evidence. Commerce Lens is the local web interface for **E-commerce Operations Agent**. The course release uses Olist's Brazilian marketplace data for 2016–2018. [Verification record](verification.md) · [GitHub Actions](https://github.com/xyyang20/E-commerce-operations-agent/actions)
 
 | Stage | Deliverable | Evidence |
 |---|---|---|
