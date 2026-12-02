@@ -136,11 +136,9 @@ The application suite checks imports, statistics, query restrictions, model-adap
 
 ## Code reflection
 
-> **Student-authored placeholder.** Replace this block and the prompts below with a reflection of one to two paragraphs written by the students without AI-generated prose.
+At the beginning of the project, we were not fully clear about the system architecture and how many functional modules we wanted to include. For example, the data dashboard and the agent required different technical frameworks, which made the initial development more complicated than we expected. Another challenge was that SQL could execute successfully without returning the correct business results. For the question "What was the total sales revenue in 2018?", we initially included freight costs in the revenue calculation. We were also unsure whether to filter orders by purchase date or delivery date. These unclear business definitions led to repeated changes in our code.
 
-- What part of the code did you work on, and what did you learn while developing it?
-- What challenge surprised you, or what turned out easier or harder than you expected?
-- What concrete decision, debugging experience or trade-off would you approach differently next time?
+In our first round of testing, only 11 out of 57 questions passed. As we tested and fixed the system, we found several cases that we had overlooked during development, such as missing January 31 in a monthly query, not explaining why no data was available for a period outside the dataset, failing to handle Chinese questions, and inconsistent definitions for month-end order statistics. After debugging and refining the query logic, 56 out of 57 questions matched the reference results. If we were to start again, we would spend more time defining the system architecture, functional boundaries, and business logic before writing the code. We would also identify test cases and edge cases earlier and test each module during development rather than waiting until most of the features were completed.
 
 ## Course and engineering materials
 
