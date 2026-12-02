@@ -236,10 +236,12 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 ## Work distribution
 
-[Name]: [responsibilities] · [Name]: [responsibilities] · [Name]: [responsibilities] · [Name]: [responsibilities]
+**Xiaoying Yang:** Load, clean and preprocess the data and prepare datasets for the agent. · **Kaiqiao Hu and Yue Gao:** Build the agent, implement its tools and logic, and develop the user interface. · **Yiru Chen:** Test the agent, check result accuracy, work with the team on fixes, and prepare the final submission.
 
 ## Reflection
 
-[To be written by the team.]
+At the beginning of the project, we were not fully clear about the system architecture and how many functional modules we wanted to include. For example, the data dashboard and the agent required different technical frameworks, which made the initial development more complicated than we expected. Another challenge was that SQL could execute successfully without returning the correct business results. For the question "What was the total sales revenue in 2018?", we initially included freight costs in the revenue calculation. We were also unsure whether to filter orders by purchase date or delivery date. These unclear business definitions led to repeated changes in our code.
+
+In our first round of testing, only 11 out of 57 questions passed. As we tested and fixed the system, we found several cases that we had overlooked during development, such as missing January 31 in a monthly query, not explaining why no data was available for a period outside the dataset, failing to handle Chinese questions, and inconsistent definitions for month-end order statistics. After debugging and refining the query logic, 56 out of 57 questions matched the reference results. If we were to start again, we would spend more time defining the system architecture, functional boundaries, and business logic before writing the code. We would also identify test cases and edge cases earlier and test each module during development rather than waiting until most of the features were completed.
 
 Project source: [github.com/xyyang20/E-commerce-operations-agent](https://github.com/xyyang20/E-commerce-operations-agent) · [Olist data source](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)

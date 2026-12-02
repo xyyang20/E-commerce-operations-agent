@@ -65,7 +65,10 @@ a {color:#126567; text-decoration:underline; }
 .p3 p strong{font-size:12px;color:#25565e;}
 .p3 p {margin-top:4px;}
 .p4 td:first-child {width:114px;}
-.p4 h2 {margin-top:15px;}
+.p4 h2 {margin-top:11px; font-size:18.5px;}
+.p4 h3 {margin-top:10px;}
+.p4 p, .p4 td {font-size:12.4px; line-height:1.34;}
+.p4 td,.p4 th {padding-top:4px;padding-bottom:4px;}
 .p4 p:last-child {font-size:11.4px;margin-top:15px;}
 '''
 with sync_playwright() as p:
@@ -89,7 +92,7 @@ with sync_playwright() as p:
     metrics = page.locator('.page').evaluate_all('''ss=>ss.map(s=>({mainHeight:s.querySelector('main').getBoundingClientRect().height,free:s.querySelector('footer').getBoundingClientRect().top - s.querySelector('main').getBoundingClientRect().bottom}))''')
     for number, layout in enumerate(metrics, 1):
         if layout['free'] < 10:
-            raise SystemExit(f'Page {number} exceeds its text area. Shorten the content before rendering.')
+            raise SystemExit(f'Page {number} exceeds its text area by {10 - layout["free"]:.0f}px. Shorten the content before rendering.')
     page.emulate_media(media="print")
     page.pdf(path=str(out),prefer_css_page_size=True,print_background=True,tagged=True)
     print(f'Rendered four pages to {out.name}')
