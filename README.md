@@ -14,7 +14,7 @@ Commerce Lens is the local workbench for the *E-commerce Operations Agent*. Ask 
 Commerce Lens helps marketplace operations teams monitor sales across sellers and assess whether late deliveries are associated with low customer ratings. Operators submit questions in natural language or select a predefined analysis and receive tables, charts and traceable evidence from historical Olist data.
 
 - **In scope** — Sales totals, trends and rankings, late-versus-on-time review comparisons, and an evidence trail for completed runs.
-- **Out of scope** — Store actions, inventory management, traffic, refunds, costs, causal claims and multi-user hosting. Product sales outlook uses historical unit sales. The source data contains no inventory counts.
+- **Out of scope** — Store actions, inventory management, traffic, refunds, costs, causal claims and multi-user hosting. The **Restock watchlist** skill uses historical unit sales. The source data contains no inventory counts.
 
 | Team member | Role |
 |---|---|
@@ -65,15 +65,15 @@ Open **Ask the agent → Questions & skills**. Choose a procedure, read its scop
 
 | Skill | Decision or output |
 |---|---|
-| Sales and growth | Compare revenue, buyers, purchase frequency, basket value and category contributions. |
-| Customer retention and value | Compare 90-day repeat purchase and spend across first-purchase categories. |
-| Products and categories | Identify unit gains and losses, then check how many sellers serve each category. |
-| Price and volume | Compare realized price and unit changes for the same SKU across adjacent months. |
-| Seller performance and growth | Find sellers with sustained revenue growth and inspect their market share. |
-| Delivery performance | Identify state lanes and single-seller order groups with frequent late deliveries. |
-| Reviews and aftercare | Find products with a high volume of low ratings, recurring feedback themes and Portuguese sentiment cues. |
-| Merchant scorecard | Inspect and export every eligible seller's rank, adjusted score and underlying counts. |
-| Product sales outlook | Compare SKU unit trajectories and select a next-month inventory or assortment check. |
+| Sales growth drivers | Compare revenue, buyers, purchase frequency, basket value and category contributions. |
+| 90-day buyer repurchase | Compare 90-day repeat purchase and spend across first-purchase categories. |
+| Category sales movers | Identify unit gains and losses, then check how many sellers serve each category. |
+| Price vs. sales volume | Compare realized price and unit changes for the same SKU across adjacent months. |
+| High-growth sellers | Find sellers with sustained revenue growth and inspect their market share. |
+| Late delivery hotspots | Identify state lanes and single-seller order groups with frequent late deliveries. |
+| Negative review diagnosis | Find products with a high volume of low ratings, recurring feedback themes and Portuguese sentiment cues. |
+| Seller service scorecard | Inspect and export every eligible seller's rank, adjusted score and underlying counts. |
+| Restock watchlist | Compare SKU unit trajectories and select a next-month inventory or assortment check. |
 
 The two former sidebar pages now live under **Ask the agent**. **Delivery comparison** retains both lateness definitions, confidence intervals and exclusions. **Data reference** covers tables, metric definitions and import quality. Overview links and existing bookmarks open these tools directly.
 

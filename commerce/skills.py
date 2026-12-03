@@ -9,7 +9,7 @@ from .plans import iso_day
 
 
 FULFILLMENT = {
-    "title": "Delivery performance",
+    "title": "Late delivery hotspots",
     "description": "Locate seller and state-to-state lanes with frequent late deliveries.",
     "scope": "Delivered, single-seller orders with both timestamps, grouped by seller and shipping lane. At least 20 orders per group. Returns and refunds are unavailable.",
     "question": "Which sellers and shipping lanes should we investigate for late delivery?",
@@ -39,15 +39,15 @@ def normalized(text):
 # Exact phrases keep unsupported qualifiers (for example state, seller or coupon)
 # from disappearing when routing an offline question to a fixed procedure.
 _ALIASES = {
-    "sales-growth": ("explain sales growth", "why did revenue change"),
-    "retention": ("analyze customer retention", "which customers buy again"),
-    "assortment": ("analyze product categories", "which categories are growing"),
-    "price-volume": ("compare prices and sales volume", "analyze price and volume"),
-    "seller-growth": ("which sellers are growing steadily", "analyze seller growth"),
-    "fulfillment": ("which shipping lanes are late", "analyze fulfillment"),
-    "reviews-aftercare": ("analyze review sentiment", "analyze product reviews"),
-    "merchant-score": ("rank merchants", "rank sellers", "show merchant rankings"),
-    "product-trend": ("analyze product sales trends", "which products should i reorder"),
+    "sales-growth": ("sales and growth", "explain sales growth", "why did revenue change"),
+    "retention": ("customer retention and value", "analyze customer retention", "which customers buy again"),
+    "assortment": ("products and categories", "analyze product categories", "which categories are growing"),
+    "price-volume": ("price and volume", "compare prices and sales volume", "analyze price and volume"),
+    "seller-growth": ("seller performance and growth", "which sellers are growing steadily", "analyze seller growth"),
+    "fulfillment": ("delivery performance", "which shipping lanes are late", "analyze fulfillment"),
+    "reviews-aftercare": ("reviews and aftercare", "analyze review sentiment", "analyze product reviews"),
+    "merchant-score": ("merchant scorecard", "rank merchants", "rank sellers", "show merchant rankings"),
+    "product-trend": ("product sales outlook", "analyze product sales trends", "which products should i reorder"),
 }
 
 

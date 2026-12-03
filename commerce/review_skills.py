@@ -6,14 +6,14 @@ from .plans import iso_day
 
 SPECS = {
     'reviews-aftercare': {
-        'title': 'Reviews and aftercare',
+        'title': 'Negative review diagnosis',
         'description': 'Find products with the most low ratings and see which issues customers mention.',
         'scope': 'Delivered, single-product orders with a valid rating. Portuguese text rules cover quality, delivery, listing accuracy and service.',
         'question': 'Which products receive the most low ratings, and what do their customers mention?',
         'steps': ['Select one valid review per attributable order.', 'Separate star ratings from written sentiment.', 'Prioritize products by low-rating workload and inspect recurring themes.'],
     },
     'merchant-score': {
-        'title': 'Merchant scorecard',
+        'title': 'Seller service scorecard',
         'description': 'Rank sellers by customer ratings and on-time delivery, with the sample behind each score.',
         'scope': 'Delivered, single-seller orders. Sellers need at least 20 ratings and 20 timed deliveries. Comment sentiment is reported separately.',
         'question': 'How do merchants rank on customer ratings and on-time delivery?',

@@ -107,7 +107,7 @@ with sync_playwright() as playwright:
                 page.get_by_role("button", name="Export result").click()
             assert json.loads(Path(exported.value.path()).read_text()) == answer
         if skill["id"] == "product-trend" and answer["table"]:
-            outlook = page.get_by_role("region", name="Product sales outlook", exact=True)
+            outlook = page.get_by_role("region", name="Restock watchlist", exact=True)
             if len(answer["table"]) > 1:
                 outlook.get_by_label("Product", exact=True).select_option("1")
             outlook.get_by_role("img", name="Units trend.", exact=False).focus()

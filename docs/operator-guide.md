@@ -29,7 +29,7 @@ Open **Ask the agent → Questions & skills**. On desktop select a skill by name
 
 For a keyboard-only demo, type **Rank merchants** or **Analyze product sales trends** into the question field. The scorecard presents all eligible sellers with pagination, score components and full JSON export. The product outlook presents an individual SKU's three monthly observations and its conditional next action. [Merchant scoring](merchant-scoring.md) · [Sales, retention and outlook methods](operations-methods.md)
 
-**Delivery comparison** retains the original statistical investigation, including timestamp and calendar-day sensitivity. A lane's late-order percentage in the **Delivery performance** skill measures a different outcome from the comparison's negative-review percentage. **Data reference** contains snapshot source, table definitions, metric catalog and import-quality checks. The overview links open each tool in context.
+**Delivery comparison** retains the original statistical investigation, including timestamp and calendar-day sensitivity. A lane's late-order percentage in the **Late delivery hotspots** skill measures a different outcome from the comparison's negative-review percentage. **Data reference** contains snapshot source, table definitions, metric catalog and import-quality checks. The overview links open each tool in context.
 
 ## Interpret the metrics
 

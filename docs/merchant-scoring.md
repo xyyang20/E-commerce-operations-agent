@@ -1,6 +1,6 @@
 # Merchant scoring and product feedback
 
-Use **Ask the agent → Merchant scorecard** to compare sellers. Use **Reviews and aftercare** to find products generating the largest low-rating workload. Both skills run locally against the active snapshot. Each answer includes the executed SQL, purchase-date filters and sample counts.
+Use **Ask the agent → Seller service scorecard** to compare sellers. Use **Negative review diagnosis** to find products generating the largest low-rating workload. Both skills run locally against the active snapshot. Each answer includes the executed SQL, purchase-date filters and sample counts.
 
 ## Which orders count?
 
