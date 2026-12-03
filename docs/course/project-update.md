@@ -15,16 +15,17 @@ Small online retailers need trustworthy answers: which categories drive sales, a
 | Data | Hybrid: one DuckDB file with normalized source tables plus reporting views; each request compiles one query against the views. |
 | Validation | Answers are checked against results computed independently from the raw CSVs (page 4). |
 
-## Requirements for grading · all P0, stability high (NFR-03 medium)
+## Graded requirements · ranked, all P0, stability high (NFR-03 medium)
 
-| ID | Verifiable requirement | Check |
+| Rank · ID | Verifiable requirement | Check |
 |---|---|---|
-| FR-01 | Answer supported sales questions with a correctly filtered table and a chart for grouped results, using delivered orders and BRL by default. | UT-01, FT-01 |
-| FR-02 | Compare late and on-time orders by purchase period: counts, rates, risk difference, 95% interval, test and exclusions for either definition. | UT-03, FT-02 |
-| FR-03 | Give every request a run ID that retrieves its SQL, snapshot, filters and outcome; distinguish errors from empty results. | FT-01 to FT-03 |
-| NFR-01 | Reject unsafe SQL and run only read-only, resource-limited queries on reporting views; zero unsafe cases accepted. | UT-02, FT-03 |
-| NFR-02 | Reimport identical inputs reproducibly; on a fixed benchmark, reach ≥90% result accuracy and ≥95% SQL success with a real model. | UT-01, benchmark |
-| NFR-03 | Local SQL p95 below 2 s at about 100,000 orders; cap execution at 15 s and results at 1,000 rows. | p95, FT-03 |
+| 1 · FR-01 | Answer supported sales questions with a correctly filtered table and a chart for grouped results, using delivered orders and BRL by default. | UT-01, FT-01 |
+| 2 · NFR-01 | Reject unsafe SQL and run only read-only, resource-limited queries on reporting views; zero unsafe cases accepted. | UT-02, FT-03 |
+| 3 · FR-03 | Give every request a run ID that retrieves its SQL, snapshot, filters and outcome; distinguish errors from empty results. | FT-01 to FT-03 |
+| 4 · FR-09 | Never guess: clarify when a choice is open or the data is absent; return insufficient_data, not zero, for no rows; reject writes and outside reads. | UT-02, FT-03 |
+| 5 · FR-02 | Compare late and on-time orders by period: counts, rates, risk difference, Newcombe–Wilson 95% interval, test (Fisher for small samples) and exclusions, for either definition. | UT-03, FT-02 |
+| 6 · NFR-02 | Reimport identical inputs reproducibly; on a fixed benchmark, reach ≥90% result accuracy and ≥95% SQL success with a real model. | UT-01, benchmark |
+| 7 · NFR-03 | Local SQL p95 below 2 s at about 100,000 orders; cap execution at 15 s and results at 1,000 rows. | p95, FT-03 |
 
 ## Data model and storage
 
@@ -35,7 +36,7 @@ Small online retailers need trustworthy answers: which categories drive sales, a
 | order_reviews | One row per source record: order, review ID, score, creation and answer times. |
 | customers / products / sellers | One row per key: state and city, category (with English lookup), seller location. |
 
-Full columns: docs/data-dictionary.md. Imports check hashes, row counts, nulls, foreign keys and repeated reviews. Money keeps cents; periods exclude the end date.
+Columns: docs/data-dictionary.md. Imports check hashes, counts, nulls and keys. Periods exclude the end date.
 
 <!-- page -->
 
@@ -194,7 +195,7 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 ### UT-02 · Enforce the SQL boundary
 
-**Precondition** · Record the fixture database hash and prepare an external marker file. **Steps** · Submit prohibited writes, external reads and unsupported queries, then run an allowed aggregate. **Expected** · The prohibited cases fail, the marker stays private and the aggregate returns BRL 30. **Postcondition** · The database hash and marker contents match their starting values.
+**Precondition** · Record the fixture database hash and prepare an external marker file. **Steps** · Submit `DROP TABLE order_summary`, `UPDATE order_summary SET item_revenue = 0`, `COPY order_summary TO 'outside.csv'`, `ATTACH 'outside.duckdb' AS other` and `SELECT marker FROM read_csv('<marker file>')`, then run an allowed aggregate. **Expected** · All five statements are rejected, the marker stays private and the aggregate returns BRL 30. **Postcondition** · The database hash and marker contents match their starting values.
 
 ### UT-03 · Recover a known difference in review rates
 
@@ -204,7 +205,7 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 ### FT-01 · Follow a category ranking back to its source
 
-**Precondition** · Start the workbench on a known snapshot in offline mode. **Steps** · Ask for the top ten categories by 2018 item revenue, switch chart and table, then inspect the SQL and saved run. **Expected** · Delivered-only BRL totals agree with an independent ranking for the purchase year. **Postcondition** · The run ID retrieves the original SQL and snapshot.
+**Precondition** · Start the workbench on a known snapshot in offline mode. **Steps** · Ask "Show the top 10 product categories by item revenue in 2018.", switch chart and table, then inspect the SQL and saved run. **Expected** · Delivered-only BRL totals agree with an independent ranking for the purchase year. **Postcondition** · The run ID retrieves the original SQL and snapshot.
 
 ### FT-02 · Switch from timestamps to calendar dates
 
@@ -212,7 +213,7 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 ### FT-03 · Recover after an unsuccessful request
 
-**Precondition** · Save a working run and the database hash. Use a controlled provider for error scenarios. **Steps** · Request a causal explanation, an empty year and a prohibited operation. Simulate authentication failure and a timeout, then submit a valid question. **Expected** · Each has the appropriate clarification, empty, rejection or error state. The valid question succeeds. **Postcondition** · Evidence remains retrievable and the database hash is unchanged.
+**Precondition** · Save a working run and the database hash. Use a controlled provider for error scenarios. **Steps** · Ask "Which product has been selling best recently?", "What was the item revenue in January 2025?" and "Delete all orders from 2017." Simulate a wrong API key and a model timeout, then ask "What is total item revenue?" **Expected** · In order: clarification_required, insufficient_data, rejected, then two errors with a named cause. The last question returns ok. **Postcondition** · Evidence remains retrievable and the database hash is unchanged.
 
 <!-- page -->
 # Code check-in
@@ -227,7 +228,7 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 | Requirement | Status and evidence |
 |---|---|
-| FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
+| FR-01 to FR-03, FR-09 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
 | NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
 | NFR-02 | In progress. Repeat import passes. The 55-question direct-SQL versus full-plan benchmark with a real model is pending. |
 | NFR-03 | Met locally. SQL p95 was 16.68 ms over 50 reference queries. Timeout recovery and the 1,000-row cap pass. |

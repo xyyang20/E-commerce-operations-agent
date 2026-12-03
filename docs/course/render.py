@@ -47,7 +47,7 @@ a {color:#126567; text-decoration:underline; }
 .p1 table:nth-of-type(2) td:first-child, .p4 td:first-child {white-space:nowrap;}
 .p1 table:nth-of-type(2) td:last-child {width:106px;font-size:12px;}
 .p1 table:first-of-type td:first-child {width:78px;font-weight:bold;color:#1c474e;}
-.p1 td,.p1 th {padding-top:4px;padding-bottom:4px;}
+.p1 td,.p1 th {padding-top:3px;padding-bottom:3px;}
 .p1 h2{margin-top:10px; font-size:18.5px;}
 .p1 h1 {font-size:33px; margin-bottom:10px;}
 .p1 p, .p1 td {font-size:12.6px; line-height:1.34;}
