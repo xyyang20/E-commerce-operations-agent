@@ -34,7 +34,7 @@ export function ProductOutlook({ rows }: { rows: Row[] }) {
   const [index, setIndex] = useState(0)
   const product = rows[index]
   const monthly = ['first', 'middle', 'latest'].map(key => ({ month: product[key + '_month'], units: product[key + '_units'] }))
-  return <section className="product-outlook" aria-label="Product sales outlook">
+  return <section className="product-outlook" aria-label="Restock watchlist">
     <h3>Inspect a product</h3>
     <div className="product-selector"><label htmlFor="outlook-product">Product</label><select id="outlook-product" value={index} onChange={e => setIndex(Number(e.target.value))}>
       {rows.map((r, i) => <option key={String(r.product_id)} value={i}>{String(r.category).replaceAll('_', ' ')} · {String(r.product_id)}</option>)}

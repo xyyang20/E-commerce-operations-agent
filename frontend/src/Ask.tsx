@@ -12,7 +12,7 @@ const examples = [
   'Show the top 10 product categories by item revenue in 2018.',
 ]
 // The delivery comparison is a statistical tool, listed with the skills so it has one entry point.
-const DELIVERY = { id: 'delivery', title: 'Delivery vs. reviews' }
+const DELIVERY = { id: 'delivery', title: 'Late delivery & bad reviews' }
 // Answers follow the language of the question itself.
 export const questionLanguage = (text: string) => /[㐀-鿿]/.test(text) ? 'zh' : 'en'
 

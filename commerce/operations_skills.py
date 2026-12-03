@@ -9,37 +9,37 @@ def _spec(title, description, scope, question, *steps):
 
 SPECS = {
     'sales-growth': _spec(
-        'Sales and growth', 'Break down the latest revenue change into buyers, buying frequency, basket value and category movements.',
+        'Sales growth drivers', 'Break down the latest revenue change into buyers, buying frequency, basket value and category movements.',
         'Two consecutive covered months of delivered purchases. Amounts exclude freight.',
         'What drove the change in platform sales?',
         'Choose the latest pair of covered months.', 'Compare orders, buyers, orders per buyer and average order value.',
         'Identify the largest category contributions to the revenue change.'),
     'retention': _spec(
-        'Customer retention and value', 'Compare repeat purchasing and 90-day spend by the category of a buyer’s first observed order.',
+        '90-day buyer repurchase', 'Compare repeat purchasing and 90-day spend by the category of a buyer’s first observed order.',
         'Identified buyers with 90 full days of follow-up. Inactivity is a historical signal for win-back tests.',
         'Which first-purchase categories lead to repeat purchases within 90 days?',
         'Find each buyer’s first delivered order across the snapshot.', 'Assign its leading category and require 90 days of follow-up.',
         'Count repeat buyers, buyers without a repeat and revenue per buyer.'),
     'assortment': _spec(
-        'Products and categories', 'Find the categories with the largest changes in units sold and check how many sellers serve them.',
+        'Category sales movers', 'Find the categories with the largest changes in units sold and check how many sellers serve them.',
         'Two consecutive covered months. Delivered units and active sellers are observable. Stock and page views are unavailable.',
         'Which categories gained or lost the most units?',
         'Count delivered item lines by category and month.', 'Keep categories entering or leaving the observed assortment.',
         'Rank by absolute unit change and inspect active sellers and products.'),
     'price-volume': _spec(
-        'Price and volume', 'Compare unit sales when the same product sold at a higher, lower or unchanged average price.',
+        'Price vs. sales volume', 'Compare unit sales when the same product sold at a higher, lower or unchanged average price.',
         'Adjacent covered months with at least three priced units per SKU in both months. Pricing decisions require a controlled test.',
         'How did unit sales change when the same product sold at a different price?',
         'Measure monthly units and realized unit price per SKU.', 'Match the same SKU across consecutive months.',
         'Compare median unit changes for price increases, decreases and unchanged prices.'),
     'seller-growth': _spec(
-        'Seller performance and growth', 'Find sellers with sustained item-revenue growth and measure their share of marketplace sales.',
+        'High-growth sellers', 'Find sellers with sustained item-revenue growth and measure their share of marketplace sales.',
         'Three consecutive covered months, with at least five distinct delivered orders per seller each month. Sales measure observed market share.',
         'Which sellers grew consistently across three months?',
         'Compare seller revenue in three covered months.', 'Count positive monthly changes and check minimum order volume.',
         'Rank by continuity and the weaker monthly growth rate, then inspect revenue share.'),
     'product-trend': _spec(
-        'Product sales outlook', 'Track three monthly unit counts for each SKU and select a next-month stock or assortment check.',
+        'Restock watchlist', 'Track three monthly unit counts for each SKU and select a next-month stock or assortment check.',
         'Three consecutive covered months and at least ten delivered units per SKU across them. Planning quantities describe historical sales.',
         'Which products should I review for reordering next month?',
         'Build a three-month unit history per SKU, including zero-sales months.', 'Classify consecutive gains, declines or a mixed pattern.',
