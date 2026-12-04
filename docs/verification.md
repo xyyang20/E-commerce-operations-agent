@@ -59,6 +59,21 @@ The benchmark has ten questions each on filters, multi-table semantics, aggregat
 
 The original offline parser passed **11 of 55** questions overall and **9 of 50** answerable questions. The remaining questions often reached clarification. The numbers describe the offline parser and the recorded question set. Real-model results are in the next section.
 
+## Where each selected test runs
+
+The spec selects three unit tests and three functional tests. The unit tests are single pytest functions. The functional tests are flows through the workbench, so each has an automated API-level check that runs in CI and a browser or real-data run that is done by hand.
+
+| Spec test | Automated check (runs in CI) | Also exercised by |
+|---|---|---|
+| UT-01 Totals across items and payments | `tests/test_warehouse.py::test_amounts_idempotence_atomic_error` | 15 Olist reconciliation cases |
+| UT-02 SQL boundary | `tests/test_query_guard.py::test_ut02_allowed_query_and_rejection_preserve_database` | |
+| UT-03 Known difference in negative-review rates | `tests/test_warehouse.py::test_review_selection_statistics_and_sensitivity`, `test_sparse_and_constant_tables` | Olist contingency table |
+| FT-01 Category ranking traced to its source | `tests/test_agent.py::test_demo_sales_period_and_unknown` (the top-10 question, table, chart, filters, SQL re-executed); `tests/test_workbench.py::test_answer_matches_dashboard_and_persisted_evidence` (answer, SQL, snapshot, run retrieval) | `scripts/browser_smoke.py` asks the top-10 question, switches to the table, copies SQL and exports; Olist cases check the ranking |
+| FT-02 Both lateness definitions | `tests/test_workbench.py::test_research_endpoint_with_filters_and_sample_accounting`; day and timestamp grains in `test_review_selection_statistics_and_sensitivity` | `scripts/browser_smoke.py` runs the investigation |
+| FT-03 Recovery after an unsuccessful request | `tests/test_agent.py`: `test_demo_sales_period_and_unknown`, `test_model_rejection_errors_and_repair_budget`, `test_provider_timeout_classification`, `test_causal_question_is_not_answered_by_a_descriptive_skill`, `test_model_ambiguity_and_outside_snapshot_have_distinct_reasons`; `tests/test_query_guard.py::test_worker_timeout_recovery_and_truncation` | 5 unanswerable benchmark questions on a real model |
+
+CI runs on the synthetic fixture. The browser script, the Olist cases and the real-model benchmark need a running workbench, the dataset or a provider, and are run locally.
+
 ## Real-model benchmark · December 3, 2026
 
 `python -m commerce.cli evaluate --mode model` ran all 55 questions twice against Olist v2 (snapshot `a0fc02b4ba5e`) with `deepseek-flash` through the production adapter: once asking the model for SQL (direct) and once asking for a typed plan (full). Both paths share the same read-only worker and limits. [Report](../evaluation/reports/model-benchmark/report.json) · [Per-question results](../evaluation/reports/model-benchmark/results.csv)
