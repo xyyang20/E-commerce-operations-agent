@@ -1,31 +1,39 @@
 # E-commerce Operations Agent
 
-**DSC 200 · Data Science Programming · Fall 2026**
-Commerce Lens is the local workbench for the *E-commerce Operations Agent*. Ask about Brazilian marketplace orders, run nine repeatable operations analyses, or inspect the data and SQL behind an answer.
+**DSC 200 · Data Science Programming · Fall 2026** · Xiaoying Yang, Kaiqiao Hu, Yue Gao, Yiru Chen
 
-**The default is offline demo mode.** With the course dataset imported, all nine analysis skills run on real Olist records with no API key. A configured compatible model plans both free-form questions and skills selected in the workbench. The workbench identifies whether a particular run used a local skill or a provider.
+Commerce Lens is a local workbench for marketplace operations teams. Ask a sales or delivery question about the Olist marketplace in English or Chinese, or run a fixed analysis, and get a table, a chart and the SQL behind the answer.
 
-[Download the current complete project ZIP](https://github.com/xyyang20/E-commerce-operations-agent/archive/refs/heads/main.zip) · [Four-page course project update (PDF)](docs/course/project-update-spec.pdf) · [Original v1.0 walkthrough (MP4)](https://raw.githubusercontent.com/xyyang20/E-commerce-operations-agent/main/docs/media/K03-workbench.mp4)
+A language model turns the question into a typed plan. Our code compiles the plan into SQL and runs it in a read-only worker on the local database. The model is sent the question and the schema, not the data.
 
-![The English question workspace showing the skill directory and merchant scorecard scope](docs/images/analysis-skills.png)
+![The question workspace with the skill directory](docs/images/analysis-skills.png)
 
-## Course scope and team roles
+**Milestone 3:** [Final report](docs/course/final-report.pdf) · [Changes to the spec since M2](docs/spec-changes.md) · [Agent-use log](docs/course/agent-use-log.pdf) · [Verification record](docs/verification.md)
 
-Commerce Lens helps marketplace operations teams monitor sales across sellers and assess whether late deliveries are associated with low customer ratings. Operators submit questions in natural language or select a predefined analysis and receive tables, charts and traceable evidence from historical Olist data.
+## Contents
 
-- **In scope** — Sales totals, trends and rankings, late-versus-on-time review comparisons, and an evidence trail for completed runs.
-- **Out of scope** — Store actions, inventory management, traffic, refunds, costs, causal claims and multi-user hosting. The **Restock watchlist** skill uses historical unit sales. The source data contains no inventory counts.
+1. [Scope](#scope)
+2. [Install and run](#install-and-run)
+3. [Use the workbench](#use-the-workbench)
+4. [Connect a language model](#connect-a-language-model-optional)
+5. [Tests and checks](#tests-and-checks)
+6. [Results](#results)
+7. [Repository layout](#repository-layout)
+8. [Team and reflection](#team-and-reflection)
+9. [Course materials](#course-materials)
 
-| Team member | Role |
-|---|---|
-| Xiaoying Yang | Load, clean and preprocess the data and prepare datasets for the agent. |
-| Kaiqiao Hu and Yue Gao | Build the agent, implement its tools and logic, and develop the user interface. |
-| Yiru Chen | Test the agent, check result accuracy, work with the team on fixes, and prepare the final submission. |
+## Scope
 
+- **In scope.** Sales totals, trends and rankings; the comparison of negative reviews between late and on-time orders; a saved record of the query behind every answer.
+- **Out of scope.** Store actions, inventory management, traffic, refunds, costs, causal claims and multi-user hosting. The source data has no inventory counts, so the **Restock watchlist** skill works from historical unit sales.
 
-## Run the course dataset locally
+**Data.** The [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), version 2: 99,441 orders from 3,095 sellers, purchased from September 4, 2016 through October 17, 2018 (both end years are partial). Orders, items, payments, customers, products, sellers and reviews are kept as separate tables. The category translation file supplies English labels. The geolocation file is only audited for row count and fingerprint. [Data dictionary](docs/data-dictionary.md)
 
-Install Docker with Docker Compose. From the repository root, run:
+## Install and run
+
+The workbench runs without an API key. Fixed analyses and the example questions work offline; a configured model is needed only for free-form questions.
+
+### Docker
 
 ```sh
 docker compose build
@@ -33,9 +41,9 @@ docker compose run --rm workbench python -m commerce.cli olist
 docker compose up -d --wait
 ```
 
-Open [the workbench](http://127.0.0.1:8731). The import downloads **version 2** of `olistbr/brazilian-ecommerce` through KaggleHub, builds a local DuckDB database and installs it into the shared Compose volume. The first import requires internet access. Subsequent starts only need `docker compose up -d --wait`. The overview identifies the dataset currently loaded. Use `docker compose down` to stop.
+Open http://127.0.0.1:8731. Stop with `docker compose down`.
 
-For a native installation on macOS or Linux, use Python 3.11 and Node.js 22:
+### Native (macOS or Linux, Python 3.11 and Node.js 22)
 
 ```sh
 python3.11 -m venv .venv
@@ -44,44 +52,50 @@ python3.11 -m venv .venv
 ./scripts/start.sh
 ```
 
-The native script builds the frontend and serves it on port 8731. Set `PORT` to choose another port and `LENS_HOME` to choose the local database directory (default `runtime/`). Native and container installations use separate storage. If you already have the official CSVs, use `.venv/bin/python -m commerce.cli import /path/to/unzipped-olist`. To try the UI without the Kaggle download, starting an empty installation without the import creates a small synthetic fixture. All course figures below use Olist v2.
+The script builds the frontend and serves the workbench on port 8731.
 
-## Data scope and worked examples
+### Notes
 
-The **Brazilian E-Commerce Public Dataset by Olist** contains anonymized marketplace orders. Version 2 has **99,441 orders**, purchased from **September 4, 2016 through October 17, 2018**. These are partial calendar years. We retain orders, items, payments, customers, products, sellers and reviews as separate relations. The category translation CSV supplies English labels. The ninth CSV, geolocation, is audited for its row count and fingerprint. The analysis skills use order records, item lines and state codes. [Official dataset and data license](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · [Data dictionary](docs/data-dictionary.md)
+- `commerce.cli olist` downloads Olist v2 through KaggleHub and builds a local DuckDB database. Only the first import needs internet access.
+- If you already have the CSVs: `.venv/bin/python -m commerce.cli import /path/to/unzipped-olist`.
+- Without any import, the workbench starts on a small synthetic dataset so the UI can be tried. All figures in this README use Olist v2.
+- `PORT` changes the port. `LENS_HOME` changes the database directory (default `runtime/`). Docker and native installations keep separate storage.
+- Dependencies are pinned in `requirements.lock` and `frontend/package-lock.json`.
 
-| Task | How to reproduce it in the English UI | Olist v2 result or interpretation |
+## Use the workbench
+
+### Ask a question
+
+| Task | What to do | Result on Olist v2 |
 |---|---|---|
-| Reconcile sales | Ask **What is total item revenue?** Open the query evidence. | **BRL 13,221,498.11** across 96,478 delivered orders. The figure sums item prices and excludes freight. Item and payment totals are aggregated separately. |
-| Compare products over time | Ask **Show the top 10 product categories by item revenue in 2018.** Switch from chart to table. | Ranks categories by delivered item revenue within the recorded portion of 2018. Date filters use purchase time, with an exclusive end date. |
-| Investigate negative reviews | Open **Ask the agent → Delivery comparison** and run the timestamp comparison. Repeat with the calendar-day definition. | Among 95,824 eligible reviewed orders, 4,142 of 7,661 late orders and 8,130 of 88,163 on-time orders scored 1–2. The difference was **44.84 percentage points**. The comparison establishes an association. |
+| Reconcile sales | Ask **What is total item revenue?** and open the query evidence. | **BRL 13,221,498.11** across 96,478 delivered orders. Item prices only, freight excluded. |
+| Compare categories | Ask **Show the top 10 product categories by item revenue in 2018.** Switch between chart and table. | Categories ranked by delivered item revenue. Dates filter on purchase time and the end date is exclusive. |
+| Compare late and on-time orders | Open **Ask the agent → Delivery comparison** and run it with the timestamp definition, then the calendar-day definition. | 4,142 of 7,661 late orders and 8,130 of 88,163 on-time orders scored 1–2 stars, a difference of **44.84 percentage points**. This is an association, not a cause. |
 
-The primary review analysis selects one eligible review per delivered order and requires valid scores plus actual and estimated delivery times. Group denominators, the 95% confidence interval and exclusions are available in the investigation. The dataset does not establish why an individual customer gave a low score. Live storefront actions, causal estimates and automated interventions are outside this course project.
+When a question leaves a choice open or the data cannot answer it, the agent asks for clarification. When a valid question matches no rows it reports insufficient data, not zero. Requests that would change data are rejected.
 
+### Run an analysis skill
 
-## Run an analysis skill
+Open **Ask the agent → Questions & skills**, choose a skill, read its scope and select **Run skill**. **Purchase dates** changes the window. Each result shows its SQL, assumptions and snapshot, and can be exported or reopened from **Run history**.
 
-Open **Ask the agent → Questions & skills**. Choose a procedure, read its scope, and select **Run skill**. Use **Purchase dates** to change the observation window. The result includes its SQL, assumptions and snapshot. Use **Export result** for the full data, or **Run history** to revisit the decision.
-
-| Skill | Decision or output |
+| Skill | What it answers |
 |---|---|
-| Sales growth drivers | Compare revenue, buyers, purchase frequency, basket value and category contributions. |
-| 90-day buyer repurchase | Compare 90-day repeat purchase and spend across first-purchase categories. |
-| Category sales movers | Identify unit gains and losses, then check how many sellers serve each category. |
-| Price vs. sales volume | Compare realized price and unit changes for the same SKU across adjacent months. |
-| High-growth sellers | Find sellers with sustained revenue growth and inspect their market share. |
-| Late delivery hotspots | Identify state lanes and single-seller order groups with frequent late deliveries. |
-| Negative review diagnosis | Find products with a high volume of low ratings, recurring feedback themes and Portuguese sentiment cues. |
-| Seller service scorecard | Inspect and export every eligible seller's rank, adjusted score and underlying counts. |
-| Restock watchlist | Compare SKU unit trajectories and select a next-month inventory or assortment check. |
+| Sales growth drivers | How revenue, buyers, purchase frequency, basket value and categories contributed to a change. |
+| 90-day buyer repurchase | Repeat purchase and spend within 90 days, by first-purchase category. |
+| Category sales movers | Which categories gained or lost units, and how many sellers serve each. |
+| Price vs. sales volume | How price and units changed for the same SKU across adjacent months. |
+| High-growth sellers | Sellers with sustained revenue growth and their market share. |
+| Late delivery hotspots | State lanes and single-seller order groups with frequent late deliveries. |
+| Negative review diagnosis | Products with many low ratings, recurring themes and Portuguese sentiment cues. |
+| Seller service scorecard | Every eligible seller's rank, adjusted score and underlying counts. |
+| Restock watchlist | SKU unit trajectories to check before next month. |
+| Late delivery & bad reviews | The delivery comparison above, with both lateness definitions, intervals and exclusions. |
 
-The two former sidebar pages now live under **Ask the agent**. **Delivery comparison** retains both lateness definitions, confidence intervals and exclusions. **Data reference** covers tables, metric definitions and import quality. Overview links and existing bookmarks open these tools directly.
+Methods: [Seller scoring and sentiment rules](docs/merchant-scoring.md) · [Sales and planning methods](docs/operations-methods.md) · [Results for the nine backend skills](evaluation/skill_checks/REPORT.md) · [Operator guide](docs/operator-guide.md)
 
-The full Olist v2 scorecard ranks **784 sellers**. The product review analysis covers **92,673** attributable rated orders. A historical SKU example sold **2 → 8 → 21 units** in May–July 2018, supporting a small August reorder test after a stock check. [Merchant scoring and Portuguese sentiment rules](docs/merchant-scoring.md) · [Sales and planning methods](docs/operations-methods.md) · [Results for all nine skills](evaluation/skill_checks/REPORT.md)
+## Connect a language model (optional)
 
-## Configure a language model
-
-The agent accepts an OpenAI-compatible Chat Completions endpoint. In the **project root**, next to `compose.yaml`, copy `.env.example` to `.env` on first setup and edit the local file.
+The agent accepts any OpenAI-compatible Chat Completions endpoint. Copy `.env.example` to `.env` in the project root and fill in:
 
 ```dotenv
 LLM_BASE_URL=https://api.example.com/v1
@@ -89,43 +103,31 @@ LLM_MODEL=your-provider-model-id
 LLM_API_KEY=your-local-key
 ```
 
-Use the provider's **base URL**, including any required version prefix. The adapter appends `/chat/completions`. Set the exact **model ID** supported by the provider. The **API key** can be empty for a local endpoint that accepts unauthenticated requests. When using Docker, the endpoint must be reachable from the container. Keep credentials out of Git.
+- `LLM_BASE_URL` is the provider's base URL including any version prefix. The adapter appends `/chat/completions`.
+- `LLM_API_KEY` may be empty for a local endpoint. With Docker, the endpoint must be reachable from the container.
+- `.env` is ignored by Git. Keep credentials out of the repository.
 
-Recreate the container with `docker compose up -d --force-recreate --wait`, or restart `./scripts/start.sh` for a native installation. Open the mode control in the upper right to check the configured model ID. Submit a sales question and inspect its evidence to verify a real call. For free-form questions the model receives the question, supported actions and purchase-date controls. When you click **Run skill**, the model receives that procedure's ID, scope and steps. It returns a JSON plan. The agent validates the plan and runs the read-only SQL on the local snapshot. Raw comments and result tables stay local. A selected skill cannot be substituted or narrowed to invented dates. A provider error is shown in the workbench.
+Restart with `docker compose up -d --force-recreate --wait` or `./scripts/start.sh`. The mode control in the upper right shows the configured model. The evidence panel of each answer shows whether a model call was made.
 
-To test your configured model against Olist, run the following with the workbench running. The suite submits test questions and saves their results in workbench history. Use a separate test workspace if you want to keep them apart from your own questions.
+What the model receives: for a free-form question, the question, the supported actions and the date controls; for **Run skill**, that skill's ID, scope and steps. It returns a JSON plan, which the agent validates before running anything. Review comments and result tables stay on the local machine.
 
-```sh
-.venv/bin/python -m evaluation.skill_checks.model_routing --app-url http://127.0.0.1:8731 --out runtime/my-model-results.json
-```
+## Tests and checks
 
-[Live model test cases and findings](evaluation/skill_checks/MODEL-REPORT.md)
+Run from the project root with the native environment installed.
 
-## Reproduce the checks
+| Command | What it checks | Runs in CI |
+|---|---|---|
+| `.venv/bin/python -m pytest -q tests` | 84 tests: import and data checks, metric totals, statistics, query restrictions, model adapter, HTTP API | Yes |
+| `cd frontend && npm ci && npm run build && npm test` | Frontend build and 11 tests | Yes |
+| `.venv/bin/python -m commerce.cli evaluate --mode reference` | The 50 reference queries of the benchmark execute | Yes |
+| `.venv/bin/python -m pytest -q evaluation/kaggle_olist/cases.py --olist-version 2` | 15 cases recomputed from the raw Olist CSVs against the running API | No, needs the dataset |
+| `.venv/bin/python -m commerce.cli evaluate --mode model` | 55-question benchmark, direct SQL against typed plan | No, needs a model |
+| `.venv/bin/python scripts/scaling_benchmark.py <olist-csv-dir>` | Import and query times at 1× to 10× the orders | No, needs the dataset |
+| `.venv/bin/python -m evaluation.skill_checks.model_routing --app-url http://127.0.0.1:8731 --out runtime/my-model-results.json` | Skill routing with your configured model, against a running workbench | No, needs a model |
 
-From the project root with the native environment installed:
+CI ([workflow](.github/workflows/ci.yml)) also builds the container and queries it. The import checks the input data before it replaces the current snapshot: column types, missing and duplicate keys, review scores outside 1–5 and orphan foreign keys.
 
-```sh
-.venv/bin/python -m pytest -q tests
-.venv/bin/python -m pytest -q evaluation/kaggle_olist/cases.py --olist-version 2
-.venv/bin/python -m commerce.cli evaluate --mode reference
-.venv/bin/python -m commerce.cli evaluate --mode demo --output runtime/demo-report
-.venv/bin/python -m commerce.cli evaluate --mode model          # needs a configured model
-.venv/bin/python scripts/scaling_benchmark.py <olist-csv-dir>   # 1x to 10x order volume
-```
-
-The application suite checks imports, statistics, query restrictions, model-adapter contracts and HTTP behavior. The 15 Kaggle acceptance cases run a real local API against a fresh snapshot and compare it to calculations from the original CSVs. The separate 55-question real-model benchmark compares direct SQL with structured plans. Run `python -m commerce.cli evaluate --mode model` with a configured provider. The December 3 run is in the [verification record](docs/verification.md). [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md) · [Runnable test package](evaluation/kaggle_olist/olist-kaggle-acceptance.zip)
-
-
-## Code check-in
-
-### Validation results
-
-**Independent ground truth.** Of 99,441 orders, 96,478 were delivered with BRL 13,221,498.11 in item revenue, matching an independent pass over the CSVs. Among 95,824 eligible reviewed orders, 4,142 of 7,661 late orders (54.07%) and 8,130 of 88,163 on-time orders (9.22%) scored 1–2 stars by timestamp; by calendar date the rates are 62.42% and 9.27%. The timestamp risk difference is 44.84 points (95% interval 43.71 to 45.97), an association rather than a causal effect.
-
-**57-question natural-language suite.** We asked 57 Chinese business questions with a live model and checked every table against our own SQL over the raw CSVs. The first browser round passed 11 of 57 against the full acceptance criteria. Testing and fixing exposed defects, including a January cohort that dropped January 31 and procedures that refused Chinese questions. In the API regression after the fixes, 56 of 57 results match the reference. The other case returned 15 of 16 sellers in that run and matched in two others, so its routing is not yet stable. [Per-case results](evaluation/reports/remediation-regression-results.md)
-
-### Progress against the requirements
+## Results
 
 | Requirement | Status and evidence |
 |---|---|
@@ -135,25 +137,45 @@ The application suite checks imports, statistics, query restrictions, model-adap
 | NFR-02 | Met. Repeat import passes. On the 55-question benchmark with a real model (deepseek-flash) the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL reached 41 of 50. |
 | NFR-03 | Met at Olist size and up to 5× the orders: SQL p95 was 16.68 ms over 50 reference queries and every measured step stays under 2 s. Not met at 7× and 10×, where the sales ranking exceeds the 128 MB worker limit. Timeout recovery and the 1,000-row cap pass. |
 
-**Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 84 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
+- **Selected tests.** UT-01 to UT-03 and FT-01 to FT-03 from the spec pass.
+- **Ground truth.** 96,478 of 99,441 orders were delivered, with BRL 13,221,498.11 in item revenue, matching an independent pass over the CSVs. Among 95,824 eligible reviewed orders, 54.07% of late and 9.22% of on-time orders scored 1–2 stars by timestamp (62.42% and 9.27% by calendar date). The risk difference is 44.84 points, 95% interval 43.71 to 45.97.
+- **57-question suite.** 57 Chinese business questions were asked with a live model and every table was checked against our own SQL over the raw CSVs. The first browser round passed 11 of 57. After fixes, 56 of 57 match in the API regression; the remaining case returned 15 of 16 sellers in that run and matched in two others. [Per-case results](evaluation/reports/remediation-regression-results.md)
+- **Real-model benchmark and scaling.** [Verification record](docs/verification.md) · [Benchmark report](evaluation/reports/model-benchmark/report.json) · [Scaling results](evaluation/reports/scaling/results.json) · [Live model skill tests](evaluation/skill_checks/MODEL-REPORT.md) · [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md)
 
-## Code reflection
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `commerce/` | Backend: import and data checks (`data.py`), plan schema (`plans.py`), agent (`agent.py`), SQL guard and worker (`query_guard.py`, `query_worker.py`), statistics (`stats.py`), skills, API (`api.py`), CLI (`cli.py`) |
+| `frontend/` | React workbench |
+| `tests/` | Backend tests |
+| `evaluation/` | Benchmark questions, Olist acceptance cases, skill checks and saved reports |
+| `scripts/` | Launcher, browser smoke test, scaling benchmark |
+| `docs/` | Spec, PRD, architecture, verification record and course documents |
+
+## Team and reflection
+
+| Team member | Role |
+|---|---|
+| Xiaoying Yang | Load, clean and preprocess the data and prepare datasets for the agent. |
+| Kaiqiao Hu and Yue Gao | Build the agent, implement its tools and logic, and develop the user interface. |
+| Yiru Chen | Test the agent, check result accuracy, work with the team on fixes, and prepare the final submission. |
 
 At the beginning of the project, we were not fully clear about the system architecture and how many functional modules we wanted to include. For example, the data dashboard and the agent required different technical frameworks, which made the initial development more complicated than we expected. Another challenge was that SQL could execute successfully without returning the correct business results. For the question "What was the total sales revenue in 2018?", we initially included freight costs in the revenue calculation. We were also unsure whether to filter orders by purchase date or delivery date. These unclear business definitions led to repeated changes in our code.
 
 In our first round of testing, only 11 out of 57 questions passed. As we tested and fixed the system, we found several cases that we had overlooked during development, such as missing January 31 in a monthly query, not explaining why no data was available for a period outside the dataset, failing to handle Chinese questions, and inconsistent definitions for month-end order statistics. After debugging and refining the query logic, 56 out of 57 questions matched the reference results. If we were to start again, we would spend more time defining the system architecture, functional boundaries, and business logic before writing the code. We would also identify test cases and edge cases earlier and test each module during development rather than waiting until most of the features were completed.
 
-## Course and engineering materials
+## Course materials
 
 | Material | Location |
 |---|---|
-| Milestone 2 spec as submitted (baseline): requirements, three UML diagrams and six selected tests | [PDF](docs/course/project-update-spec.pdf) |
-| Current spec: ranked requirements including FR-09, concrete test inputs and progress against each requirement | [PDF](docs/course/project-update.pdf) · [source](docs/course/project-update.md) |
-| Changes to the spec since Milestone 2, each with its reason | [Markdown](docs/spec-changes.md) |
-| Final report and agent-use log (Milestone 3) | Report: [PDF](docs/course/final-report.pdf) · [source](docs/course/final-report.md) · Agent-use log: [PDF](docs/course/agent-use-log.pdf) · [source](docs/course/agent-use-log.md) |
-| Real-model benchmark and scaling measurements | [Benchmark report](evaluation/reports/model-benchmark/report.json) · [Scaling results](evaluation/reports/scaling/results.json) · [Verification record](docs/verification.md) |
-| Requirements, architecture and acceptance criteria | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
-| Data model, metric definitions and local operation | [Data dictionary](docs/data-dictionary.md) · [Operator guide](docs/operator-guide.md) |
-| Check-in status, limitations and design decisions | [Verification](docs/verification.md) · [Project status](docs/project-status.md) · [Design](DESIGN.md) · [Source review](docs/source-review.md) |
+| Final report (Milestone 3) | [PDF](docs/course/final-report.pdf) · [source](docs/course/final-report.md) |
+| Agent-use log | [PDF](docs/course/agent-use-log.pdf) · [source](docs/course/agent-use-log.md) |
+| Changes to the spec since Milestone 2, each with its reason | [spec-changes.md](docs/spec-changes.md) |
+| Current spec: ranked requirements, test inputs, progress | [PDF](docs/course/project-update.pdf) · [source](docs/course/project-update.md) |
+| Milestone 2 spec as submitted (baseline) | [PDF](docs/course/project-update-spec.pdf) |
+| Requirements, architecture and acceptance plan | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
+| Verification, status and design decisions | [Verification](docs/verification.md) · [Project status](docs/project-status.md) · [Design](DESIGN.md) · [Source review](docs/source-review.md) |
+| Earlier walkthrough of v1.0 | [MP4](https://raw.githubusercontent.com/xyyang20/E-commerce-operations-agent/main/docs/media/K03-workbench.mp4) |
 
-The code is distributed under the [MIT license](LICENSE). Olist publishes its dataset under CC BY-NC-SA 4.0. The repository distributes code, download instructions and aggregate results. Design references include [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) and [DesignMD Apple](https://designmd.me/discover/apple).
+The code is distributed under the [MIT license](LICENSE). Olist publishes its dataset under CC BY-NC-SA 4.0; this repository distributes code, download instructions and aggregate results only. Design references include [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) and [DesignMD Apple](https://designmd.me/discover/apple).
