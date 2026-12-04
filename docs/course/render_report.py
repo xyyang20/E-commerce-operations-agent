@@ -1,4 +1,4 @@
-"""Render a course document to PDF in the same style as the project update.
+"""Render a course document to PDF in the same style as the final specification.
 
 Uses the same optional tools as render.py (see its docstring):
 
@@ -39,7 +39,7 @@ blockquote {margin:6px 0; padding:2px 10px; border-left:3px solid #297e7c; backg
 a {color:#126567;}
 """
 
-parser = argparse.ArgumentParser(description="Render a course document in the project-update style")
+parser = argparse.ArgumentParser(description="Render a course document in the final-spec style")
 parser.add_argument("tool_directory", type=Path, help="npm prefix containing markdown-it")
 parser.add_argument("source", type=Path, help="Markdown file; the PDF is written beside it")
 parser.add_argument("label", help="Right-hand header text, for example 'Final report'")

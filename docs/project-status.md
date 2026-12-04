@@ -23,4 +23,4 @@ The full workflow asks a model for a structured plan. The backend compiles the m
 
 The public source includes a reproducible synthetic generator and a version-pinned Olist import path. Independent aggregates over Olist CSVs confirmed the reported sales and review counts. Provider-specific accuracy, token consumption and timing still require a run on the chosen model. [Olist acceptance report](../evaluation/kaggle_olist/verified/REPORT.md)
 
-The English edition uses English navigation, demo prompts, documentation and a four-page course brief. The technical materials are ready for students to review. Actual team assignments and a first-person development reflection remain student inputs. [Editable course brief](course/project-update.md)
+The English edition uses English navigation, demo prompts, documentation and a course specification. The technical materials are ready for students to review. Actual team assignments and a first-person development reflection remain student inputs. [Final specification source](course/final-spec.md)

@@ -1,6 +1,6 @@
 # Product requirements
 
-**E-commerce Operations Agent** helps marketplace operations teams answer sales and delivery questions across sellers through the Commerce Lens workbench. This document lists every feature of the release, the detailed requirements behind it and its priority. The DSC 200 submission selects FR-01 to FR-03 and NFR-01 to NFR-03 for grading. [Source review](source-review.md) · [Verification record](verification.md) · [Acceptance cases](acceptance.md)
+**E-commerce Operations Agent** helps marketplace operations teams answer sales and delivery questions across sellers through the Commerce Lens workbench. This document lists every feature of the release, the detailed requirements behind it and its priority. The DSC 200 submission selects FR-01 to FR-03, FR-09a to FR-09c and NFR-01 to NFR-03 for grading; the [final specification](course/final-spec.pdf) states them with their acceptance checks. [Source review](source-review.md) · [Verification record](verification.md) · [Acceptance cases](acceptance.md)
 
 ## Problem and scope
 
@@ -33,7 +33,7 @@ The workbench translates a question into a bounded query or statistical operatio
 | A. Question answering | FR-01 | Ask a sales, order, category or time question in plain language and get a filtered table and a chart. | P0 | 1 | High | Yes |
 | B. Delivery and review investigation | FR-02 | Compare low-rating rates of late and on-time orders with sample sizes, an interval and a test. | P0 | 5 | High | Yes |
 | C. Evidence and run retrieval | FR-03 | Reopen any run by ID and see the SQL, filters and snapshot behind its numbers. | P0 | 3 | High | Yes |
-| D. Requests that cannot be answered | FR-09 | A clear outcome for ambiguous, unsupported, empty and unsafe requests. | P0 | 4 | High | Part of FR-01 and FR-03 |
+| D. Requests that cannot be answered | FR-09 | A clear outcome for ambiguous, unsupported, empty and unsafe requests. | P0 | 4 | High | Yes, as FR-09a to FR-09c |
 | E. Data import and reference | FR-04 | Import the Olist CSVs with validation, a quality report and a data reference. | P0 | 6 | High | No |
 | F. Model interface and offline mode | FR-05 | Use any compatible model, or run without a key in a labeled offline mode. | P0 | 7 | Medium | No |
 | G. Evaluation | FR-06 | Benchmarks with per-question results against independent references. | P0 | 10 | Medium | No |
@@ -103,7 +103,7 @@ The operator opens **Ask the agent → Delivery comparison**, selects a purchase
 
 ### D. Requests that cannot be answered · FR-09 · P0
 
-Every run ends in one of five outcomes: `ok`, `clarification_required`, `insufficient_data`, `rejected` or `error`. The four unsuccessful outcomes each have a defined trigger and message.
+Every run ends in one of five outcomes: `ok`, `clarification_required`, `insufficient_data`, `rejected` or `error`. The four unsuccessful outcomes each have a defined trigger and message. The final specification grades three of them: FR-09a Clarification (FR-09.1 and FR-09.2), FR-09b Insufficient data (FR-09.3) and FR-09c Rejection (FR-09.4).
 
 | ID | Requirement | Example input | Expected outcome | Priority | Verification |
 |---|---|---|---|---|---|

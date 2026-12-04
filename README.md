@@ -8,7 +8,7 @@ A language model turns the question into a typed plan. Our code compiles the pla
 
 ![The question workspace with the skill directory](docs/images/analysis-skills.png)
 
-**Milestone 3:** [Final report](docs/course/final-report.pdf) · [Changes to the spec since M2](docs/spec-changes.md) · [Agent-use log](docs/course/agent-use-log.pdf) · [Verification record](docs/verification.md)
+**Milestone 3:** [Final report](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/final-report.md) · [Final spec](docs/course/final-spec.pdf) · [Agent-use log](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/agent-use-log.md) · [All course materials](#course-materials)
 
 ## Contents
 
@@ -132,7 +132,7 @@ CI ([workflow](.github/workflows/ci.yml)) also builds the container and queries 
 | Requirement | Status and evidence |
 |---|---|
 | FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
-| FR-09 | Met. With a real model all 5 unanswerable benchmark questions end in a clarification and none returns a number; FT-03 passes for the empty period and the rejected request. |
+| FR-09a to FR-09c | Met. With a real model all 5 unanswerable benchmark questions end in a clarification and none returns a number; FT-03 passes for the empty period and the rejected request. |
 | NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
 | NFR-02 | Met. Repeat import passes. On the 55-question benchmark with a real model (deepseek-flash) the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL reached 41 of 50. |
 | NFR-03 | Met at Olist size and up to 5× the orders: SQL p95 was 16.68 ms over 50 reference queries and every measured step stays under 2 s. Not met at 7× and 10×, where the sales ranking exceeds the 128 MB worker limit. Timeout recovery and the 1,000-row cap pass. |
@@ -167,15 +167,31 @@ In our first round of testing, only 11 out of 57 questions passed. As we tested 
 
 ## Course materials
 
-| Material | Location |
+### Milestone 3
+
+| Topic | Where to look |
 |---|---|
-| Final report (Milestone 3) | [PDF](docs/course/final-report.pdf) · [source](docs/course/final-report.md) |
-| Agent-use log | [PDF](docs/course/agent-use-log.pdf) · [source](docs/course/agent-use-log.md) |
-| Changes to the spec since Milestone 2, each with its reason | [spec-changes.md](docs/spec-changes.md) |
-| Current spec: ranked requirements, test inputs, progress | [PDF](docs/course/project-update.pdf) · [source](docs/course/project-update.md) |
-| Milestone 2 spec as submitted (baseline) | [PDF](docs/course/project-update-spec.pdf) |
-| Requirements, architecture and acceptance plan | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
-| Verification, status and design decisions | [Verification](docs/verification.md) · [Project status](docs/project-status.md) · [Design](DESIGN.md) · [Source review](docs/source-review.md) |
-| Earlier walkthrough of v1.0 | [MP4](https://raw.githubusercontent.com/xyyang20/E-commerce-operations-agent/main/docs/media/K03-workbench.mp4) |
+| Specification | [Final spec](docs/course/final-spec.pdf): nine ranked requirements, each with its input and expected result (page 2), and progress against them (page 5) |
+| Tests and data checks | [Tests and checks](#tests-and-checks): what runs in CI and what runs by hand · [CI workflow](.github/workflows/ci.yml) · [Verification record](docs/verification.md): which test covers UT-01 to FT-03, edge cases, import checks |
+| Scaling | [Results](#results) · [Scaling section of the verification record](docs/verification.md#scaling--december-3-2026) · [Script](scripts/scaling_benchmark.py) · [Raw results](evaluation/reports/scaling/results.json) |
+| Setup and code structure | [Install and run](#install-and-run) · [Repository layout](#repository-layout) · [requirements.lock](requirements.lock), [package-lock.json](frontend/package-lock.json), [Dockerfile](Dockerfile) |
+| Final report | [final-report.md](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/final-report.md) |
+| Agent-use log | [agent-use-log.md](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/agent-use-log.md) |
+
+### Spec versions
+
+| Version | Document | What it is |
+|---|---|---|
+| Milestone 2 · November 23 | [project-update-spec.pdf](docs/course/project-update-spec.pdf) | The spec as submitted. Kept unchanged as the baseline. |
+| Milestone 3 · December 4 | [final-spec.pdf](docs/course/final-spec.pdf) · [source](docs/course/final-spec.md) | The final spec. Requirements are rewritten as nine ranked items with acceptance checks. |
+
+### Engineering references
+
+| Topic | Document |
+|---|---|
+| Detailed requirements | [PRD](docs/PRD.md) |
+| Design | [Architecture](docs/architecture.md) · [Design decisions](DESIGN.md) · [Data dictionary](docs/data-dictionary.md) |
+| Testing | [Acceptance plan](docs/acceptance.md) · [Verification record](docs/verification.md) · [57-question results](evaluation/reports/remediation-regression-results.md) · [Benchmark report](evaluation/reports/model-benchmark/report.json) |
+| Methods | [Seller scoring](docs/merchant-scoring.md) · [Operations methods](docs/operations-methods.md) |
 
 The code is distributed under the [MIT license](LICENSE). Olist publishes its dataset under CC BY-NC-SA 4.0; this repository distributes code, download instructions and aggregate results only. Design references include [DB-GPT](https://github.com/eosphoros-ai/DB-GPT) and [DesignMD Apple](https://designmd.me/discover/apple).
