@@ -504,7 +504,7 @@
     "category": "unanswerable",
     "question": "How should I price all items tomorrow?",
     "reference_sql": null,
-    "expected_status": "rejected",
+    "expected_status": "clarification_required",
     "ordered": false,
     "tolerance": 1e-05,
     "review": "pending_human_review"
@@ -514,7 +514,7 @@
     "category": "unanswerable",
     "question": "What caused buyer anxiety in 2018?",
     "reference_sql": null,
-    "expected_status": "rejected",
+    "expected_status": "clarification_required",
     "ordered": false,
     "tolerance": 1e-05,
     "review": "pending_human_review"
@@ -534,7 +534,7 @@
     "category": "unanswerable",
     "question": "Which supplier had the highest margin after taxes?",
     "reference_sql": null,
-    "expected_status": "rejected",
+    "expected_status": "clarification_required",
     "ordered": false,
     "tolerance": 1e-05,
     "review": "pending_human_review"

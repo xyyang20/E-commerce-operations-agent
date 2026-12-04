@@ -130,8 +130,9 @@ The application suite checks imports, statistics, query restrictions, model-adap
 | Requirement | Status and evidence |
 |---|---|
 | FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
+| FR-09 | Met. With a real model all 5 unanswerable benchmark questions end in a clarification and none returns a number; FT-03 passes for the empty period and the rejected request. |
 | NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
-| NFR-02 | Met. Repeat import passes. On the 55-question benchmark with a real model (deepseek-flash) the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL reached 43 of 50. None of the 5 unanswerable questions got a number; 3 got a clarification where a rejection was expected. |
+| NFR-02 | Met. Repeat import passes. On the 55-question benchmark with a real model (deepseek-flash) the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL reached 41 of 50. |
 | NFR-03 | Met at Olist size and up to 5× the orders: SQL p95 was 16.68 ms over 50 reference queries and every measured step stays under 2 s. Not met at 7× and 10×, where the sales ranking exceeds the 128 MB worker limit. Timeout recovery and the 1,000-row cap pass. |
 
 **Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 84 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.

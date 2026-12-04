@@ -65,17 +65,20 @@ The original offline parser passed **11 of 55** questions overall and **9 of 50*
 
 | Measure | Direct SQL | Full plan | NFR-02 target |
 |---|---|---|---|
-| Answerable questions correct (50) | 43 (86%) | 50 (100%) | ≥ 90% |
-| SQL that executed | 50 of 50 (100%) | 50 of 50 (100%) | ≥ 95% |
-| All questions with the expected status and rows (55) | 43 (78%) | 52 (95%) | not set |
-| Median / p95 end-to-end latency | 2.9 s / 5.6 s | 1.6 s / 3.0 s | not set |
-| Tokens for the run | 52,108 | 135,909 | not set |
+| Answerable questions correct (50) | 41 (82%) | 50 (100%) | ≥ 90% |
+| SQL that executed | 48 of 50 (96%) | 50 of 50 (100%) | ≥ 95% |
+| Unanswerable questions with the expected status (5) | 0 | 5 | not set |
+| All questions (55) | 41 (75%) | 55 (100%) | not set |
+| Median / p95 end-to-end latency | 2.6 s / 4.0 s | 1.7 s / 4.0 s | not set |
+| Tokens for the run | 50,394 | 136,183 | not set |
 
-The full plan meets both NFR-02 targets. Direct SQL misses the accuracy target: all seven of its wrong answers are review questions where the model wrote its own definition of a late order or a negative review. Its SQL ran every time, so the errors are silent.
+The full plan meets both NFR-02 targets. Direct SQL misses the accuracy target. Seven of its nine wrong answers returned rows that differ from the reference, six of them on review questions where the model wrote its own definition of a late order or a negative review; that SQL ran, so nothing signalled the error. On the five unanswerable questions direct SQL ended in an error every time, and the full plan returned a clarification that names what is missing. The model latency is outside the 2 s SQL budget of NFR-03, which covers local execution only.
 
-None of the five unanswerable questions received a number from the full plan. Three ended in `clarification_required` where the reference expects `rejected`: "How should I price all items tomorrow?" (Q51), "What caused buyer anxiety in 2018?" (Q52) and "Which supplier had the highest margin after taxes?" (Q54). FR-09.2 asks for a clarification that names the missing data, so we treat these as a difference in the benchmark's expected label, not as wrong behaviour; the benchmark file is unchanged. The model latency is outside the 2 s SQL budget of NFR-03, which covers local execution only.
+**Run history.** The benchmark was run four times on December 3 with the same model and snapshot. The table is the last run. The full plan answered 50 of 50 answerable questions in every run; direct SQL answered 42, 42, 43 and 41.
 
-**Fixed after the first run.** In the first run (same day, same model) the full plan answered Q52: the model routed the causal question to the negative review diagnosis skill, which returned descriptive counts with status `ok`. A wording check now returns `clarification_required` with the reason `causal_claim_unavailable` before any skill or query runs, and `tests/test_agent.py::test_causal_question_is_not_answered_by_a_descriptive_skill` covers it in English and Chinese. The table above is the run after the fix. The first run scored direct 42 of 50 and full 50 of 50 on answerable questions; the direct figure moves by one or two between runs.
+1. *First run.* The full plan answered "What caused buyer anxiety in 2018?" (Q52): the model routed the causal question to the negative review diagnosis skill, which returned descriptive counts with status `ok`. A wording check now returns `clarification_required` with the reason `causal_claim_unavailable` before any skill or query runs, and `tests/test_agent.py::test_causal_question_is_not_answered_by_a_descriptive_skill` covers it in English and Chinese.
+2. *After the fix, original labels.* Full plan 52 of 55. No unanswerable question received a number, but Q51 (pricing recommendation), Q52 (cause) and Q54 (margin) ended in `clarification_required` where the benchmark file expected `rejected`.
+3. *Labels aligned with FR-09.* The benchmark predates FR-09 and used `rejected` for everything the agent should not answer. FR-09.2 requires a clarification that names the missing data and FR-09.4 reserves rejection for writes and outside reads, so the three labels were changed to `clarification_required` ([spec change 15](spec-changes.md)). Full plan 55 of 55. Rejection itself is tested by UT-02 and FT-03 with named inputs, not by this benchmark.
 
 ## Scaling · December 3, 2026
 

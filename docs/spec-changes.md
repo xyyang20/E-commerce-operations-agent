@@ -33,6 +33,8 @@ The Milestone 2 spec is the submitted [project update PDF](course/project-update
 
 | 14 | The performance budget was checked only at the Olist size. | Import and four analysis steps are timed at 1× to 20× the order volume by `scripts/scaling_benchmark.py` ([results](../evaluation/reports/scaling/results.json)). | The M3 rubric asks how the main steps scale at a realistic size. The measurement showed the 128 MB worker limit, not the 2 s time budget, is what fails first. |
 
+| 15 | The benchmark labelled three unanswerable questions as `rejected`: a pricing recommendation (Q51), a causal question (Q52) and a margin question (Q54). | The three are labelled `clarification_required`. `rejected` is kept for requests that change data or read outside the views, which UT-02 and FT-03 test with named inputs. | The benchmark was written before FR-09 existed and used one label for everything the agent should not answer. Once the instructor's feedback made us write the rules down, FR-09.2 says missing data gets a clarification that names what is missing, and the old labels contradicted it. The agent's behaviour did not change for Q51 and Q54. With the old labels the full plan scores 52 of 55; with the new ones 55 of 55. Both figures are in the verification record. |
+
 ## Not changed
 
 The data model, the five reporting views, the sales, time and review definitions, the component and sequence diagrams, and the performance budget (p95 under 2 s, 15 s query deadline, 1,000 rows, one thread, 128 MB) are as in the Milestone 2 spec.
