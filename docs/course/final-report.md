@@ -8,15 +8,17 @@ Commerce Lens answers sales and delivery questions about the Olist marketplace (
 
 ## Correctness Evidence
 
-Each graded requirement has a check that can be rerun from the README. The full record is in `docs/verification.md`.
+Each of the nine graded requirements has a check that can be rerun from the README. They are listed in the priority order of the final spec. The full record is in `docs/verification.md`.
 
 | Requirement | Check | Result |
 |---|---|---|
 | FR-01 Sales answers | 15 cases recomputed from the raw CSVs; 57 natural-language questions compared with our own SQL | 15 of 15; 56 of 57 |
-| FR-02 Delivery comparison | Hand-counted fixture and the Olist table: 54.07% of late and 9.22% of on-time orders have a negative review (44.84 points, chi-square p < 0.001) | Matches the count from the CSVs |
-| FR-03 Evidence | API and browser tests fetch a run by ID and compare SQL, filters and snapshot | Pass |
-| FR-09a to FR-09c No guessing | FT-03 questions for clarification, empty period and rejection; 5 unanswerable benchmark questions | Pass; 5 of 5 get a clarification |
 | NFR-01 Read-only | `DROP`, `UPDATE`, `COPY`, `ATTACH` and `read_csv` statements | All rejected, database hash unchanged |
+| FR-03 Evidence | API and browser tests fetch a run by ID and compare SQL, filters and snapshot | Pass |
+| FR-09a Clarification | "Which product has been selling best recently?" in FT-03; 5 unanswerable benchmark questions | Pass; 5 of 5 get a clarification |
+| FR-09b Insufficient data | "What was the item revenue in January 2025?" in FT-03 | Pass; `insufficient_data`, no zero |
+| FR-09c Rejection | "Delete all orders from 2017." in FT-03 | Pass; `rejected`, no query runs |
+| FR-02 Delivery comparison | Hand-counted fixture and the Olist table: 54.07% of late and 9.22% of on-time orders have a negative review (44.84 points, chi-square p < 0.001) | Matches the count from the CSVs |
 | NFR-02 Accuracy | 55-question benchmark on `deepseek-flash` | 50 of 50 answerable, 100% SQL success |
 | NFR-03 Performance | 50 reference queries; scaling run from 1× to 20× | p95 16.68 ms; memory limit fails at 7× and 10× |
 
@@ -30,9 +32,9 @@ Each graded requirement has a check that can be rerun from the README. The full 
 
 **Template answers.** The sentence shown to the operator is built in Python from the result rows, so it can only contain numbers that are in the table, and there is no second model call. The wording is stiff, and each new kind of answer needs a template in both languages.
 
-**Asking when a definition is open.** Our M2 spec left some definitions open (delivery cutoff, ranking size, seller attribution). The agent asks which one the operator means. A default would be faster, but the operator could not tell when it was the wrong one.
-
 <!-- page -->
+
+**Asking when a definition is open.** Our M2 spec left some definitions open (delivery cutoff, ranking size, seller attribution). The agent asks which one the operator means. A default would be faster, but the operator could not tell when it was the wrong one.
 
 ## Scaling
 
