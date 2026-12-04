@@ -39,10 +39,37 @@ blockquote {margin:6px 0; padding:2px 10px; border-left:3px solid #297e7c; backg
 a {color:#126567;}
 """
 
+PLAIN = """
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=block');
+* { box-sizing:border-box }
+@page {size: letter; margin:0}
+html, body { margin:0; background:white; }
+body {color:#263746; font-family:'Noto Sans', 'Segoe UI', Arial, sans-serif; }
+.page {width:8.5in; height:11in; padding:27pt 31pt 34pt; position:relative; break-after:page; }
+.page:last-child {break-after:auto}
+header {display:none}
+footer {position:absolute; right:31pt; bottom:14pt; color:#657785; font-size:9pt;}
+footer span:first-child {display:none}
+h1 {font:700 25pt/1.15 'Noto Sans', sans-serif; margin:0 0 5pt; color:#17394d;}
+h1+p {font-size:10pt; margin:0 0 8pt;}
+h2 {font:700 16pt/1.2 'Noto Sans', sans-serif; margin:11pt 0 7pt; padding-bottom:3pt; color:#17394d; border-bottom:0.8pt solid #a5bac6;}
+h3 {font:700 11pt/1.2 'Noto Sans', sans-serif; margin:8pt 0 3pt; color:#17394d;}
+p, li {font-size:9.3pt; line-height:1.38;}
+p {margin:5pt 0;}
+ul {margin:5pt 0; padding-left:14pt;}
+li {margin:2pt 0;}
+table {border-collapse:collapse; width:100%; margin:6pt 0;}
+td, th {text-align:left; vertical-align:top; padding:5pt 6pt; border:0.65pt solid #a5bac6; font-size:8.3pt; line-height:1.35;}
+thead th {background:#e2edf2; color:#17394d; font-size:9pt;}
+code {font:inherit;}
+a {color:#17394d;}
+"""
+
 parser = argparse.ArgumentParser(description="Render a course document in the final-spec style")
 parser.add_argument("tool_directory", type=Path, help="npm prefix containing markdown-it")
 parser.add_argument("source", type=Path, help="Markdown file; the PDF is written beside it")
 parser.add_argument("label", help="Right-hand header text, for example 'Final report'")
+parser.add_argument("--plain", action="store_true", help="Use the plain layout of the final report: no header band, ruled headings")
 args = parser.parse_args()
 pages = args.source.read_text().split("<!-- page -->")
 out = args.source.with_suffix(".pdf")
@@ -50,7 +77,7 @@ out = args.source.with_suffix(".pdf")
 with sync_playwright() as p:
     browser = p.chromium.launch(channel=os.getenv("PDF_BROWSER_CHANNEL"), headless=True)
     page = browser.new_page(viewport={"width": 816, "height": 1056}, device_scale_factor=1)
-    page.set_content(f'<!doctype html><html lang="en"><head><title>E-commerce Operations Agent | {args.label}</title><style>{STYLE}</style></head><body></body></html>')
+    page.set_content(f'<!doctype html><html lang="en"><head><title>E-commerce Operations Agent | {args.label}</title><style>{PLAIN if args.plain else STYLE}</style></head><body></body></html>')
     page.add_script_tag(path=str(args.tool_directory.resolve() / "node_modules/markdown-it/dist/markdown-it.min.js"))
     page.evaluate(
         """({pages, label}) => {
@@ -66,6 +93,8 @@ with sync_playwright() as p:
         }""",
         {"pages": pages, "label": args.label},
     )
+    page.evaluate("document.fonts.ready")
+    page.wait_for_load_state("networkidle")
     free = page.locator(".page").evaluate_all(
         "ss => ss.map(s => s.querySelector('footer').getBoundingClientRect().top - s.querySelector('main').getBoundingClientRect().bottom)"
     )
