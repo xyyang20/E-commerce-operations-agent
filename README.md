@@ -8,7 +8,7 @@ A language model turns the question into a typed plan. Our code compiles the pla
 
 ![The question workspace with the skill directory](docs/images/analysis-skills.png)
 
-**Milestone 3:** [Final report](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/final-report.md) · [Final spec](docs/course/final-spec.pdf) · [Agent-use log](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/agent-use-log.md) · [All course materials](#course-materials)
+**Milestone 3:** [Final report](docs/course/final-report.pdf) · [Final spec](docs/course/final-spec.pdf) · [Agent-use log](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/agent-use-log.md) · [All course materials](#course-materials)
 
 ## Contents
 
@@ -175,7 +175,7 @@ In our first round of testing, only 11 out of 57 questions passed. As we tested 
 | Tests and data checks | [Tests and checks](#tests-and-checks): what runs in CI and what runs by hand · [CI workflow](.github/workflows/ci.yml) · [Verification record](docs/verification.md): which test covers UT-01 to FT-03, edge cases, import checks |
 | Scaling | [Results](#results) · [Scaling section of the verification record](docs/verification.md#scaling--december-3-2026) · [Script](scripts/scaling_benchmark.py) · [Raw results](evaluation/reports/scaling/results.json) |
 | Setup and code structure | [Install and run](#install-and-run) · [Repository layout](#repository-layout) · [requirements.lock](requirements.lock), [package-lock.json](frontend/package-lock.json), [Dockerfile](Dockerfile) |
-| Final report | [final-report](docs/course/final-report.pdf) · [final-report.md](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/final-report.md) |
+| Final report | [final-report.pdf](docs/course/final-report.pdf) |
 | Agent-use log | [agent-use-log.md](https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/course/agent-use-log.md) |
 
 ### Spec versions
