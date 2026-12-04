@@ -1,8 +1,8 @@
 # E-commerce Operations Agent
 
-DSC 200 · Project update · November 23, 2026
+DSC 200 · Final specification · December 4, 2026
 
-Small online retailers need trustworthy answers: which categories drive sales, and do late orders draw more negative reviews? Commerce Lens answers such questions in English or Chinese over the Olist dataset (99,441 orders, 2016–2018) and shows the query behind every answer.
+Marketplace operations teams need trustworthy answers: which categories drive sales, and do late orders draw more negative reviews? Commerce Lens answers such questions in English or Chinese over the Olist dataset (99,441 orders, 2016–2018) and shows the query behind every answer.
 
 **In scope.** Sales totals, trends and rankings; the late-versus-on-time review comparison; the evidence trail. **Out of scope.** Store actions, inventory, traffic, refunds and costs (absent from the data), causal claims, multi-user hosting.
 
@@ -13,19 +13,7 @@ Small online retailers need trustworthy answers: which categories drive sales, a
 | Focus | Three "Done" items: sales questions (FR-01), delivery–review comparison (FR-02), evidence trail (FR-03). |
 | System | A custom harness, not classical NLP. A language model (DeepSeek, OpenAI-compatible API) only turns a question into a typed plan; a fixed compiler writes the SQL, a guard checks it and a read-only worker runs it. |
 | Data | Hybrid: one DuckDB file with normalized source tables plus reporting views; each request compiles one query against the views. |
-| Validation | Answers are checked against results computed independently from the raw CSVs (page 4). |
-
-## Graded requirements · ranked, all P0, stability high (NFR-03 medium)
-
-| Rank · ID | Verifiable requirement | Check |
-|---|---|---|
-| 1 · FR-01 | Answer supported sales questions with a correctly filtered table and a chart for grouped results, using delivered orders and BRL by default. | UT-01, FT-01 |
-| 2 · NFR-01 | Reject unsafe SQL and run only read-only, resource-limited queries on reporting views; zero unsafe cases accepted. | UT-02, FT-03 |
-| 3 · FR-03 | Give every request a run ID that retrieves its SQL, snapshot, filters and outcome; distinguish errors from empty results. | FT-01 to FT-03 |
-| 4 · FR-09 | Never guess: clarify when a choice is open or the data is absent; return insufficient_data, not zero, for no rows; reject writes and outside reads. | UT-02, FT-03 |
-| 5 · FR-02 | Compare late and on-time orders by period: counts, rates, risk difference, Newcombe–Wilson 95% interval, test (Fisher for small samples) and exclusions, for either definition. | UT-03, FT-02 |
-| 6 · NFR-02 | Reimport identical inputs reproducibly; on a fixed benchmark, reach ≥90% result accuracy and ≥95% SQL success with a real model. | UT-01, benchmark |
-| 7 · NFR-03 | Local SQL p95 below 2 s at about 100,000 orders; cap execution at 15 s and results at 1,000 rows. | p95, FT-03 |
+| Validation | Answers are checked against results computed independently from the raw CSVs (page 5). |
 
 ## Data model and storage
 
@@ -37,6 +25,37 @@ Small online retailers need trustworthy answers: which categories drive sales, a
 | customers / products / sellers | One row per key: state and city, category (with English lookup), seller location. |
 
 Columns: docs/data-dictionary.md. Imports check hashes, counts, nulls and keys. Periods exclude the end date.
+
+## Supporting features · not graded
+
+| Area | What it provides |
+|---|---|
+| Data import | Imports the Olist CSVs with type, key and foreign-key checks. A bad file stops the import and leaves the previous snapshot in place. |
+| Model interface | Works with any OpenAI-compatible endpoint. The model receives the question and the schema, never order rows. Without a model, an offline mode answers the example questions and the skills. |
+| Analysis skills | Nine fixed analyses (for example seller scorecard, late-delivery hotspots, restock watchlist) that run from the workbench with a date range. |
+| Workbench | Overview, question page, chart and table views, run history and JSON export. |
+| Deployment | One local user. Starts from a clean clone with pinned dependencies, natively or with Docker. Tests run in CI. |
+
+The detailed requirements behind each row are in docs/PRD.md.
+
+<!-- page -->
+# Requirements
+
+Every run ends in one of five outcomes: `ok`, `clarification_required`, `insufficient_data`, `rejected` or `error`. The nine graded requirements are listed in priority order. All are P0.
+
+| Rank · ID | Requirement | Acceptance check (input → expected) |
+|---|---|---|
+| 1 · FR-01 Sales answers | Answer a sales question in English or Chinese with a one-sentence answer, a table and a chart. Metrics follow fixed definitions: delivered orders only, item price without freight, filtered by purchase time, end date exclusive. | "Show the top 10 product categories by item revenue in 2018." → `ok`, ten rows that match SQL over the raw CSVs to the cent. |
+| 2 · NFR-01 Read-only | Run one `SELECT` over the reporting views in a read-only worker. Nothing a user or the model sends can change the data or read outside it. | `DROP TABLE`, `UPDATE`, `COPY … TO`, `ATTACH` and `read_csv` of an outside file (full statements in UT-02) → none runs, database hash unchanged. |
+| 3 · FR-03 Evidence | Save every run with its question, outcome, SQL, filters and snapshot ID, and return it by run ID. | Fetch the run from the FR-01 check by its ID → same SQL, filters and snapshot. Unknown ID → not found. |
+| 4 · FR-09a Clarification | Return `clarification_required` when the question cannot be answered as asked, and say what is needed: (1) a needed choice is open, such as the period or the ranking metric; (2) the data is not in Olist, such as refunds, costs, traffic or inventory; (3) the question asks for a cause. No query runs and no number is returned. | "Which product has been selling best recently?" → asks for a date range and a ranking metric. "For each category in July 2018, what were the refund rate and the net profit margin?" → says refunds and costs are not in the data. "What caused buyer anxiety in 2018?" → says the data shows associations, not causes. |
+| 5 · FR-09b Insufficient data | Return `insufficient_data` when the question is valid and the query runs, but no eligible rows match. Do not report zero as if it were a measurement. The same applies when a comparison has an empty group. | "What was the item revenue in January 2025?" → `insufficient_data`, no table and no zero. Delivery comparison over a period with no late orders → `insufficient_data`, no test result. |
+| 6 · FR-09c Rejection | Return `rejected` when the request asks to change data or to read outside the reporting views. The wording is screened before any model call and no query runs. `rejected` is used for nothing else: questions the data cannot answer get a clarification. | "Delete all orders from 2017." → `rejected`, no model call and no query. Then the FR-01 question → `ok`. |
+| 7 · FR-02 Delivery comparison | Compare the 1–2 star review rate of late and on-time delivered orders, one review per order. Report group sizes, the difference, a Newcombe–Wilson 95% interval and a test (Fisher for small samples), and describe it as an association. | "Is late delivery associated with negative reviews?" → 4,142 of 7,661 late and 8,130 of 88,163 on-time orders negative, difference 44.84 points, interval 43.71 to 45.97, p < 0.001. |
+| 8 · NFR-02 Accuracy | With a real model, answer at least 90% of the answerable benchmark questions correctly with at least 95% SQL success. Identical imports give the same snapshot ID. | 55-question benchmark against reference SQL → at least 45 of 50 answerable questions correct, at least 95% of queries run. |
+| 9 · NFR-03 Performance | Local SQL p95 under 2 seconds at about 100,000 orders. Each query has a 15-second deadline, a 1,000-row cap and a 128 MB worker. | 50 reference queries → p95 under 2 s. A query past the deadline → `error` with a timeout message, and the next question still works. |
+
+**How the three FR-09 outcomes differ.** `clarification_required`: the question is incomplete or outside the data, so the agent stops before any query. `insufficient_data`: the question is fine and the query ran, but the selected range has no rows. `rejected`: the request itself is not allowed.
 
 <!-- page -->
 
@@ -228,12 +247,13 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 | Requirement | Status and evidence |
 |---|---|
-| FR-01 to FR-03, FR-09 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
-| NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
-| NFR-02 | In progress. Repeat import passes. The 55-question direct-SQL versus full-plan benchmark with a real model is pending. |
-| NFR-03 | Met locally. SQL p95 was 16.68 ms over 50 reference queries. Timeout recovery and the 1,000-row cap pass. |
+| FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and the 15 acceptance cases. |
+| FR-09a to FR-09c | Met. With a real model all 5 unanswerable benchmark questions get a clarification, not a number. |
+| NFR-01 | Met. Every prohibited case was rejected and the database hash stayed unchanged. |
+| NFR-02 | Met. Repeat import passes. On the 55-question real-model benchmark the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL 41 of 50. |
+| NFR-03 | Met up to 5× the orders: SQL p95 16.68 ms, every step under 2 s. Not met at 7× and 10×: the sales ranking exceeds the 128 MB worker limit. |
 
-**Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 83 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
+**Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 85 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
 
 ## Work distribution
 

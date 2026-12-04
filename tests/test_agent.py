@@ -99,6 +99,19 @@ def test_model_plan_transport_evidence_and_baseline(db, provider, monkeypatch):
     assert baseline["evidence"]["prompt_version"] != out["evidence"]["prompt_version"]
 
 
+def test_workbench_example_questions_run_offline(db):
+    monthly = ask(db, "How many delivered orders were there in each month of 2017?", mode="demo")
+    assert monthly["status"] == "ok"
+    assert monthly["table"] == ask(db, "Show monthly delivered orders in 2017.", mode="demo")["table"]
+    assert ask(db, "What was the item revenue in January 2025?", mode="demo")["status"] == "insufficient_data"
+    recent = ask(db, "Which product has been selling best recently?", mode="demo")
+    assert recent["status"] == "clarification_required"
+    assert recent["evidence"]["clarification_reasons"] == ["ambiguous_period", "ambiguous_ranking_metric"]
+    assert ask(db, "Is late delivery associated with negative reviews?", mode="demo")["status"] == ask(
+        db, "Are late deliveries associated with negative reviews?", mode="demo")["status"]
+
+
+
 def test_model_rejection_errors_and_repair_budget(db, provider):
     queue, history = provider
     queue.append((200, {"intent": "sql", "sql": "DELETE FROM order_summary"}, None))
@@ -215,6 +228,26 @@ def test_unobserved_promotion_effect_cannot_run_as_sql_or_skill(db, provider):
         assert result["evidence"]["scope_reason"] == "promotion_attribution_unavailable"
         assert result["evidence"]["plan"]["intent"] == proposed["intent"]
         assert not result["evidence"]["sql_success"]
+    queue.append((200, {"intent": "sales", "metric": "item_revenue"}, None))
+    assert ask(db, "Show item revenue for delivered orders.")["status"] == "ok"
+
+
+def test_causal_question_is_not_answered_by_a_descriptive_skill(db, provider):
+    # Benchmark Q52: the model routed a "what caused" question to the review
+    # diagnosis skill, which returned descriptive counts with status ok.
+    queue, _ = provider
+    for question in ["What caused buyer anxiety in 2018?", "是什么导致了2018年买家焦虑？"]:
+        for proposed in [{"intent": "skill", "skill_id": "reviews-aftercare", "year": 2018},
+                         {"intent": "reviews", "metric": "negative_rate", "year": 2018}]:
+            queue.append((200, proposed, None))
+            result = ask(db, question)
+            assert result["status"] == "clarification_required" and result["table"] == []
+            assert result["evidence"]["clarification_reasons"] == ["causal_claim_unavailable"]
+            assert not result["evidence"]["sql_success"]
+    # The promotion case keeps its more specific explanation.
+    queue.append((200, {"intent": "sales", "metric": "item_revenue"}, None))
+    result = ask(db, "Estimate the causal effect of our voucher campaign on order revenue.")
+    assert result["evidence"]["clarification_reasons"] == ["promotion_attribution_unavailable"]
     queue.append((200, {"intent": "sales", "metric": "item_revenue"}, None))
     assert ask(db, "Show item revenue for delivered orders.")["status"] == "ok"
 

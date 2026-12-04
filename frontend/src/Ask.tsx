@@ -7,9 +7,10 @@ import { BAD_RANGE, DateFields, Investigate, QueryResult, exclusiveEnd } from '.
 import { ErrorBox, Fold, PageHead } from './ui'
 
 const examples = [
-  'What is total item revenue?',
-  'Show monthly item revenue.',
-  'Show the top 10 product categories by item revenue in 2018.',
+  'How many delivered orders were there in each month of 2017?',
+  'What was the item revenue in January 2025?',
+  'Which product has been selling best recently?',
+  'Is late delivery associated with negative reviews?',
 ]
 // The delivery comparison is a statistical tool, listed with the skills so it has one entry point.
 const DELIVERY = { id: 'delivery', title: 'Late delivery & bad reviews' }
@@ -96,6 +97,12 @@ export function Ask({ config, tool = '' }: { config?: Config; tool?: string }) {
                 {['merchant-score', 'reviews-aftercare'].includes(skill.id) && <a className="report-link" href="https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/merchant-scoring.md" target="_blank" rel="noreferrer">Scoring and review methodology<ArrowUpRight size={15}/></a>}
               </Fold>
             </div> : <>
+              {result && <button type="button" className="back-question" onClick={() => {
+                setQuestion('')
+                setResult(undefined)
+                setError('')
+                requestAnimationFrame(() => input.current?.focus())
+              }}>← Back to example questions</button>}
               <h2><label htmlFor="question">Business question</label></h2>
               <textarea id="question" ref={input} placeholder={examples[2]} maxLength={1500} required disabled={busy}
                 value={question} onChange={e => setQuestion(e.target.value)}

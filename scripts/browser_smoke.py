@@ -47,8 +47,9 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="Data quality").click()
     page.get_by_role("heading", name="Import quality report").wait_for()
     agent_tools.get_by_role("link", name="Questions & skills").click()
-    page.get_by_role("button", name="What is total item revenue?", exact=True).click()
-    assert page.locator("#question").input_value() == "What is total item revenue?"
+    example = "How many delivered orders were there in each month of 2017?"
+    page.get_by_role("button", name=example, exact=True).click()
+    assert page.locator("#question").input_value() == example
     top_categories = "Show the top 10 product categories by item revenue in 2018."
     page.get_by_label("Business question").fill(top_categories)
     with page.expect_response("**/api/query") as query:

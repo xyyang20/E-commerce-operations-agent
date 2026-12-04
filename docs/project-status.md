@@ -9,7 +9,7 @@ The November 19, 2026 check-in selected three outcomes from the original proposa
 | Agent | Typed plan, metric compiler, read-only worker, answer and evidence | HTTP contract, bounded repair, rejection and timeout tests |
 | Statistics | Order-level inference, review-record descriptions, calendar-day sensitivity, tests and intervals | Hand-counted fixture and two Olist contingency tables |
 | Workbench | Overview, questions, investigation, data dictionary, evaluation and history | Desktop/mobile browser, copy, export and keyboard checks |
-| Evaluation | 55 questions, raw-table references, offline coverage and real-model comparison runner | Verified CSV outputs. Real-model results and human review are pending. |
+| Evaluation | 55 questions, raw-table references, offline coverage and real-model comparison runner | Verified CSV outputs. Real-model results from December 3, 2026 are in the verification record. |
 | Deployment | Native launcher, Python/npm lock files, Docker and CI | Clean install and release checks |
 | Maintenance | Versioned source, run history, snapshot hashes, license and repeatable checks | Metric changes require corresponding dictionary, reference, test and report changes. |
 
@@ -23,4 +23,4 @@ The full workflow asks a model for a structured plan. The backend compiles the m
 
 The public source includes a reproducible synthetic generator and a version-pinned Olist import path. Independent aggregates over Olist CSVs confirmed the reported sales and review counts. Provider-specific accuracy, token consumption and timing still require a run on the chosen model. [Olist acceptance report](../evaluation/kaggle_olist/verified/REPORT.md)
 
-The English edition uses English navigation, demo prompts, documentation and a four-page course brief. The technical materials are ready for students to review. Actual team assignments and a first-person development reflection remain student inputs. [Editable course brief](course/project-update.md)
+The English edition uses English navigation, demo prompts, documentation and a course specification. The technical materials are ready for students to review. Actual team assignments and a first-person development reflection remain student inputs. [Final specification source](course/final-spec.md)
