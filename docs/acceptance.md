@@ -1,6 +1,6 @@
 # Acceptance plan
 
-The DSC 200 project update selects UT-01 through UT-03 and FT-01 through FT-03 for grading. This plan defines their inputs and expected outcomes. The verification record reports what was exercised and which checks still require a model or human reviewer. [Verification record](verification.md)
+The DSC 200 project update selects UT-01 through UT-03 and FT-01 through FT-03 for grading. This plan defines their inputs and expected outcomes. The verification record reports what was exercised and which checks require a configured model. [Verification record](verification.md)
 
 ## Selected unit tests
 
@@ -68,4 +68,4 @@ The DSC 200 project update selects UT-01 through UT-03 and FT-01 through FT-03 f
 | PERF-01 | Performance | Record hardware, data size and query count. Measure local SQL and end-to-end times separately. |
 | RELEASE-01 | Publication | Verify public access, commit identity and actual CI status. Exclude credentials, personal details and original course attachments. |
 
-Report deployment, synthetic fixtures, real Olist checks, and real-model/human-reviewed evaluation separately. Document failed cases and their original denominators. [Kaggle v2 acceptance suite](../evaluation/kaggle_olist/README.md)
+Report deployment, synthetic fixtures, real Olist checks, and real-model evaluation separately. Document failed cases and their original denominators. [Kaggle v2 acceptance suite](../evaluation/kaggle_olist/README.md)

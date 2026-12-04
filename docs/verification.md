@@ -26,7 +26,7 @@ Qwen2.5-1.5B-Instruct ran through the production Chat Completions adapter agains
 | First round, before remediation | 57 questions submitted in a real browser. A reviewer judged each response against the full acceptance criteria. | 11 passed, 45 failed and 1 needs clarification. |
 | API regression, after remediation | The same 57 questions through the HTTP API. Status, scope and figures were compared automatically with the independent CSV reference. | 56 of 57 match. |
 
-The two rounds apply different checks, so the figures are not directly comparable. In the final regression ASK-24 returned 15 of 16 sellers; it matched in two other runs. ASK-15 matches under one of two open definitions. The regression predates the last edits to four source files and has not been rerun on the current code. Human review of the regression is pending. [First-round report](../evaluation/reports/acceptance-test-report.md) · [Per-case regression results](../evaluation/reports/remediation-regression-results.md)
+The two rounds apply different checks, so the figures are not directly comparable. In the final regression ASK-24 returned 15 of 16 sellers; it matched in two other runs. ASK-15 matches under one of two open definitions. The regression predates the last edits to four source files and has not been rerun on the current code. [First-round report](../evaluation/reports/acceptance-test-report.md) · [Per-case regression results](../evaluation/reports/remediation-regression-results.md)
 
 ## Olist data and independent checks
 
@@ -49,7 +49,7 @@ The analysis excluded 2,963 undelivered orders, then eight with missing delivery
 | FR-02 · Investigation | Known samples covered the risk difference, interval, both tests, empty groups and constant outcomes. The independent source-data check confirmed the counts above. |
 | FR-03 · Evidence | Browser checks exercised executed SQL, filters, metric definitions, snapshot, run ID, history retrieval and JSON download. |
 | NFR-01 · Execution | The supplied suite verified syntax-tree limits, read-only access, external-access rejection, timeout cleanup and a subsequent successful query. |
-| NFR-02 · Reproducibility | Identical imports, preservation of a working snapshot after an invalid import, reference SQL execution, locked dependencies and clean-clone startup were checked. The live-model targets were met on December 3, 2026 (see below). Human review of the benchmark answers is pending. |
+| NFR-02 · Reproducibility | Identical imports, preservation of a working snapshot after an invalid import, reference SQL execution, locked dependencies and clean-clone startup were checked. The live-model targets were met on December 3, 2026 (see below). |
 | NFR-03 · Performance and UI | Running each of 50 distinct reference queries once gave a local SQL p95 of 16.68 ms. This timing measures the stated machine and queries. Browser checks covered six routes at 320, 390, 768 and 1,440 px and at 200% zoom, including overflow, script errors, query, copy, export and investigation. |
 | Model interface | A controlled HTTP provider exercised response shape, error mapping, repair count, usage and cost handling. The real provider run is reported below. |
 

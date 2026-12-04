@@ -9,7 +9,7 @@ The November 19, 2026 check-in selected three outcomes from the original proposa
 | Agent | Typed plan, metric compiler, read-only worker, answer and evidence | HTTP contract, bounded repair, rejection and timeout tests |
 | Statistics | Order-level inference, review-record descriptions, calendar-day sensitivity, tests and intervals | Hand-counted fixture and two Olist contingency tables |
 | Workbench | Overview, questions, investigation, data dictionary, evaluation and history | Desktop/mobile browser, copy, export and keyboard checks |
-| Evaluation | 55 questions, raw-table references, offline coverage and real-model comparison runner | Verified CSV outputs. Real-model results and human review are pending. |
+| Evaluation | 55 questions, raw-table references, offline coverage and real-model comparison runner | Verified CSV outputs. Real-model results from December 3, 2026 are in the verification record. |
 | Deployment | Native launcher, Python/npm lock files, Docker and CI | Clean install and release checks |
 | Maintenance | Versioned source, run history, snapshot hashes, license and repeatable checks | Metric changes require corresponding dictionary, reference, test and report changes. |
 

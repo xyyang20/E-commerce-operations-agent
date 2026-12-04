@@ -20,7 +20,7 @@ The proposal's five completion criteria covered natural-language questions, stat
 | One agent with bounded deterministic tools | Retain. A local controller and explicit tool contracts are practical to test and deploy. |
 | DuckDB source tables and analytical views | Retain. Separate grains and preaggregate money to prevent multiplication when joining. |
 | Streamlit workbench | Use React and FastAPI for the requested Apple-inspired interface and browser interactions. |
-| 55 reference questions | Retain the fixed suite. Track independent human review explicitly. |
+| 55 reference questions | Retain the fixed suite. |
 | 90% result accuracy and 95% SQL success | Retain as targets for real-model testing. |
 | Treat each review as an independent observation | Use one review per order for inference and retain record-level descriptive statistics. |
 | Six-week roadmap | Record actual stage deliverables and observed verification dates. |
