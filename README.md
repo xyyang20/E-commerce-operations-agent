@@ -6,7 +6,6 @@ Commerce Lens is the local workbench for the *E-commerce Operations Agent*. Ask 
 **The default is offline demo mode.** With the course dataset imported, all nine analysis skills run on real Olist records with no API key. A configured compatible model plans both free-form questions and skills selected in the workbench. The workbench identifies whether a particular run used a local skill or a provider.
 
 [Download the current complete project ZIP](https://github.com/xyyang20/E-commerce-operations-agent/archive/refs/heads/main.zip) · [Four-page course project update (PDF)](docs/course/project-update-spec.pdf) · [Original v1.0 walkthrough (MP4)](https://raw.githubusercontent.com/xyyang20/E-commerce-operations-agent/main/docs/media/K03-workbench.mp4)
-| Changes to the spec since Milestone 2, each with its reason | [Markdown](docs/spec-changes.md) |
 
 ![The English question workspace showing the skill directory and merchant scorecard scope](docs/images/analysis-skills.png)
 
@@ -146,6 +145,7 @@ In our first round of testing, only 11 out of 57 questions passed. As we tested 
 | Material | Location |
 |---|---|
 | Project update, requirements selected for grading, three UML diagrams and six selected tests | [PDF](docs/course/project-update-spec.pdf)|
+| Changes to the spec since Milestone 2, each with its reason | [Markdown](docs/spec-changes.md) |
 | Requirements, architecture and acceptance criteria | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
 | Data model, metric definitions and local operation | [Data dictionary](docs/data-dictionary.md) · [Operator guide](docs/operator-guide.md) |
 | Check-in status, limitations and design decisions | [Verification](docs/verification.md) · [Project status](docs/project-status.md) · [Design](DESIGN.md) · [Source review](docs/source-review.md) |
