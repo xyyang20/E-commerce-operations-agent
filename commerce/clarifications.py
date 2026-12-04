@@ -9,7 +9,7 @@ Reason = Literal[
     "ambiguous_seller_attribution", "ambiguous_delivery_duration", "ambiguous_percentile",
     "view_conversion_unavailable", "refunds_unavailable", "margin_unavailable",
     "current_inventory_unavailable", "promotion_attribution_unavailable", "replenishment_inputs_unavailable",
-    "unsupported_scope",
+    "causal_claim_unavailable", "unsupported_scope",
 ]
 
 MESSAGES = {
@@ -40,6 +40,10 @@ MESSAGES = {
         "补货量还需要在库、在途、预计需求和交期。已交付销量可以作为历史需求线索。",
         "A replenishment quantity also needs stock on hand, inbound stock, expected demand, and lead times. Delivered units provide historical demand evidence.",
     ),
+    "causal_claim_unavailable": (
+        "历史订单只能展示关联和分布，无法确定原因。可以改问两组的差异，或某项指标的构成。",
+        "Historical orders can show associations and breakdowns, not causes. Ask for a comparison between groups or a breakdown of a metric instead.",
+    ),
     "unsupported_scope": ("当前查询方法无法覆盖要求的全部指标和筛选。",
                            "The available query methods cannot cover all of the requested metrics and filters."),
 }
@@ -54,12 +58,21 @@ _PROMOTION = re.compile(r"\b(coupons?|vouchers?|discounts?|promotions?|subsid(?:
 _ATTRIBUTION = re.compile(r"\b(caus\w*|incremental|uplift|lift|counterfactual|randomi[sz]ed|control group)\b|因果|增量|额外销量|带来.{0,8}(销量|成交)|对照组|随机分组", re.I)
 
 
+# The wording check below decides this reason; the model is not offered the code,
+# so it cannot use it to decline a breakdown such as "why did revenue change".
+# A question that asks for a cause. Descriptive skills must not answer it as if
+# their counts were an explanation.
+_CAUSAL = re.compile(r"\bcaus(?:e[sd]?|ing|al|ation)\b|导致|因果", re.I)
+
+
 def missing_data(question):
     reasons = [reason for reason, pattern in _MISSING if re.search(pattern, question, re.I)]
     if _PROMOTION.search(question) and _ATTRIBUTION.search(question):
         reasons.append("promotion_attribution_unavailable")
         if re.search(r"补货|replenish|reorder", question, re.I):
             reasons.append("replenishment_inputs_unavailable")
+    elif _CAUSAL.search(question):
+        reasons.append("causal_claim_unavailable")
     return reasons
 
 

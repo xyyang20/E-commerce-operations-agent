@@ -219,6 +219,26 @@ def test_unobserved_promotion_effect_cannot_run_as_sql_or_skill(db, provider):
     assert ask(db, "Show item revenue for delivered orders.")["status"] == "ok"
 
 
+def test_causal_question_is_not_answered_by_a_descriptive_skill(db, provider):
+    # Benchmark Q52: the model routed a "what caused" question to the review
+    # diagnosis skill, which returned descriptive counts with status ok.
+    queue, _ = provider
+    for question in ["What caused buyer anxiety in 2018?", "是什么导致了2018年买家焦虑？"]:
+        for proposed in [{"intent": "skill", "skill_id": "reviews-aftercare", "year": 2018},
+                         {"intent": "reviews", "metric": "negative_rate", "year": 2018}]:
+            queue.append((200, proposed, None))
+            result = ask(db, question)
+            assert result["status"] == "clarification_required" and result["table"] == []
+            assert result["evidence"]["clarification_reasons"] == ["causal_claim_unavailable"]
+            assert not result["evidence"]["sql_success"]
+    # The promotion case keeps its more specific explanation.
+    queue.append((200, {"intent": "sales", "metric": "item_revenue"}, None))
+    result = ask(db, "Estimate the causal effect of our voucher campaign on order revenue.")
+    assert result["evidence"]["clarification_reasons"] == ["promotion_attribution_unavailable"]
+    queue.append((200, {"intent": "sales", "metric": "item_revenue"}, None))
+    assert ask(db, "Show item revenue for delivered orders.")["status"] == "ok"
+
+
 def test_model_blank_optional_dates_keep_the_ui_window(db, provider):
     queue, _ = provider
     queue.append((200, {"intent": "sales", "metric": "order_count", "start": "", "end": ""}, None))

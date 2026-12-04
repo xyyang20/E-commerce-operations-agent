@@ -165,7 +165,7 @@ def complete(question, variant, start, end, *, correction=None, selected_skill=N
             system = _SELECTED + json.dumps({k: spec[k] for k in ("id", "scope", "steps")})
         else:
             system += _METRIC_ROUTES + routing_catalog()
-            system += "\nClarification reason codes: " + ", ".join(MESSAGES)
+            system += "\nClarification reason codes: " + ", ".join(code for code in MESSAGES if code != "causal_claim_unavailable")
             system += "\nGuided skill routes. Copy one of these shapes, add explicit dates only if requested.\n"
             for spec in available:
                 route = json.dumps({"intent": "skill", "skill_id": spec["id"]})
