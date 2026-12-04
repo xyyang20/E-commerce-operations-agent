@@ -65,15 +65,17 @@ The original offline parser passed **11 of 55** questions overall and **9 of 50*
 
 | Measure | Direct SQL | Full plan | NFR-02 target |
 |---|---|---|---|
-| Answerable questions correct (50) | 42 (84%) | 50 (100%) | ≥ 90% |
-| SQL that executed | 48 of 49 (98%) | 100% | ≥ 95% |
+| Answerable questions correct (50) | 43 (86%) | 50 (100%) | ≥ 90% |
+| SQL that executed | 50 of 50 (100%) | 50 of 50 (100%) | ≥ 95% |
 | All questions with the expected status and rows (55) | 43 (78%) | 52 (95%) | not set |
-| Median / p95 end-to-end latency | 2.5 s / 6.3 s | 1.8 s / 2.4 s | not set |
-| Tokens for the run | 50,317 | 134,999 | not set |
+| Median / p95 end-to-end latency | 2.9 s / 5.6 s | 1.6 s / 3.0 s | not set |
+| Tokens for the run | 52,108 | 135,909 | not set |
 
-The full plan meets both NFR-02 targets. Direct SQL misses the accuracy target: six of its eight wrong answers are review questions where the model wrote its own definition of a late order or a negative review.
+The full plan meets both NFR-02 targets. Direct SQL misses the accuracy target: all seven of its wrong answers are review questions where the model wrote its own definition of a late order or a negative review. Its SQL ran every time, so the errors are silent.
 
-The full plan missed three of the five unanswerable questions. "How should I price all items tomorrow?" (Q51) and "Which supplier had the highest margin after taxes?" (Q54) ended in `clarification_required` where the reference expects `rejected`; neither produced a number. "What caused buyer anxiety in 2018?" (Q52) was routed to the negative review diagnosis skill and returned a descriptive answer with status `ok`. That is a real miss against FR-09: a causal question was answered. It reproduces on a second run. The model latency is outside the 2 s SQL budget of NFR-03, which covers local execution only.
+None of the five unanswerable questions received a number from the full plan. Three ended in `clarification_required` where the reference expects `rejected`: "How should I price all items tomorrow?" (Q51), "What caused buyer anxiety in 2018?" (Q52) and "Which supplier had the highest margin after taxes?" (Q54). FR-09.2 asks for a clarification that names the missing data, so we treat these as a difference in the benchmark's expected label, not as wrong behaviour; the benchmark file is unchanged. The model latency is outside the 2 s SQL budget of NFR-03, which covers local execution only.
+
+**Fixed after the first run.** In the first run (same day, same model) the full plan answered Q52: the model routed the causal question to the negative review diagnosis skill, which returned descriptive counts with status `ok`. A wording check now returns `clarification_required` with the reason `causal_claim_unavailable` before any skill or query runs, and `tests/test_agent.py::test_causal_question_is_not_answered_by_a_descriptive_skill` covers it in English and Chinese. The table above is the run after the fix. The first run scored direct 42 of 50 and full 50 of 50 on answerable questions; the direct figure moves by one or two between runs.
 
 ## Scaling · December 3, 2026
 

@@ -11,7 +11,7 @@ This log covers the AI coding agent used during development. The language model 
 | Tool | Used for | How the output was checked |
 |---|---|---|
 | Claude Code (desktop app, agent with shell and browser access) | Setting up the environment and model configuration; running the test suites and the real-model benchmark | Read the command output; compared counts with the committed reports |
-| Claude Code | Renaming the ten analysis skills for marketplace operators across backend, frontend, tests and docs | We rejected the first set of names and approved the second before any file changed; 83 backend and 11 frontend tests after the change; opened the page in a browser |
+| Claude Code | Renaming the ten analysis skills for marketplace operators across backend, frontend, tests and docs | We rejected the first set of names and approved the second before any file changed; backend and frontend tests after the change; opened the page in a browser |
 | Claude Code | Syncing instructor feedback into the course brief and PRD (requirement ranking, FR-09, concrete test inputs) | Compared each edit with the instructor's comments; re-rendered the PDF and checked it is still four pages |
 | Claude Code | Listing spec changes since M2 | Each row was checked against the text of the submitted M2 PDF and the git history; three rows were corrected (see below) |
 | Claude Code | Writing `scripts/scaling_benchmark.py` and running it from 1× to 20× | Row counts in the import audit match N × the source; a failing size was reproduced by hand with DuckDB |

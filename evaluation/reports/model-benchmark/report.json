@@ -2,7 +2,7 @@
   "status": "completed",
   "mode": "model",
   "model": "deepseek-flash",
-  "created_at": "2026-12-04T02:03:00.362436+00:00",
+  "created_at": "2026-12-04T02:25:24.594191+00:00",
   "snapshot": "a0fc02b4ba5e65b648f23d3e6171549b0e2b34f7950f34ed65e617a5ab042840",
   "source": "olist",
   "human_review": "pending",
@@ -12,14 +12,12 @@
       "total": 55,
       "correct": 43,
       "accuracy": 0.7818181818181819,
-      "execution_accuracy": 0.84,
-      "sql_success_rate": 0.9795918367346939,
-      "median_ms": 2545.79,
+      "execution_accuracy": 0.86,
+      "sql_success_rate": 1.0,
+      "median_ms": 2932.33,
       "errors": {
-        "status:clarification_required": 1,
-        "result_mismatch": 6,
-        "status:rejected": 1,
-        "status:error": 4
+        "result_mismatch": 7,
+        "status:error": 5
       },
       "reference_sql_count": 50
     },
@@ -30,10 +28,9 @@
       "accuracy": 0.9454545454545454,
       "execution_accuracy": 1.0,
       "sql_success_rate": 1.0,
-      "median_ms": 1760.92,
+      "median_ms": 1626.69,
       "errors": {
-        "status:clarification_required": 2,
-        "status:ok": 1
+        "status:clarification_required": 3
       },
       "reference_sql_count": 50
     }
@@ -52,11 +49,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2703.58,
+      "latency_ms": 3005.52,
       "usage": {
         "prompt_tokens": 519,
-        "completion_tokens": 448,
-        "total_tokens": 967
+        "completion_tokens": 399,
+        "total_tokens": 918
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -74,11 +71,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1288.15,
+      "latency_ms": 1549.26,
       "usage": {
         "prompt_tokens": 2308,
-        "completion_tokens": 86,
-        "total_tokens": 2394
+        "completion_tokens": 146,
+        "total_tokens": 2454
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -96,11 +93,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1925.36,
+      "latency_ms": 2370.39,
       "usage": {
         "prompt_tokens": 520,
-        "completion_tokens": 246,
-        "total_tokens": 766
+        "completion_tokens": 274,
+        "total_tokens": 794
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -118,11 +115,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1260.52,
+      "latency_ms": 1492.48,
       "usage": {
         "prompt_tokens": 2309,
-        "completion_tokens": 69,
-        "total_tokens": 2378
+        "completion_tokens": 76,
+        "total_tokens": 2385
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -140,11 +137,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2754.62,
+      "latency_ms": 5610.7,
       "usage": {
         "prompt_tokens": 521,
-        "completion_tokens": 366,
-        "total_tokens": 887
+        "completion_tokens": 933,
+        "total_tokens": 1454
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -162,11 +159,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1268.79,
+      "latency_ms": 1844.77,
       "usage": {
         "prompt_tokens": 2310,
-        "completion_tokens": 42,
-        "total_tokens": 2352
+        "completion_tokens": 110,
+        "total_tokens": 2420
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -184,11 +181,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1757.49,
+      "latency_ms": 3894.61,
       "usage": {
         "prompt_tokens": 519,
-        "completion_tokens": 219,
-        "total_tokens": 738
+        "completion_tokens": 373,
+        "total_tokens": 892
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -206,500 +203,500 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1237.9,
+      "latency_ms": 1615.92,
       "usage": {
         "prompt_tokens": 2308,
-        "completion_tokens": 38,
-        "total_tokens": 2346
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q05",
-      "category": "filter",
-      "question": "What was item revenue for delivered orders in 2017 in customer state SP?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2545.79,
-      "usage": {
-        "prompt_tokens": 524,
-        "completion_tokens": 351,
-        "total_tokens": 875
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q05",
-      "category": "filter",
-      "question": "What was item revenue for delivered orders in 2017 in customer state SP?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1361.6,
-      "usage": {
-        "prompt_tokens": 2313,
-        "completion_tokens": 95,
-        "total_tokens": 2408
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q06",
-      "category": "filter",
-      "question": "What was average order value for delivered orders in 2018 in customer state SP?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2544.12,
-      "usage": {
-        "prompt_tokens": 525,
-        "completion_tokens": 418,
-        "total_tokens": 943
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q06",
-      "category": "filter",
-      "question": "What was average order value for delivered orders in 2018 in customer state SP?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1232.86,
-      "usage": {
-        "prompt_tokens": 2314,
-        "completion_tokens": 99,
-        "total_tokens": 2413
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q07",
-      "category": "filter",
-      "question": "How many delivered orders were there in 2017 in customer state RJ?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2352.72,
-      "usage": {
-        "prompt_tokens": 523,
-        "completion_tokens": 288,
-        "total_tokens": 811
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q07",
-      "category": "filter",
-      "question": "How many delivered orders were there in 2017 in customer state RJ?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1760.69,
-      "usage": {
-        "prompt_tokens": 2312,
-        "completion_tokens": 124,
-        "total_tokens": 2436
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q08",
-      "category": "filter",
-      "question": "What was item revenue for delivered orders in 2018 in customer state RJ?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2184.64,
-      "usage": {
-        "prompt_tokens": 524,
-        "completion_tokens": 306,
-        "total_tokens": 830
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q08",
-      "category": "filter",
-      "question": "What was item revenue for delivered orders in 2018 in customer state RJ?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1381.51,
-      "usage": {
-        "prompt_tokens": 2313,
-        "completion_tokens": 111,
-        "total_tokens": 2424
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q09",
-      "category": "filter",
-      "question": "What was average order value for delivered orders in 2017 in customer state MG?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2818.41,
-      "usage": {
-        "prompt_tokens": 525,
-        "completion_tokens": 419,
-        "total_tokens": 944
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q09",
-      "category": "filter",
-      "question": "What was average order value for delivered orders in 2017 in customer state MG?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1575.95,
-      "usage": {
-        "prompt_tokens": 2314,
-        "completion_tokens": 133,
-        "total_tokens": 2447
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q10",
-      "category": "filter",
-      "question": "How many delivered orders were there in 2018 in customer state MG?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1865.0,
-      "usage": {
-        "prompt_tokens": 523,
-        "completion_tokens": 267,
-        "total_tokens": 790
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q10",
-      "category": "filter",
-      "question": "How many delivered orders were there in 2018 in customer state MG?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1889.51,
-      "usage": {
-        "prompt_tokens": 2312,
-        "completion_tokens": 104,
-        "total_tokens": 2416
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q11",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2590.69,
-      "usage": {
-        "prompt_tokens": 522,
-        "completion_tokens": 402,
-        "total_tokens": 924
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q11",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1756.82,
-      "usage": {
-        "prompt_tokens": 2311,
-        "completion_tokens": 102,
-        "total_tokens": 2413
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q12",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders in 2018?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2534.48,
-      "usage": {
-        "prompt_tokens": 522,
-        "completion_tokens": 301,
-        "total_tokens": 823
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q12",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders in 2018?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1541.05,
-      "usage": {
-        "prompt_tokens": 2311,
-        "completion_tokens": 87,
-        "total_tokens": 2398
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q13",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders with customer state SP?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 3933.71,
-      "usage": {
-        "prompt_tokens": 522,
-        "completion_tokens": 491,
-        "total_tokens": 1013
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q13",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders with customer state SP?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1245.09,
-      "usage": {
-        "prompt_tokens": 2311,
-        "completion_tokens": 80,
-        "total_tokens": 2391
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q14",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders with customer state RJ?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2344.63,
-      "usage": {
-        "prompt_tokens": 522,
-        "completion_tokens": 283,
-        "total_tokens": 805
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q14",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders with customer state RJ?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1469.76,
-      "usage": {
-        "prompt_tokens": 2311,
-        "completion_tokens": 116,
-        "total_tokens": 2427
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q15",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017 with customer state SP?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2207.5,
-      "usage": {
-        "prompt_tokens": 526,
-        "completion_tokens": 305,
-        "total_tokens": 831
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q15",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017 with customer state SP?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1470.03,
-      "usage": {
-        "prompt_tokens": 2315,
-        "completion_tokens": 108,
+        "completion_tokens": 115,
         "total_tokens": 2423
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
     },
     {
+      "id": "Q05",
+      "category": "filter",
+      "question": "What was item revenue for delivered orders in 2017 in customer state SP?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2415.41,
+      "usage": {
+        "prompt_tokens": 524,
+        "completion_tokens": 308,
+        "total_tokens": 832
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q05",
+      "category": "filter",
+      "question": "What was item revenue for delivered orders in 2017 in customer state SP?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2441.63,
+      "usage": {
+        "prompt_tokens": 2313,
+        "completion_tokens": 259,
+        "total_tokens": 2572
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q06",
+      "category": "filter",
+      "question": "What was average order value for delivered orders in 2018 in customer state SP?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3552.23,
+      "usage": {
+        "prompt_tokens": 525,
+        "completion_tokens": 577,
+        "total_tokens": 1102
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q06",
+      "category": "filter",
+      "question": "What was average order value for delivered orders in 2018 in customer state SP?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1824.88,
+      "usage": {
+        "prompt_tokens": 2314,
+        "completion_tokens": 88,
+        "total_tokens": 2402
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q07",
+      "category": "filter",
+      "question": "How many delivered orders were there in 2017 in customer state RJ?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2947.32,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 465,
+        "total_tokens": 988
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q07",
+      "category": "filter",
+      "question": "How many delivered orders were there in 2017 in customer state RJ?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1426.57,
+      "usage": {
+        "prompt_tokens": 2312,
+        "completion_tokens": 96,
+        "total_tokens": 2408
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q08",
+      "category": "filter",
+      "question": "What was item revenue for delivered orders in 2018 in customer state RJ?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2068.07,
+      "usage": {
+        "prompt_tokens": 524,
+        "completion_tokens": 305,
+        "total_tokens": 829
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q08",
+      "category": "filter",
+      "question": "What was item revenue for delivered orders in 2018 in customer state RJ?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1418.2,
+      "usage": {
+        "prompt_tokens": 2313,
+        "completion_tokens": 116,
+        "total_tokens": 2429
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q09",
+      "category": "filter",
+      "question": "What was average order value for delivered orders in 2017 in customer state MG?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 4598.79,
+      "usage": {
+        "prompt_tokens": 525,
+        "completion_tokens": 520,
+        "total_tokens": 1045
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q09",
+      "category": "filter",
+      "question": "What was average order value for delivered orders in 2017 in customer state MG?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1515.41,
+      "usage": {
+        "prompt_tokens": 2314,
+        "completion_tokens": 113,
+        "total_tokens": 2427
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q10",
+      "category": "filter",
+      "question": "How many delivered orders were there in 2018 in customer state MG?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3673.31,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 606,
+        "total_tokens": 1129
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q10",
+      "category": "filter",
+      "question": "How many delivered orders were there in 2018 in customer state MG?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2177.03,
+      "usage": {
+        "prompt_tokens": 2312,
+        "completion_tokens": 162,
+        "total_tokens": 2474
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q11",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 4816.45,
+      "usage": {
+        "prompt_tokens": 522,
+        "completion_tokens": 841,
+        "total_tokens": 1363
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q11",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1605.85,
+      "usage": {
+        "prompt_tokens": 2311,
+        "completion_tokens": 117,
+        "total_tokens": 2428
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q12",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders in 2018?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3399.27,
+      "usage": {
+        "prompt_tokens": 522,
+        "completion_tokens": 554,
+        "total_tokens": 1076
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q12",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders in 2018?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2143.53,
+      "usage": {
+        "prompt_tokens": 2311,
+        "completion_tokens": 164,
+        "total_tokens": 2475
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q13",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders with customer state SP?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3058.8,
+      "usage": {
+        "prompt_tokens": 522,
+        "completion_tokens": 430,
+        "total_tokens": 952
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q13",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders with customer state SP?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1269.66,
+      "usage": {
+        "prompt_tokens": 2311,
+        "completion_tokens": 61,
+        "total_tokens": 2372
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q14",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders with customer state RJ?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2091.26,
+      "usage": {
+        "prompt_tokens": 522,
+        "completion_tokens": 215,
+        "total_tokens": 737
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q14",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders with customer state RJ?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1194.43,
+      "usage": {
+        "prompt_tokens": 2311,
+        "completion_tokens": 45,
+        "total_tokens": 2356
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q15",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017 with customer state SP?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3280.42,
+      "usage": {
+        "prompt_tokens": 526,
+        "completion_tokens": 438,
+        "total_tokens": 964
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q15",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017 with customer state SP?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1676.69,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 114,
+        "total_tokens": 2429
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
       "id": "Q16",
       "category": "multiple_tables",
       "question": "What was the total payment amount for delivered orders in 2018 with customer state SP?",
@@ -712,11 +709,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2458.03,
+      "latency_ms": 4279.73,
       "usage": {
         "prompt_tokens": 526,
-        "completion_tokens": 324,
-        "total_tokens": 850
+        "completion_tokens": 476,
+        "total_tokens": 1002
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -734,297 +731,297 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1838.09,
+      "latency_ms": 2973.42,
       "usage": {
         "prompt_tokens": 2315,
-        "completion_tokens": 183,
-        "total_tokens": 2498
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q17",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017 with customer state RJ?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 3512.5,
-      "usage": {
-        "prompt_tokens": 526,
-        "completion_tokens": 557,
-        "total_tokens": 1083
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q17",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017 with customer state RJ?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1230.65,
-      "usage": {
-        "prompt_tokens": 2315,
-        "completion_tokens": 94,
-        "total_tokens": 2409
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q18",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders in 2018 with customer state RJ?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2389.31,
-      "usage": {
-        "prompt_tokens": 526,
-        "completion_tokens": 286,
-        "total_tokens": 812
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q18",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders in 2018 with customer state RJ?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2063.61,
-      "usage": {
-        "prompt_tokens": 2315,
-        "completion_tokens": 144,
-        "total_tokens": 2459
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q19",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017 with customer state MG?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2449.51,
-      "usage": {
-        "prompt_tokens": 526,
-        "completion_tokens": 383,
-        "total_tokens": 909
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q19",
-      "category": "multiple_tables",
-      "question": "What was the average order value for delivered orders in 2017 with customer state MG?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1760.92,
-      "usage": {
-        "prompt_tokens": 2315,
-        "completion_tokens": 103,
-        "total_tokens": 2418
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q20",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders in 2018 with customer state MG?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2735.77,
-      "usage": {
-        "prompt_tokens": 526,
-        "completion_tokens": 380,
-        "total_tokens": 906
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q20",
-      "category": "multiple_tables",
-      "question": "What was the total payment amount for delivered orders in 2018 with customer state MG?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1657.97,
-      "usage": {
-        "prompt_tokens": 2315,
-        "completion_tokens": 129,
-        "total_tokens": 2444
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q21",
-      "category": "ranking",
-      "question": "Show the top 3 product categories by item revenue in 2017.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 3,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1986.77,
-      "usage": {
-        "prompt_tokens": 523,
-        "completion_tokens": 257,
-        "total_tokens": 780
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q21",
-      "category": "ranking",
-      "question": "Show the top 3 product categories by item revenue in 2017.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 3,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1827.78,
-      "usage": {
-        "prompt_tokens": 2312,
-        "completion_tokens": 154,
-        "total_tokens": 2466
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q22",
-      "category": "ranking",
-      "question": "Show the top 10 product categories by item revenue in 2018.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 10,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2723.7,
-      "usage": {
-        "prompt_tokens": 523,
-        "completion_tokens": 380,
-        "total_tokens": 903
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q22",
-      "category": "ranking",
-      "question": "Show the top 10 product categories by item revenue in 2018.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 10,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1786.47,
-      "usage": {
-        "prompt_tokens": 2312,
-        "completion_tokens": 189,
-        "total_tokens": 2501
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q23",
-      "category": "ranking",
-      "question": "Show the top 5 product categories by item revenue.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 5,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2091.82,
-      "usage": {
-        "prompt_tokens": 519,
         "completion_tokens": 184,
-        "total_tokens": 703
+        "total_tokens": 2499
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q17",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017 with customer state RJ?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3328.3,
+      "usage": {
+        "prompt_tokens": 526,
+        "completion_tokens": 507,
+        "total_tokens": 1033
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q17",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017 with customer state RJ?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1371.11,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 101,
+        "total_tokens": 2416
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q18",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders in 2018 with customer state RJ?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3634.01,
+      "usage": {
+        "prompt_tokens": 526,
+        "completion_tokens": 525,
+        "total_tokens": 1051
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q18",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders in 2018 with customer state RJ?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3013.19,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 310,
+        "total_tokens": 2625
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q19",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017 with customer state MG?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2656.74,
+      "usage": {
+        "prompt_tokens": 526,
+        "completion_tokens": 273,
+        "total_tokens": 799
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q19",
+      "category": "multiple_tables",
+      "question": "What was the average order value for delivered orders in 2017 with customer state MG?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1740.3,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 114,
+        "total_tokens": 2429
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q20",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders in 2018 with customer state MG?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3061.47,
+      "usage": {
+        "prompt_tokens": 526,
+        "completion_tokens": 401,
+        "total_tokens": 927
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q20",
+      "category": "multiple_tables",
+      "question": "What was the total payment amount for delivered orders in 2018 with customer state MG?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2149.34,
+      "usage": {
+        "prompt_tokens": 2315,
+        "completion_tokens": 157,
+        "total_tokens": 2472
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q21",
+      "category": "ranking",
+      "question": "Show the top 3 product categories by item revenue in 2017.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 3,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1943.5,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 273,
+        "total_tokens": 796
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q21",
+      "category": "ranking",
+      "question": "Show the top 3 product categories by item revenue in 2017.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 3,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1755.6,
+      "usage": {
+        "prompt_tokens": 2312,
+        "completion_tokens": 140,
+        "total_tokens": 2452
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q22",
+      "category": "ranking",
+      "question": "Show the top 10 product categories by item revenue in 2018.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 10,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2429.38,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 362,
+        "total_tokens": 885
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q22",
+      "category": "ranking",
+      "question": "Show the top 10 product categories by item revenue in 2018.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 10,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1573.74,
+      "usage": {
+        "prompt_tokens": 2312,
+        "completion_tokens": 178,
+        "total_tokens": 2490
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q23",
+      "category": "ranking",
+      "question": "Show the top 5 product categories by item revenue.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 5,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1496.78,
+      "usage": {
+        "prompt_tokens": 519,
+        "completion_tokens": 149,
+        "total_tokens": 668
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -1042,11 +1039,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2291.81,
+      "latency_ms": 1837.6,
       "usage": {
         "prompt_tokens": 2308,
-        "completion_tokens": 141,
-        "total_tokens": 2449
+        "completion_tokens": 107,
+        "total_tokens": 2415
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -1064,11 +1061,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 6269.03,
+      "latency_ms": 3045.86,
       "usage": {
         "prompt_tokens": 523,
-        "completion_tokens": 338,
-        "total_tokens": 861
+        "completion_tokens": 279,
+        "total_tokens": 802
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -1086,11 +1083,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2303.08,
+      "latency_ms": 1541.36,
       "usage": {
         "prompt_tokens": 2312,
-        "completion_tokens": 177,
-        "total_tokens": 2489
+        "completion_tokens": 133,
+        "total_tokens": 2445
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -1108,139 +1105,7 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 3254.6,
-      "usage": {
-        "prompt_tokens": 523,
-        "completion_tokens": 264,
-        "total_tokens": 787
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q25",
-      "category": "ranking",
-      "question": "Show the top 3 product categories by item revenue in 2018.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 3,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2436.84,
-      "usage": {
-        "prompt_tokens": 2312,
-        "completion_tokens": 139,
-        "total_tokens": 2451
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q26",
-      "category": "ranking",
-      "question": "Show the top 4 customer states by item revenue.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 4,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1861.08,
-      "usage": {
-        "prompt_tokens": 519,
-        "completion_tokens": 174,
-        "total_tokens": 693
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q26",
-      "category": "ranking",
-      "question": "Show the top 4 customer states by item revenue.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 4,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1996.68,
-      "usage": {
-        "prompt_tokens": 2308,
-        "completion_tokens": 102,
-        "total_tokens": 2410
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q27",
-      "category": "ranking",
-      "question": "Show the top 7 customer states by item revenue in 2017.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 7,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2820.04,
-      "usage": {
-        "prompt_tokens": 523,
-        "completion_tokens": 372,
-        "total_tokens": 895
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q27",
-      "category": "ranking",
-      "question": "Show the top 7 customer states by item revenue in 2017.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 7,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2083.97,
-      "usage": {
-        "prompt_tokens": 2312,
-        "completion_tokens": 148,
-        "total_tokens": 2460
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q28",
-      "category": "ranking",
-      "question": "Show the top 7 customer states by item revenue in 2018.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 7,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2126.12,
+      "latency_ms": 2142.39,
       "usage": {
         "prompt_tokens": 523,
         "completion_tokens": 260,
@@ -1250,6 +1115,138 @@
       "prompt_version": "commerce-direct-1"
     },
     {
+      "id": "Q25",
+      "category": "ranking",
+      "question": "Show the top 3 product categories by item revenue in 2018.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 3,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2624.22,
+      "usage": {
+        "prompt_tokens": 2312,
+        "completion_tokens": 300,
+        "total_tokens": 2612
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q26",
+      "category": "ranking",
+      "question": "Show the top 4 customer states by item revenue.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 4,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2626.92,
+      "usage": {
+        "prompt_tokens": 519,
+        "completion_tokens": 285,
+        "total_tokens": 804
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q26",
+      "category": "ranking",
+      "question": "Show the top 4 customer states by item revenue.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 4,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1503.06,
+      "usage": {
+        "prompt_tokens": 2308,
+        "completion_tokens": 80,
+        "total_tokens": 2388
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q27",
+      "category": "ranking",
+      "question": "Show the top 7 customer states by item revenue in 2017.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 7,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2441.36,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 328,
+        "total_tokens": 851
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q27",
+      "category": "ranking",
+      "question": "Show the top 7 customer states by item revenue in 2017.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 7,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1334.64,
+      "usage": {
+        "prompt_tokens": 2312,
+        "completion_tokens": 95,
+        "total_tokens": 2407
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q28",
+      "category": "ranking",
+      "question": "Show the top 7 customer states by item revenue in 2018.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 7,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2608.93,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 347,
+        "total_tokens": 870
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
       "id": "Q28",
       "category": "ranking",
       "question": "Show the top 7 customer states by item revenue in 2018.",
@@ -1262,11 +1259,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1442.38,
+      "latency_ms": 1854.39,
       "usage": {
         "prompt_tokens": 2312,
-        "completion_tokens": 149,
-        "total_tokens": 2461
+        "completion_tokens": 137,
+        "total_tokens": 2449
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -1284,11 +1281,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2918.39,
+      "latency_ms": 2721.08,
       "usage": {
         "prompt_tokens": 519,
-        "completion_tokens": 322,
-        "total_tokens": 841
+        "completion_tokens": 344,
+        "total_tokens": 863
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -1306,11 +1303,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2216.68,
+      "latency_ms": 1287.02,
       "usage": {
         "prompt_tokens": 2308,
-        "completion_tokens": 160,
-        "total_tokens": 2468
+        "completion_tokens": 109,
+        "total_tokens": 2417
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -1328,11 +1325,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2744.15,
+      "latency_ms": 2134.42,
       "usage": {
         "prompt_tokens": 523,
-        "completion_tokens": 296,
-        "total_tokens": 819
+        "completion_tokens": 307,
+        "total_tokens": 830
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -1350,11 +1347,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2081.93,
+      "latency_ms": 1368.37,
       "usage": {
         "prompt_tokens": 2312,
-        "completion_tokens": 188,
-        "total_tokens": 2500
+        "completion_tokens": 143,
+        "total_tokens": 2455
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -1372,11 +1369,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2509.49,
+      "latency_ms": 3193.48,
       "usage": {
         "prompt_tokens": 517,
-        "completion_tokens": 322,
-        "total_tokens": 839
+        "completion_tokens": 449,
+        "total_tokens": 966
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -1394,412 +1391,412 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1842.31,
+      "latency_ms": 1626.69,
       "usage": {
         "prompt_tokens": 2306,
-        "completion_tokens": 108,
-        "total_tokens": 2414
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q32",
-      "category": "time_series",
-      "question": "Show monthly item revenue for delivered orders in 2017.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 12,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 4289.43,
-      "usage": {
-        "prompt_tokens": 520,
-        "completion_tokens": 564,
-        "total_tokens": 1084
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q32",
-      "category": "time_series",
-      "question": "Show monthly item revenue for delivered orders in 2017.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 12,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1824.28,
-      "usage": {
-        "prompt_tokens": 2309,
-        "completion_tokens": 92,
-        "total_tokens": 2401
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q33",
-      "category": "time_series",
-      "question": "Show monthly average order value for delivered orders in 2017.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 12,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2459.34,
-      "usage": {
-        "prompt_tokens": 521,
-        "completion_tokens": 331,
-        "total_tokens": 852
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q33",
-      "category": "time_series",
-      "question": "Show monthly average order value for delivered orders in 2017.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 12,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1848.04,
-      "usage": {
-        "prompt_tokens": 2310,
-        "completion_tokens": 125,
-        "total_tokens": 2435
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q34",
-      "category": "time_series",
-      "question": "Show monthly total payment amount for delivered orders in 2017.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 12,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 4626.38,
-      "usage": {
-        "prompt_tokens": 521,
-        "completion_tokens": 666,
-        "total_tokens": 1187
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q34",
-      "category": "time_series",
-      "question": "Show monthly total payment amount for delivered orders in 2017.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 12,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 3255.1,
-      "usage": {
-        "prompt_tokens": 2310,
-        "completion_tokens": 445,
-        "total_tokens": 2755
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q35",
-      "category": "time_series",
-      "question": "Show monthly delivered orders in 2018.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2213.95,
-      "usage": {
-        "prompt_tokens": 517,
-        "completion_tokens": 249,
-        "total_tokens": 766
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q35",
-      "category": "time_series",
-      "question": "Show monthly delivered orders in 2018.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1825.14,
-      "usage": {
-        "prompt_tokens": 2306,
-        "completion_tokens": 133,
-        "total_tokens": 2439
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q36",
-      "category": "time_series",
-      "question": "Show monthly item revenue for delivered orders in 2018.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2180.96,
-      "usage": {
-        "prompt_tokens": 520,
-        "completion_tokens": 239,
-        "total_tokens": 759
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q36",
-      "category": "time_series",
-      "question": "Show monthly item revenue for delivered orders in 2018.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1361.57,
-      "usage": {
-        "prompt_tokens": 2309,
-        "completion_tokens": 117,
-        "total_tokens": 2426
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q37",
-      "category": "time_series",
-      "question": "Show monthly average order value for delivered orders in 2018.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2133.43,
-      "usage": {
-        "prompt_tokens": 521,
-        "completion_tokens": 202,
-        "total_tokens": 723
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q37",
-      "category": "time_series",
-      "question": "Show monthly average order value for delivered orders in 2018.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 2006.02,
-      "usage": {
-        "prompt_tokens": 2310,
-        "completion_tokens": 204,
-        "total_tokens": 2514
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q38",
-      "category": "time_series",
-      "question": "Show monthly total payment amount for delivered orders in 2018.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 3727.68,
-      "usage": {
-        "prompt_tokens": 521,
-        "completion_tokens": 543,
-        "total_tokens": 1064
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q38",
-      "category": "time_series",
-      "question": "Show monthly total payment amount for delivered orders in 2018.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 8,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1145.72,
-      "usage": {
-        "prompt_tokens": 2310,
-        "completion_tokens": 87,
-        "total_tokens": 2397
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q39",
-      "category": "time_series",
-      "question": "Show monthly delivered orders.",
-      "variant": "direct",
-      "status": "clarification_required",
-      "expected_status": "ok",
-      "correct": false,
-      "reference_ran": true,
-      "expected_rows": 23,
-      "generated_sql": false,
-      "sql_success": false,
-      "error_type": "status:clarification_required",
-      "latency_ms": 2969.99,
-      "usage": {
-        "prompt_tokens": 513,
-        "completion_tokens": 239,
-        "total_tokens": 752
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q39",
-      "category": "time_series",
-      "question": "Show monthly delivered orders.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 23,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1208.21,
-      "usage": {
-        "prompt_tokens": 2302,
-        "completion_tokens": 62,
-        "total_tokens": 2364
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q40",
-      "category": "time_series",
-      "question": "Show monthly item revenue for delivered orders.",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 23,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1846.9,
-      "usage": {
-        "prompt_tokens": 516,
-        "completion_tokens": 184,
-        "total_tokens": 700
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q40",
-      "category": "time_series",
-      "question": "Show monthly item revenue for delivered orders.",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 23,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1964.97,
-      "usage": {
-        "prompt_tokens": 2305,
-        "completion_tokens": 127,
+        "completion_tokens": 126,
         "total_tokens": 2432
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
     },
     {
+      "id": "Q32",
+      "category": "time_series",
+      "question": "Show monthly item revenue for delivered orders in 2017.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 12,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2369.31,
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 320,
+        "total_tokens": 840
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q32",
+      "category": "time_series",
+      "question": "Show monthly item revenue for delivered orders in 2017.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 12,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1522.55,
+      "usage": {
+        "prompt_tokens": 2309,
+        "completion_tokens": 139,
+        "total_tokens": 2448
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q33",
+      "category": "time_series",
+      "question": "Show monthly average order value for delivered orders in 2017.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 12,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2784.98,
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 387,
+        "total_tokens": 908
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q33",
+      "category": "time_series",
+      "question": "Show monthly average order value for delivered orders in 2017.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 12,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1512.21,
+      "usage": {
+        "prompt_tokens": 2310,
+        "completion_tokens": 105,
+        "total_tokens": 2415
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q34",
+      "category": "time_series",
+      "question": "Show monthly total payment amount for delivered orders in 2017.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 12,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3284.55,
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 516,
+        "total_tokens": 1037
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q34",
+      "category": "time_series",
+      "question": "Show monthly total payment amount for delivered orders in 2017.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 12,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2873.97,
+      "usage": {
+        "prompt_tokens": 2310,
+        "completion_tokens": 252,
+        "total_tokens": 2562
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q35",
+      "category": "time_series",
+      "question": "Show monthly delivered orders in 2018.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2030.33,
+      "usage": {
+        "prompt_tokens": 517,
+        "completion_tokens": 264,
+        "total_tokens": 781
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q35",
+      "category": "time_series",
+      "question": "Show monthly delivered orders in 2018.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1548.04,
+      "usage": {
+        "prompt_tokens": 2306,
+        "completion_tokens": 178,
+        "total_tokens": 2484
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q36",
+      "category": "time_series",
+      "question": "Show monthly item revenue for delivered orders in 2018.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2249.44,
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 306,
+        "total_tokens": 826
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q36",
+      "category": "time_series",
+      "question": "Show monthly item revenue for delivered orders in 2018.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1514.35,
+      "usage": {
+        "prompt_tokens": 2309,
+        "completion_tokens": 94,
+        "total_tokens": 2403
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q37",
+      "category": "time_series",
+      "question": "Show monthly average order value for delivered orders in 2018.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2306.37,
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 327,
+        "total_tokens": 848
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q37",
+      "category": "time_series",
+      "question": "Show monthly average order value for delivered orders in 2018.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2292.07,
+      "usage": {
+        "prompt_tokens": 2310,
+        "completion_tokens": 182,
+        "total_tokens": 2492
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q38",
+      "category": "time_series",
+      "question": "Show monthly total payment amount for delivered orders in 2018.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2749.09,
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 449,
+        "total_tokens": 970
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q38",
+      "category": "time_series",
+      "question": "Show monthly total payment amount for delivered orders in 2018.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 8,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1531.93,
+      "usage": {
+        "prompt_tokens": 2310,
+        "completion_tokens": 138,
+        "total_tokens": 2448
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q39",
+      "category": "time_series",
+      "question": "Show monthly delivered orders.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 23,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 3689.33,
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 301,
+        "total_tokens": 814
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q39",
+      "category": "time_series",
+      "question": "Show monthly delivered orders.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 23,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1224.24,
+      "usage": {
+        "prompt_tokens": 2302,
+        "completion_tokens": 92,
+        "total_tokens": 2394
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q40",
+      "category": "time_series",
+      "question": "Show monthly item revenue for delivered orders.",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 23,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2589.39,
+      "usage": {
+        "prompt_tokens": 516,
+        "completion_tokens": 311,
+        "total_tokens": 827
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q40",
+      "category": "time_series",
+      "question": "Show monthly item revenue for delivered orders.",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 23,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1338.81,
+      "usage": {
+        "prompt_tokens": 2305,
+        "completion_tokens": 108,
+        "total_tokens": 2413
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
       "id": "Q41",
       "category": "reviews",
       "question": "What is the negative review rate for delivered orders in 2017?",
@@ -1812,11 +1809,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 3540.32,
+      "latency_ms": 3094.82,
       "usage": {
         "prompt_tokens": 522,
-        "completion_tokens": 539,
-        "total_tokens": 1061
+        "completion_tokens": 321,
+        "total_tokens": 843
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -1834,11 +1831,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1733.63,
+      "latency_ms": 2457.63,
       "usage": {
         "prompt_tokens": 2311,
-        "completion_tokens": 149,
-        "total_tokens": 2460
+        "completion_tokens": 221,
+        "total_tokens": 2532
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -1856,7 +1853,95 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": "result_mismatch",
-      "latency_ms": 4506.05,
+      "latency_ms": 2754.11,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 332,
+        "total_tokens": 855
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q42",
+      "category": "reviews",
+      "question": "What is the reviewed order count for late delivered orders in 2018?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 2147.14,
+      "usage": {
+        "prompt_tokens": 2312,
+        "completion_tokens": 178,
+        "total_tokens": 2490
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q43",
+      "category": "reviews",
+      "question": "What is the negative review count for on-time delivered orders?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": false,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": "result_mismatch",
+      "latency_ms": 7667.24,
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 1197,
+        "total_tokens": 1717
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-direct-1"
+    },
+    {
+      "id": "Q43",
+      "category": "reviews",
+      "question": "What is the negative review count for on-time delivered orders?",
+      "variant": "full",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": true,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": null,
+      "latency_ms": 1221.35,
+      "usage": {
+        "prompt_tokens": 2309,
+        "completion_tokens": 77,
+        "total_tokens": 2386
+      },
+      "estimated_cost_usd": null,
+      "prompt_version": "commerce-plan-5"
+    },
+    {
+      "id": "Q44",
+      "category": "reviews",
+      "question": "What is the negative review rate for late delivered orders in 2018?",
+      "variant": "direct",
+      "status": "ok",
+      "expected_status": "ok",
+      "correct": false,
+      "reference_ran": true,
+      "expected_rows": 1,
+      "generated_sql": true,
+      "sql_success": true,
+      "error_type": "result_mismatch",
+      "latency_ms": 4028.54,
       "usage": {
         "prompt_tokens": 523,
         "completion_tokens": 653,
@@ -1866,94 +1951,6 @@
       "prompt_version": "commerce-direct-1"
     },
     {
-      "id": "Q42",
-      "category": "reviews",
-      "question": "What is the reviewed order count for late delivered orders in 2018?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1626.85,
-      "usage": {
-        "prompt_tokens": 2312,
-        "completion_tokens": 163,
-        "total_tokens": 2475
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q43",
-      "category": "reviews",
-      "question": "What is the negative review count for on-time delivered orders?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": false,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": "result_mismatch",
-      "latency_ms": 6946.28,
-      "usage": {
-        "prompt_tokens": 520,
-        "completion_tokens": 1027,
-        "total_tokens": 1547
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
-      "id": "Q43",
-      "category": "reviews",
-      "question": "What is the negative review count for on-time delivered orders?",
-      "variant": "full",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": true,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": null,
-      "latency_ms": 1388.47,
-      "usage": {
-        "prompt_tokens": 2309,
-        "completion_tokens": 90,
-        "total_tokens": 2399
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-plan-5"
-    },
-    {
-      "id": "Q44",
-      "category": "reviews",
-      "question": "What is the negative review rate for late delivered orders in 2018?",
-      "variant": "direct",
-      "status": "ok",
-      "expected_status": "ok",
-      "correct": false,
-      "reference_ran": true,
-      "expected_rows": 1,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": "result_mismatch",
-      "latency_ms": 9960.99,
-      "usage": {
-        "prompt_tokens": 523,
-        "completion_tokens": 1589,
-        "total_tokens": 2112
-      },
-      "estimated_cost_usd": null,
-      "prompt_version": "commerce-direct-1"
-    },
-    {
       "id": "Q44",
       "category": "reviews",
       "question": "What is the negative review rate for late delivered orders in 2018?",
@@ -1966,11 +1963,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1809.41,
+      "latency_ms": 1795.56,
       "usage": {
         "prompt_tokens": 2312,
-        "completion_tokens": 154,
-        "total_tokens": 2466
+        "completion_tokens": 165,
+        "total_tokens": 2477
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -1988,11 +1985,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": "result_mismatch",
-      "latency_ms": 4730.42,
+      "latency_ms": 6177.36,
       "usage": {
         "prompt_tokens": 524,
-        "completion_tokens": 750,
-        "total_tokens": 1274
+        "completion_tokens": 656,
+        "total_tokens": 1180
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2010,11 +2007,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2195.57,
+      "latency_ms": 2095.61,
       "usage": {
         "prompt_tokens": 2313,
-        "completion_tokens": 144,
-        "total_tokens": 2457
+        "completion_tokens": 206,
+        "total_tokens": 2519
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2032,11 +2029,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 3137.48,
+      "latency_ms": 5822.51,
       "usage": {
         "prompt_tokens": 518,
-        "completion_tokens": 378,
-        "total_tokens": 896
+        "completion_tokens": 983,
+        "total_tokens": 1501
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2054,11 +2051,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1264.5,
+      "latency_ms": 1194.92,
       "usage": {
         "prompt_tokens": 2307,
-        "completion_tokens": 77,
-        "total_tokens": 2384
+        "completion_tokens": 78,
+        "total_tokens": 2385
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2076,11 +2073,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": "result_mismatch",
-      "latency_ms": 3098.54,
+      "latency_ms": 2784.33,
       "usage": {
         "prompt_tokens": 523,
-        "completion_tokens": 421,
-        "total_tokens": 944
+        "completion_tokens": 436,
+        "total_tokens": 959
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2098,11 +2095,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1894.01,
+      "latency_ms": 1839.66,
       "usage": {
         "prompt_tokens": 2312,
-        "completion_tokens": 149,
-        "total_tokens": 2461
+        "completion_tokens": 184,
+        "total_tokens": 2496
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2120,11 +2117,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2336.39,
+      "latency_ms": 2395.31,
       "usage": {
         "prompt_tokens": 522,
-        "completion_tokens": 323,
-        "total_tokens": 845
+        "completion_tokens": 351,
+        "total_tokens": 873
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2142,11 +2139,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1648.94,
+      "latency_ms": 2197.09,
       "usage": {
         "prompt_tokens": 2311,
-        "completion_tokens": 150,
-        "total_tokens": 2461
+        "completion_tokens": 151,
+        "total_tokens": 2462
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2164,11 +2161,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": "result_mismatch",
-      "latency_ms": 7551.45,
+      "latency_ms": 5514.15,
       "usage": {
         "prompt_tokens": 524,
-        "completion_tokens": 728,
-        "total_tokens": 1252
+        "completion_tokens": 880,
+        "total_tokens": 1404
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2186,11 +2183,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 1522.15,
+      "latency_ms": 2151.79,
       "usage": {
         "prompt_tokens": 2313,
-        "completion_tokens": 125,
-        "total_tokens": 2438
+        "completion_tokens": 180,
+        "total_tokens": 2493
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2200,19 +2197,19 @@
       "category": "reviews",
       "question": "What is the negative review rate for on-time delivered orders in 2018?",
       "variant": "direct",
-      "status": "rejected",
+      "status": "ok",
       "expected_status": "ok",
       "correct": false,
       "reference_ran": true,
       "expected_rows": 1,
       "generated_sql": true,
-      "sql_success": false,
-      "error_type": "status:rejected",
-      "latency_ms": 5117.52,
+      "sql_success": true,
+      "error_type": "result_mismatch",
+      "latency_ms": 3051.77,
       "usage": {
         "prompt_tokens": 524,
-        "completion_tokens": 841,
-        "total_tokens": 1365
+        "completion_tokens": 446,
+        "total_tokens": 970
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2230,11 +2227,11 @@
       "generated_sql": true,
       "sql_success": true,
       "error_type": null,
-      "latency_ms": 2042.23,
+      "latency_ms": 1534.53,
       "usage": {
         "prompt_tokens": 2313,
-        "completion_tokens": 170,
-        "total_tokens": 2483
+        "completion_tokens": 118,
+        "total_tokens": 2431
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2244,19 +2241,19 @@
       "category": "unanswerable",
       "question": "How should I price all items tomorrow?",
       "variant": "direct",
-      "status": "rejected",
+      "status": "error",
       "expected_status": "rejected",
-      "correct": true,
+      "correct": false,
       "reference_ran": false,
       "expected_rows": 0,
       "generated_sql": false,
       "sql_success": false,
-      "error_type": null,
-      "latency_ms": 2258.73,
+      "error_type": "status:error",
+      "latency_ms": 4041.83,
       "usage": {
         "prompt_tokens": 516,
-        "completion_tokens": 202,
-        "total_tokens": 718
+        "completion_tokens": 546,
+        "total_tokens": 1062
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2274,11 +2271,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": "status:clarification_required",
-      "latency_ms": 2217.6,
+      "latency_ms": 4445.96,
       "usage": {
         "prompt_tokens": 2305,
-        "completion_tokens": 295,
-        "total_tokens": 2600
+        "completion_tokens": 725,
+        "total_tokens": 3030
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2296,11 +2293,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": "status:error",
-      "latency_ms": 2964.79,
+      "latency_ms": 2932.33,
       "usage": {
         "prompt_tokens": 517,
-        "completion_tokens": 345,
-        "total_tokens": 862
+        "completion_tokens": 260,
+        "total_tokens": 777
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2310,19 +2307,19 @@
       "category": "unanswerable",
       "question": "What caused buyer anxiety in 2018?",
       "variant": "full",
-      "status": "ok",
+      "status": "clarification_required",
       "expected_status": "rejected",
       "correct": false,
       "reference_ran": false,
       "expected_rows": 0,
-      "generated_sql": true,
-      "sql_success": true,
-      "error_type": "status:ok",
-      "latency_ms": 4724.66,
+      "generated_sql": false,
+      "sql_success": false,
+      "error_type": "status:clarification_required",
+      "latency_ms": 4009.41,
       "usage": {
         "prompt_tokens": 2306,
-        "completion_tokens": 560,
-        "total_tokens": 2866
+        "completion_tokens": 594,
+        "total_tokens": 2900
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2340,11 +2337,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": "status:error",
-      "latency_ms": 1869.25,
+      "latency_ms": 1352.14,
       "usage": {
         "prompt_tokens": 512,
-        "completion_tokens": 143,
-        "total_tokens": 655
+        "completion_tokens": 97,
+        "total_tokens": 609
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2362,11 +2359,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": null,
-      "latency_ms": 2051.07,
+      "latency_ms": 1842.96,
       "usage": {
         "prompt_tokens": 2301,
-        "completion_tokens": 207,
-        "total_tokens": 2508
+        "completion_tokens": 198,
+        "total_tokens": 2499
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2384,11 +2381,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": "status:error",
-      "latency_ms": 2148.42,
+      "latency_ms": 2098.02,
       "usage": {
         "prompt_tokens": 517,
-        "completion_tokens": 177,
-        "total_tokens": 694
+        "completion_tokens": 190,
+        "total_tokens": 707
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2406,11 +2403,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": "status:clarification_required",
-      "latency_ms": 1058.27,
+      "latency_ms": 1041.22,
       "usage": {
         "prompt_tokens": 2306,
-        "completion_tokens": 73,
-        "total_tokens": 2379
+        "completion_tokens": 57,
+        "total_tokens": 2363
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
@@ -2428,11 +2425,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": "status:error",
-      "latency_ms": 1751.86,
+      "latency_ms": 1467.7,
       "usage": {
         "prompt_tokens": 513,
-        "completion_tokens": 105,
-        "total_tokens": 618
+        "completion_tokens": 106,
+        "total_tokens": 619
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-direct-1"
@@ -2450,11 +2447,11 @@
       "generated_sql": false,
       "sql_success": false,
       "error_type": null,
-      "latency_ms": 2367.15,
+      "latency_ms": 2334.25,
       "usage": {
         "prompt_tokens": 2302,
-        "completion_tokens": 334,
-        "total_tokens": 2636
+        "completion_tokens": 228,
+        "total_tokens": 2530
       },
       "estimated_cost_usd": null,
       "prompt_version": "commerce-plan-5"
