@@ -1,0 +1,72 @@
+{
+  "budget_ms": 2000,
+  "repeats": 5,
+  "results": [
+    {
+      "factor": 1,
+      "orders": 99441,
+      "order_items": 112650,
+      "database_mb": 28.1,
+      "import_s": 0.55,
+      "sales_ranking_ms": 76.1,
+      "delivery_comparison_ms": 48.9,
+      "seller_scorecard_ms": 346.3,
+      "repurchase_ms": 82.3
+    },
+    {
+      "factor": 2,
+      "orders": 198882,
+      "order_items": 225300,
+      "database_mb": 53.2,
+      "import_s": 0.98,
+      "sales_ranking_ms": 98.5,
+      "delivery_comparison_ms": 73.0,
+      "seller_scorecard_ms": 458.5,
+      "repurchase_ms": 136.0
+    },
+    {
+      "factor": 5,
+      "orders": 497205,
+      "order_items": 563250,
+      "database_mb": 124.0,
+      "import_s": 2.43,
+      "sales_ranking_ms": 154.5,
+      "delivery_comparison_ms": 112.2,
+      "seller_scorecard_ms": 441.5,
+      "repurchase_ms": 287.2
+    },
+    {
+      "factor": 7,
+      "orders": 696087,
+      "order_items": 788550,
+      "database_mb": 171.2,
+      "import_s": 3.55,
+      "sales_ranking_ms": "failed: error",
+      "delivery_comparison_ms": 155.5,
+      "seller_scorecard_ms": 612.1,
+      "repurchase_ms": 377.7
+    },
+    {
+      "factor": 10,
+      "orders": 994410,
+      "order_items": 1126500,
+      "database_mb": 242.8,
+      "import_s": 5.07,
+      "sales_ranking_ms": "failed: error",
+      "delivery_comparison_ms": 206.1,
+      "seller_scorecard_ms": 836.4,
+      "repurchase_ms": 545.0
+    },
+    {
+      "factor": 20,
+      "orders": 1988820,
+      "order_items": 2253000,
+      "database_mb": 477.4,
+      "import_s": 11.42,
+      "sales_ranking_ms": 834.3,
+      "delivery_comparison_ms": 413.8,
+      "seller_scorecard_ms": 1795.0,
+      "repurchase_ms": 1613.5
+    }
+  ]
+}
