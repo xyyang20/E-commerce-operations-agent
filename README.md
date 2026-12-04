@@ -117,7 +117,7 @@ Run from the project root with the native environment installed.
 
 | Command | What it checks | Runs in CI |
 |---|---|---|
-| `.venv/bin/python -m pytest -q tests` | 84 tests: import and data checks, metric totals, statistics, query restrictions, model adapter, HTTP API | Yes |
+| `.venv/bin/python -m pytest -q tests` | 85 tests: import and data checks, metric totals, statistics, query restrictions, model adapter, HTTP API | Yes |
 | `cd frontend && npm ci && npm run build && npm test` | Frontend build and 11 tests | Yes |
 | `.venv/bin/python -m commerce.cli evaluate --mode reference` | The 50 reference queries of the benchmark execute | Yes |
 | `.venv/bin/python -m pytest -q evaluation/kaggle_olist/cases.py --olist-version 2` | 15 cases recomputed from the raw Olist CSVs against the running API | No, needs the dataset |

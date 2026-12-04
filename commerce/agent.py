@@ -341,6 +341,10 @@ def _run(db, question, chosen, en, left, right, variant, out, skill_id, coverage
                     evidence["scope_reason"] = "promotion_attribution_unavailable"
                 out.update(status="clarification_required", answer=clarifications.answer(reasons, en))
                 return
+        if plan.intent == "clarification_required" and plan.reasons:
+            evidence["clarification_reasons"] = plan.reasons
+            out.update(status=plan.intent, answer=clarifications.answer(plan.reasons, en))
+            return
         if plan.intent in {"rejected", "clarification_required"}:
             out.update(status=plan.intent, answer=_text(plan.intent, en))
             return

@@ -18,7 +18,7 @@ Every acceptance criterion in our M2 spec has a check that can be rerun from the
 | NFR-02 ≥ 90% accuracy, ≥ 95% SQL success on a real model | 55-question benchmark on `deepseek-flash` | 50 of 50 answerable, 100% SQL success |
 | NFR-03 SQL p95 under 2 s, 128 MB worker | 50 reference queries; scaling run from 1× to 20× | p95 16.68 ms; memory limit fails at 7× and 10× |
 
-There are 84 backend and 11 frontend tests, and GitHub Actions runs them with a container build. They compare values: revenue to the cent, the interval and both significance tests on hand-counted tables, empty and constant groups, timeout recovery, the 1,000-row cap. The import also checks the data before it replaces the current snapshot (column types, missing and duplicate keys, review scores outside 1–5, orphan foreign keys), and a bad file leaves the old snapshot in place.
+There are 85 backend and 11 frontend tests, and GitHub Actions runs them with a container build. They compare values: revenue to the cent, the interval and both significance tests on hand-counted tables, empty and constant groups, timeout recovery, the 1,000-row cap. The import also checks the data before it replaces the current snapshot (column types, missing and duplicate keys, review scores outside 1–5, orphan foreign keys), and a bad file leaves the old snapshot in place.
 
 ## Trade-offs
 

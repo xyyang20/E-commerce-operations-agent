@@ -234,7 +234,7 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 | NFR-02 | Met. Repeat import passes. On the 55-question real-model benchmark the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL 41 of 50. |
 | NFR-03 | Met up to 5× the orders: SQL p95 16.68 ms, every step under 2 s. Not met at 7× and 10×: the sales ranking exceeds the 128 MB worker limit. |
 
-**Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 84 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
+**Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 85 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
 
 ## Work distribution
 

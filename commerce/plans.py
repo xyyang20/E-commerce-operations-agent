@@ -157,14 +157,19 @@ _Y = r"(?: in (\d{4}))?"
 _DEMOS = (
     (rf"(?:show |list |what are )?(?:the )?top (\d{{1,3}}) (?:product )?categories by (?:item )?revenue{_Y}", "category", "item_revenue"),
     (rf"(?:show |list )?(?:the )?monthly (?:delivered )?(?:orders|order count){_Y}", "month", "order_count"),
+    (r"how many delivered orders were there in each month(?: (?:of|in) (\d{4}))?", "month", "order_count"),
     (rf"(?:show |list )?(?:the )?monthly (?:item )?revenue{_Y}", "month", "item_revenue"),
     (rf"(?:show |what is |what was )?(?:the )?total (?:item )?revenue{_Y}", "total", "item_revenue"),
     (rf"(?:show |what is |what was )?(?:the )?(?:average order value|aov){_Y}", "total", "aov"),
     (rf"(?:how many delivered orders were there|(?:show )?(?:total )?delivered order count){_Y}", "total", "order_count"),
 )
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august",
+           "september", "october", "november", "december")
+_MONTH_REVENUE = rf"(?:what is |what was )?(?:the )?(?:total )?item revenue in ({'|'.join(_MONTHS)}) (\d{{4}})"
 _ASSOCIATION = {
     "are late deliveries associated with negative customer reviews",
     "are late deliveries associated with negative reviews",
+    "is late delivery associated with negative reviews",
     "配送延迟与差评是否相关", "配送延迟是否与差评有关", "延迟配送和差评有关联吗",
     "延迟配送与差评是否相关", "延迟配送是否与差评相关",
 }
@@ -174,6 +179,13 @@ def demo_plan(question):
     text = " ".join(unicodedata.normalize("NFKC", question).casefold().split()).rstrip(" ?.。!")
     if text in _ASSOCIATION:
         return Plan(intent="investigation")
+    if text == "which product has been selling best recently":
+        return Plan(intent="clarification_required", reasons=["ambiguous_period", "ambiguous_ranking_metric"])
+    month = re.fullmatch(_MONTH_REVENUE, text)
+    if month:
+        number, year = _MONTHS.index(month[1]) + 1, int(month[2])
+        following = f"{year + number // 12:04}-{number % 12 + 1:02}-01"
+        return Plan(intent="sales", metric="item_revenue", start=f"{year:04}-{number:02}-01", end=following)
     for pattern, dim, metric in _DEMOS:
         match = re.fullmatch(pattern, text)
         if match:

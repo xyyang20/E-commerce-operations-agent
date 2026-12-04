@@ -99,6 +99,19 @@ def test_model_plan_transport_evidence_and_baseline(db, provider, monkeypatch):
     assert baseline["evidence"]["prompt_version"] != out["evidence"]["prompt_version"]
 
 
+def test_workbench_example_questions_run_offline(db):
+    monthly = ask(db, "How many delivered orders were there in each month of 2017?", mode="demo")
+    assert monthly["status"] == "ok"
+    assert monthly["table"] == ask(db, "Show monthly delivered orders in 2017.", mode="demo")["table"]
+    assert ask(db, "What was the item revenue in January 2025?", mode="demo")["status"] == "insufficient_data"
+    recent = ask(db, "Which product has been selling best recently?", mode="demo")
+    assert recent["status"] == "clarification_required"
+    assert recent["evidence"]["clarification_reasons"] == ["ambiguous_period", "ambiguous_ranking_metric"]
+    assert ask(db, "Is late delivery associated with negative reviews?", mode="demo")["status"] == ask(
+        db, "Are late deliveries associated with negative reviews?", mode="demo")["status"]
+
+
+
 def test_model_rejection_errors_and_repair_budget(db, provider):
     queue, history = provider
     queue.append((200, {"intent": "sql", "sql": "DELETE FROM order_summary"}, None))

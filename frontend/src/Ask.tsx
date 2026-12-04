@@ -7,9 +7,10 @@ import { BAD_RANGE, DateFields, Investigate, QueryResult, exclusiveEnd } from '.
 import { ErrorBox, Fold, PageHead } from './ui'
 
 const examples = [
-  'What is total item revenue?',
-  'Show monthly item revenue.',
-  'Show the top 10 product categories by item revenue in 2018.',
+  'How many delivered orders were there in each month of 2017?',
+  'What was the item revenue in January 2025?',
+  'Which product has been selling best recently?',
+  'Is late delivery associated with negative reviews?',
 ]
 // The delivery comparison is a statistical tool, listed with the skills so it has one entry point.
 const DELIVERY = { id: 'delivery', title: 'Late delivery & bad reviews' }
