@@ -110,6 +110,8 @@ From the project root with the native environment installed:
 .venv/bin/python -m pytest -q evaluation/kaggle_olist/cases.py --olist-version 2
 .venv/bin/python -m commerce.cli evaluate --mode reference
 .venv/bin/python -m commerce.cli evaluate --mode demo --output runtime/demo-report
+.venv/bin/python -m commerce.cli evaluate --mode model          # needs a configured model
+.venv/bin/python scripts/scaling_benchmark.py <olist-csv-dir>   # 1x to 10x order volume
 ```
 
 The application suite checks imports, statistics, query restrictions, model-adapter contracts and HTTP behavior. The 15 Kaggle acceptance cases run a real local API against a fresh snapshot and compare it to calculations from the original CSVs. The separate 55-question real-model benchmark compares direct SQL with structured plans. Run `python -m commerce.cli evaluate --mode model` with a configured provider. The benchmark and its human review are pending. [Acceptance report](evaluation/kaggle_olist/verified/REPORT.md) · [Runnable test package](evaluation/kaggle_olist/olist-kaggle-acceptance.zip)
@@ -129,8 +131,8 @@ The application suite checks imports, statistics, query restrictions, model-adap
 |---|---|
 | FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
 | NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
-| NFR-02 | In progress. Repeat import passes. The 55-question direct-SQL versus full-plan benchmark with a real model is pending. |
-| NFR-03 | Met locally. SQL p95 was 16.68 ms over 50 reference queries. Timeout recovery and the 1,000-row cap pass. |
+| NFR-02 | Met. Repeat import passes. On the 55-question benchmark with a real model (deepseek-flash) the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL reached 42 of 50 and 98%. Of 5 unanswerable questions, the full plan handled 2 as expected. |
+| NFR-03 | Met at Olist size and up to 5× the orders: SQL p95 was 16.68 ms over 50 reference queries and every measured step stays under 2 s. Not met at 7× and 10×, where the sales ranking exceeds the 128 MB worker limit. Timeout recovery and the 1,000-row cap pass. |
 
 **Tests.** UT-01 to UT-03 and FT-01 to FT-03 pass, as do 83 backend and 11 frontend automated tests. **Spec changes.** The model now emits a typed plan for a fixed compiler, which makes definitions testable. We would also state that every end date is exclusive and settle open definitions before coding.
 
@@ -146,6 +148,8 @@ In our first round of testing, only 11 out of 57 questions passed. As we tested 
 |---|---|
 | Project update, requirements selected for grading, three UML diagrams and six selected tests | [PDF](docs/course/project-update-spec.pdf)|
 | Changes to the spec since Milestone 2, each with its reason | [Markdown](docs/spec-changes.md) |
+| Final report and agent-use log (Milestone 3) | [Report](docs/course/final-report.md) · [Agent-use log](docs/course/agent-use-log.md) |
+| Real-model benchmark and scaling measurements | [Benchmark report](evaluation/reports/model-benchmark/report.json) · [Scaling results](evaluation/reports/scaling/results.json) · [Verification record](docs/verification.md) |
 | Requirements, architecture and acceptance criteria | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
 | Data model, metric definitions and local operation | [Data dictionary](docs/data-dictionary.md) · [Operator guide](docs/operator-guide.md) |
 | Check-in status, limitations and design decisions | [Verification](docs/verification.md) · [Project status](docs/project-status.md) · [Design](DESIGN.md) · [Source review](docs/source-review.md) |

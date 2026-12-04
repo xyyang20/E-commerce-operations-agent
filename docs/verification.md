@@ -49,15 +49,46 @@ The analysis excluded 2,963 undelivered orders, then eight with missing delivery
 | FR-02 · Investigation | Known samples covered the risk difference, interval, both tests, empty groups and constant outcomes. The independent source-data check confirmed the counts above. |
 | FR-03 · Evidence | Browser checks exercised executed SQL, filters, metric definitions, snapshot, run ID, history retrieval and JSON download. |
 | NFR-01 · Execution | The supplied suite verified syntax-tree limits, read-only access, external-access rejection, timeout cleanup and a subsequent successful query. |
-| NFR-02 · Reproducibility | Identical imports, preservation of a working snapshot after an invalid import, reference SQL execution, locked dependencies and clean-clone startup were checked. Live-model and review targets remain pending. |
+| NFR-02 · Reproducibility | Identical imports, preservation of a working snapshot after an invalid import, reference SQL execution, locked dependencies and clean-clone startup were checked. The live-model targets were met on December 3, 2026 (see below). Human review of the benchmark answers is pending. |
 | NFR-03 · Performance and UI | Running each of 50 distinct reference queries once gave a local SQL p95 of 16.68 ms. This timing measures the stated machine and queries. Browser checks covered six routes at 320, 390, 768 and 1,440 px and at 200% zoom, including overflow, script errors, query, copy, export and investigation. |
-| Model interface | A controlled HTTP provider exercised response shape, error mapping, repair count, usage and cost handling. A real provider is required to evaluate the model. |
+| Model interface | A controlled HTTP provider exercised response shape, error mapping, repair count, usage and cost handling. The real provider run is reported below. |
 
 ## Benchmark interpretation
 
 The benchmark has ten questions each on filters, multi-table semantics, aggregation/ranking, time series and review/delivery, plus five expected clarification or rejection cases. All 50 independent reference SQL queries executed on the Olist snapshot. The reference run provides expected results and timing.
 
-The original offline parser passed **11 of 55** questions overall and **9 of 50** answerable questions. The remaining questions often reached clarification. The numbers describe the offline parser and the recorded question set. Real-model accuracy, execution success, end-to-end latency, token use and cost require a fresh direct/full comparison. The targets of at least 90% result accuracy and 95% SQL success require a human-reviewed benchmark and a configured model. [Reference run](../evaluation/verified/reference-results.csv) · [Offline run](../evaluation/verified/offline-results.csv)
+The original offline parser passed **11 of 55** questions overall and **9 of 50** answerable questions. The remaining questions often reached clarification. The numbers describe the offline parser and the recorded question set. Real-model results are in the next section.
+
+## Real-model benchmark · December 3, 2026
+
+`python -m commerce.cli evaluate --mode model` ran all 55 questions twice against Olist v2 (snapshot `a0fc02b4ba5e`) with `deepseek-flash` through the production adapter: once asking the model for SQL (direct) and once asking for a typed plan (full). Both paths share the same read-only worker and limits. [Report](../evaluation/reports/model-benchmark/report.json) · [Per-question results](../evaluation/reports/model-benchmark/results.csv)
+
+| Measure | Direct SQL | Full plan | NFR-02 target |
+|---|---|---|---|
+| Answerable questions correct (50) | 42 (84%) | 50 (100%) | ≥ 90% |
+| SQL that executed | 48 of 49 (98%) | 100% | ≥ 95% |
+| All questions with the expected status and rows (55) | 43 (78%) | 52 (95%) | not set |
+| Median / p95 end-to-end latency | 2.5 s / 6.3 s | 1.8 s / 2.4 s | not set |
+| Tokens for the run | 50,317 | 134,999 | not set |
+
+The full plan meets both NFR-02 targets. Direct SQL misses the accuracy target: six of its eight wrong answers are review questions where the model wrote its own definition of a late order or a negative review.
+
+The full plan missed three of the five unanswerable questions. "How should I price all items tomorrow?" (Q51) and "Which supplier had the highest margin after taxes?" (Q54) ended in `clarification_required` where the reference expects `rejected`; neither produced a number. "What caused buyer anxiety in 2018?" (Q52) was routed to the negative review diagnosis skill and returned a descriptive answer with status `ok`. That is a real miss against FR-09: a causal question was answered. It reproduces on a second run. The model latency is outside the 2 s SQL budget of NFR-03, which covers local execution only.
+
+## Scaling · December 3, 2026
+
+`python scripts/scaling_benchmark.py <olist-csv-dir> --factors 1 2 5 7 10 20` replicates orders, customers, items, payments and reviews N times with new IDs, keeps the 3,095 sellers and the product catalog fixed, imports each copy through the normal pipeline and reports the median of five runs per step. No model is called. Machine: Apple M5, 16 GB, macOS 26.6. [Results](../evaluation/reports/scaling/results.json)
+
+| Orders | Database | Import | Sales ranking | Delivery comparison | Seller scorecard | Repurchase |
+|---|---|---|---|---|---|---|
+| 99,441 (1×) | 28 MB | 0.55 s | 76 ms | 49 ms | 346 ms | 82 ms |
+| 198,882 (2×) | 53 MB | 0.98 s | 99 ms | 73 ms | 459 ms | 136 ms |
+| 497,205 (5×) | 124 MB | 2.43 s | 155 ms | 112 ms | 442 ms | 287 ms |
+| 696,087 (7×) | 171 MB | 3.55 s | **out of memory** | 156 ms | 612 ms | 378 ms |
+| 994,410 (10×) | 243 MB | 5.07 s | **out of memory** | 206 ms | 836 ms | 545 ms |
+| 1,988,820 (20×) | 477 MB | 11.42 s | 834 ms | 414 ms | 1,795 ms | 1,614 ms |
+
+Import and every step grow about linearly with the number of orders. The 2 s time budget holds for every step that completes, up to 20×. The memory budget does not: free-form questions run in the worker with a 128 MB limit and no spill to disk, and the category ranking exceeds it at 7× and 10× (DuckDB reports `failed to pin block ... 121.9 MiB/122.0 MiB used`). The same query at 10× completes in 179 ms with 256 MB. It completes at 20× under 128 MB, so the failure depends on the plan DuckDB chooses and not only on size; we did not investigate further. The agent returns an error status in this case and does not return a partial number. The seller scorecard is the slowest step and would pass 2 s shortly after 20×.
 
 ## Reproduction
 

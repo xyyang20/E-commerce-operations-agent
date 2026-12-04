@@ -1,6 +1,6 @@
 # Product requirements
 
-**E-commerce Operations Agent** helps small online retailers answer sales and delivery questions through the Commerce Lens workbench. This document lists every feature of the release, the detailed requirements behind it and its priority. The DSC 200 submission selects FR-01 to FR-03 and NFR-01 to NFR-03 for grading. [Source review](source-review.md) · [Verification record](verification.md) · [Acceptance cases](acceptance.md)
+**E-commerce Operations Agent** helps marketplace operations teams answer sales and delivery questions across sellers through the Commerce Lens workbench. This document lists every feature of the release, the detailed requirements behind it and its priority. The DSC 200 submission selects FR-01 to FR-03 and NFR-01 to NFR-03 for grading. [Source review](source-review.md) · [Verification record](verification.md) · [Acceptance cases](acceptance.md)
 
 ## Problem and scope
 
