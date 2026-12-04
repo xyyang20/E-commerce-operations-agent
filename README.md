@@ -147,7 +147,8 @@ In our first round of testing, only 11 out of 57 questions passed. As we tested 
 
 | Material | Location |
 |---|---|
-| Project update, requirements selected for grading, three UML diagrams and six selected tests | [PDF](docs/course/project-update-spec.pdf)|
+| Milestone 2 spec as submitted (baseline): requirements, three UML diagrams and six selected tests | [PDF](docs/course/project-update-spec.pdf) |
+| Current spec: ranked requirements including FR-09, concrete test inputs and progress against each requirement | [PDF](docs/course/project-update.pdf) · [source](docs/course/project-update.md) |
 | Changes to the spec since Milestone 2, each with its reason | [Markdown](docs/spec-changes.md) |
 | Final report and agent-use log (Milestone 3) | Report: [PDF](docs/course/final-report.pdf) · [source](docs/course/final-report.md) · Agent-use log: [PDF](docs/course/agent-use-log.pdf) · [source](docs/course/agent-use-log.md) |
 | Real-model benchmark and scaling measurements | [Benchmark report](evaluation/reports/model-benchmark/report.json) · [Scaling results](evaluation/reports/scaling/results.json) · [Verification record](docs/verification.md) |
