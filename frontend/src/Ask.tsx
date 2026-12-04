@@ -97,6 +97,12 @@ export function Ask({ config, tool = '' }: { config?: Config; tool?: string }) {
                 {['merchant-score', 'reviews-aftercare'].includes(skill.id) && <a className="report-link" href="https://github.com/xyyang20/E-commerce-operations-agent/blob/main/docs/merchant-scoring.md" target="_blank" rel="noreferrer">Scoring and review methodology<ArrowUpRight size={15}/></a>}
               </Fold>
             </div> : <>
+              {result && <button type="button" className="back-question" onClick={() => {
+                setQuestion('')
+                setResult(undefined)
+                setError('')
+                requestAnimationFrame(() => input.current?.focus())
+              }}>← Back to example questions</button>}
               <h2><label htmlFor="question">Business question</label></h2>
               <textarea id="question" ref={input} placeholder={examples[2]} maxLength={1500} required disabled={busy}
                 value={question} onChange={e => setQuestion(e.target.value)}
