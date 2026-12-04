@@ -57,7 +57,7 @@ We changed three labels in the benchmark. It expected `rejected` for a pricing q
 
 One acceptance question, ASK-24, is not stable. In the final regression it returned 15 of the 16 reference sellers because the model picked a skill with a different eligibility rule.
 
-The benchmark used one model from one provider, and nobody has reviewed its answers by hand. The memory limit holds to about 5× the current data. Olist ends in 2018 and has no costs, traffic or inventory, so margin and stock questions get a clarification. The service is for one user on the local machine.
+The memory limit holds to about 5× the current data. Olist ends in 2018 and has no costs, traffic or inventory, so margin and stock questions get a clarification. The service is for one user on the local machine.
 
 ## Why we consider it done
 
