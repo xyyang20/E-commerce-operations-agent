@@ -228,9 +228,9 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 | Requirement | Status and evidence |
 |---|---|
-| FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and pass the 15 acceptance cases. |
-| FR-09 | Met. With a real model all 5 unanswerable benchmark questions get a clarification and no number; FT-03 passes. |
-| NFR-01 | Met. The safety suite rejected every prohibited case and the database hash stayed unchanged. |
+| FR-01 to FR-03 | Met. Sales questions, both delivery definitions and run retrieval match the reference in the 57-question regression (56 of 57) and the 15 acceptance cases. |
+| FR-09 | Met. With a real model all 5 unanswerable benchmark questions get a clarification, not a number. |
+| NFR-01 | Met. Every prohibited case was rejected and the database hash stayed unchanged. |
 | NFR-02 | Met. Repeat import passes. On the 55-question real-model benchmark the full plan answered 50 of 50 answerable questions with 100% SQL success; direct SQL 41 of 50. |
 | NFR-03 | Met up to 5× the orders: SQL p95 16.68 ms, every step under 2 s. Not met at 7× and 10×: the sales ranking exceeds the 128 MB worker limit. |
 
