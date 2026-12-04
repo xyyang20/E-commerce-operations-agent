@@ -2,35 +2,39 @@
 
 DSC 200 · Milestone 3 · E-commerce Operations Agent
 
-This log is about the AI tools we used while building the project. The language model inside the product is a different thing and is tested in `docs/verification.md`.
+Two kinds of AI were involved in this project. One is an AI coding assistant that we used while developing. The other is the language model inside the product, which plans each question. This log covers both, by area of work, and then lists the cases where one of them was wrong.
 
-## Yue Gao
+## What we used AI for
 
-I used Claude Code (the desktop app, which can run commands and open a browser) for the work below. For each task I list how I checked what it did.
+| Area | Who | Used for | How we checked it |
+|---|---|---|---|
+| Data | Xiaoying Yang | Import and cleaning code for the Olist CSVs, the reporting views and the import checks (types, keys, review scores, orphan rows) | Recomputed order, revenue and review counts in a separate pass over the raw CSVs and compared them with the database |
+| Agent and interface | Kaiqiao Hu, Yue Gao | The plan schema, SQL compiler, analysis skills and the React workbench; renaming the skills for marketplace operators; the fix for causal questions | Unit tests on small fixtures with hand-counted answers. Turned down the first set of skill names and approved the second. Looked at each page in a browser |
+| Testing | Yiru Chen | Drafting test questions and the reference SQL for them; summarising failures into a root-cause report | Every reference query was run on the raw CSVs. The application saves each run, so a failing case can be replayed from its run ID |
+| M3 documents and measurements | Yue Gao | The spec-change list, the scaling script, the benchmark runs, drafts of the report and this log | Checked each row of the change list against the M2 PDF and the git history. Reproduced the failing scale by hand in DuckDB. Traced every number to a report file |
 
-| What I used it for | How I checked the result |
-|---|---|
-| Setting up the environment and the model configuration, running the tests and the real-model benchmark | Read the command output and compared the counts with the reports in the repository |
-| Renaming the ten analysis skills for marketplace operators in the backend, frontend, tests and docs | I turned down its first set of names and approved the second before any file changed. Ran the tests and looked at the page in a browser |
-| Moving the instructor's M2 feedback into the course brief and the PRD (ranking, FR-09, concrete test inputs) | Compared each edit with the instructor's comments. Re-rendered the PDF and checked it was still four pages |
-| Listing the spec changes since M2 | Checked each row against the text of the M2 PDF we submitted and the git history. Three rows had to be corrected (case 2) |
-| Writing `scripts/scaling_benchmark.py` and running it from 1× to 20× | The row counts in the import audit equal N times the source. Reproduced the size that failed by hand in DuckDB |
-| Drafting the presentation outline, the diagrams, the final report and this log | Traced every number to a report file in the repository |
+The language model inside the product was tested as a subject, not trusted as a tool: a small local model (Qwen2.5-1.5B) for skill routing and a hosted model (`deepseek-flash`) for the 55-question benchmark and the 57-question suite. We did not use AI for the Reflection section of the course brief or for the peer evaluations.
 
-I did not use it for the Reflection section of the course brief or for the peer evaluation.
+## When the agent was wrong
 
-### When it was wrong
+### The model inside the product
 
-**Case 1.** I asked whether the instructor's M2 feedback had been addressed. The agent answered that the Newcombe–Wilson interval and Fisher's exact test, which the instructor had praised, were still in the current brief. A search of `project-update.md` showed they were not. They were only in the "Definitions and rules" section of the M2 PDF. FR-02 names them now.
+**January ended on the 31st.** For a question about January, the model's plan gave the 31st as the end date, but our compiler treats end dates as exclusive, so the last day was dropped. The SQL ran and the number looked reasonable. We saw it when we wrote the plan out step by step for the sequence diagram in the M2 spec. The spec now states that every end date is exclusive.
 
-**Case 2.** Its first draft of the spec-change list described the M2 spec without reading it. Three rows were wrong. It said M2's FR-02 required "a test and an interval", but the M2 text says "the delivery comparison, inference and exclusions". It said FT-01 gave no input, but FT-01 did ask for the ten highest-revenue categories in 2018. It said the M2 plan had no filters, but it had state, category and delivery-group filters. This came out when the rows were compared with the extracted text of the PDF and with the plan schema in the November 19 commit. The rows were fixed before the list was merged.
-
-**Case 3.** There were two copies of the repository on my laptop. The agent renamed the skills in the older one, and the running app did not change. The browser still showed the old names, and `git remote -v` showed that the edited copy pointed at the old repository. The edits were redone in the right copy.
+**It chose a skill that did not fit the question.** In the first round of the 57-question suite only 11 passed. In many of the failures the model had picked a fixed skill from its description and the skill ignored a condition in the question. One question asked for products with at least 100 rated orders, and the answer included a product with 56. We found these by comparing every table with our own SQL over the raw CSVs. Skills now check the question's conditions before they run, and 56 of 57 match.
 
 <!-- page -->
 
-**Case 4.** The first version of the scaling script assumed the sales question always returns ten rows, and it crashed at 10×. The cause was not obvious from the crash. Running the compiled SQL directly with the worker's settings gave DuckDB's out-of-memory error at 128 MB and a normal result at 256 MB. The script now records the failure as a result, and the report says the memory budget is not met at 7× and 10×.
+**It wrote its own definitions.** When the model writes SQL directly, it answered 41 of 50 benchmark questions correctly. Most misses were review questions where it made up its own meaning of "late" or "negative". The SQL ran without error, so only the reference query showed the difference. This is why the product uses a typed plan.
 
-**Case 5.** I wanted other people to open the running app through a link. The agent suggested the local network or a tunnel. Neither worked: the tunnel returned 400 and 502. The API only accepts requests whose Host header is local, which is what NFR-04 specifies. We kept the restriction.
+**It answered a causal question.** "What caused buyer anxiety in 2018?" was sent to the negative review diagnosis skill, which reported counts as if they were an explanation. The benchmark flagged it because the expected status was not `ok`. We added a wording check and a test.
 
-Cases 1 and 2 are the same kind of mistake: the agent stated what a document says, and the document did not say it. Code changes were easier to check because the tests and the browser gave a direct answer. Since then I ask for the file and line behind any claim about the spec.
+### The coding assistant
+
+**It said a document contained something it did not.** While we were checking the instructor's M2 feedback, the assistant said the Newcombe–Wilson interval and Fisher's exact test were in the current brief. A search of the file showed they were only in the M2 PDF. Later, its first draft of the spec-change list got three rows wrong in the same way, for example saying that FT-01 in M2 gave no input when it did. We caught those by comparing each row with the extracted text of the PDF.
+
+**The scaling script assumed every query would succeed.** The first version expected ten rows from the sales question and crashed at 10× the data. Running the same SQL directly with the worker's settings gave an out-of-memory error at 128 MB and a normal result at 256 MB. The script now records the failure as a result, and the report says the memory budget is not met at 7× and 10×.
+
+**It changed the wrong copy of the repository.** Two copies were on the same laptop. The assistant renamed the skills in the older one, and the running app still showed the old names. `git remote -v` showed which copy it had edited.
+
+The mistakes we could not see by running the code were the hard ones: SQL that runs but uses the wrong definition, and statements about what a document says. For the first we keep reference queries written by hand. For the second we ask for the file and line.
