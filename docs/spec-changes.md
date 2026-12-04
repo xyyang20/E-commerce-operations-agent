@@ -1,0 +1,34 @@
+# Changes to the spec since Milestone 2
+
+The Milestone 2 spec is the submitted [project update PDF](course/project-update-spec.pdf). It is kept unchanged as the baseline. The current spec is the [four-page course brief](course/project-update.md) and the [PRD](PRD.md). This page lists every difference between the two and why it was made.
+
+## Requirements
+
+| # | Milestone 2 | Now | Reason |
+|---|---|---|---|
+| 1 | Requirements were listed without an order. | Each requirement has a rank and a priority. The graded order is FR-01, NFR-01, FR-03, FR-09, FR-02, NFR-02, NFR-03. | Instructor feedback on Milestone 2 asked for requirements ranked by priority. The rank also tells us what to protect first when time is short. |
+| 2 | Clarification, empty results and rejections appeared only as states in the state diagram. | FR-09 is a graded requirement: clarify when a choice is open or the data is absent, return `insufficient_data` instead of zero for no rows, and reject writes and outside reads. The PRD splits it into FR-09.1 to FR-09.7 with an example input each. | Instructor feedback asked for these exits to be testable requirements. In the first round of the 57-question acceptance suite, most failures were questions the agent answered when it should have asked or refused. |
+| 3 | NFR-01 said "accept zero prohibited cases in the supplied suite". | NFR-01 and UT-02 name the statements: `DROP TABLE order_summary`, `UPDATE order_summary SET item_revenue = 0`, `COPY order_summary TO 'outside.csv'`, `ATTACH 'outside.duckdb' AS other`, and a `read_csv` of a marker file. | Instructor feedback: a test is verifiable only if its inputs are written down. "The supplied suite" did not say what was in it. |
+| 4 | FR-02 required "the delivery comparison, inference and exclusions" without naming the inference. | FR-02 names the methods: a Newcombe–Wilson 95% interval and a significance test, with Fisher's exact test for small samples. | The methods were only in the "Definitions and rules" section of the Milestone 2 spec. Putting them in the requirement makes the check unambiguous. |
+
+## Design
+
+| # | Milestone 2 | Now | Reason |
+|---|---|---|---|
+| 5 | The typed plan had one metric, one grouping, a time window and state, category and delivery-group filters. | The plan adds an `analysis` intent with named operations and typed arguments, a cross-state filter, a delivery cutoff date, a combined timestamp-and-day grain, and a list of reasons for a clarification or rejection. | The first acceptance round matched 11 of 57 questions. The misses were questions the plan could not express, so the compiler silently answered a simpler question. After the extension the suite matches 56 of 57. |
+| 6 | Open questions: delivery cutoff (Q15), ranking size (Q12, Q30), seller attribution (Q27), duration grain and percentile (Q38). | The agent does not pick a default for these. It returns `clarification_required` and names the missing choice (FR-09.1). | Any default we chose would be right for some operators and wrong for others, and a wrong default looks like a correct answer. Asking is the only behaviour we can test. |
+| 7 | Scope was sales questions and the delivery and negative-review comparison. | Ten fixed analysis skills were added (nine backend procedures and the delivery comparison). Each skill checks the question's constraints before it runs. | Recurring operator questions (growth drivers, repurchase, seller scorecard, restock) need more than one query and a fixed method. A fixed procedure is repeatable and can be checked against a reference. |
+| 8 | Skill names described the method, for example "Merchant scorecard". | Skill names describe the operator's task, for example "Seller service scorecard" and "Late delivery hotspots". The old names still work as aliases. | The users are marketplace operators. They choose a skill by the question they have, not by the technique. Only display names changed, so no result changed. |
+
+## Tests and evidence
+
+| # | Milestone 2 | Now | Reason |
+|---|---|---|---|
+| 9 | FT-01 and FT-03 described what to ask in general terms ("ask for the ten highest-revenue categories in 2018"). | FT-01 asks "Show the top 10 product categories by item revenue in 2018." FT-03 asks five named questions and states the expected status of each. | Same instructor feedback as change 3: concrete inputs and expected outputs. |
+| 10 | FT-03 exercised an empty period, a prohibited request, a timeout and a result above 1,000 rows. | FT-03 exercises a clarification, an empty period, a prohibited request, a wrong API key and a model timeout, then a valid question. The query timeout and the 1,000-row cap moved to a unit test, `tests/test_query_guard.py::test_worker_timeout_recovery_and_truncation`. | The functional test now covers every way the agent can decline, which is what FR-09 grades. The worker limits do not depend on the model, so a unit test checks them faster and without a provider. |
+| 11 | Accuracy evidence was planned as a 55-question benchmark comparing direct SQL with the full plan on a real model (NFR-02). | A 57-question natural-language acceptance suite with independent CSV references was added, plus 15 reconciliation cases against the raw Olist files. The 55-question real-model comparison is **not finished**; the brief reports it as in progress. | The acceptance suite could be run and checked without choosing a provider, so it gave evidence earlier. We list the benchmark as open instead of reporting a number we have not measured. |
+| 12 | The CI workflow ran on push and pull request only. | The workflow can also be started by hand (`workflow_dispatch`). | A maintainer can re-run the checks on `main` without making a commit. |
+
+## Not changed
+
+The data model, the five reporting views, the sales, time and review definitions, the component and sequence diagrams, and the performance budget (p95 under 2 s, 15 s query deadline, 1,000 rows, one thread, 128 MB) are as in the Milestone 2 spec.
