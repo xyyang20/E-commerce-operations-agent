@@ -149,7 +149,7 @@ In our first round of testing, only 11 out of 57 questions passed. As we tested 
 |---|---|
 | Project update, requirements selected for grading, three UML diagrams and six selected tests | [PDF](docs/course/project-update-spec.pdf)|
 | Changes to the spec since Milestone 2, each with its reason | [Markdown](docs/spec-changes.md) |
-| Final report and agent-use log (Milestone 3) | [Report](docs/course/final-report.md) · [Agent-use log](docs/course/agent-use-log.md) |
+| Final report and agent-use log (Milestone 3) | Report: [PDF](docs/course/final-report.pdf) · [source](docs/course/final-report.md) · Agent-use log: [PDF](docs/course/agent-use-log.pdf) · [source](docs/course/agent-use-log.md) |
 | Real-model benchmark and scaling measurements | [Benchmark report](evaluation/reports/model-benchmark/report.json) · [Scaling results](evaluation/reports/scaling/results.json) · [Verification record](docs/verification.md) |
 | Requirements, architecture and acceptance criteria | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
 | Data model, metric definitions and local operation | [Data dictionary](docs/data-dictionary.md) · [Operator guide](docs/operator-guide.md) |

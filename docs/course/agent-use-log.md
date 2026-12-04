@@ -26,6 +26,8 @@ What the agent was not used for: the Reflection section of the course brief and 
 
 **2. The first draft of the spec-change list described the M2 spec from memory.** Three rows were wrong: it said M2's FR-02 required "a test and an interval" (the M2 text says "the delivery comparison, inference and exclusions"), that FT-01 gave no input (it did name the ten highest-revenue categories in 2018), and that the M2 plan had no filters (it had state, category and delivery-group filters). *How we found out:* extracted the text of the submitted PDF and compared the plan schema at the November 19 commit with the current one, then corrected the rows before the list was merged.
 
+<!-- page -->
+
 **3. It edited the wrong checkout.** Two copies of the repository were on the same machine. The agent renamed the skills in the older copy, and the running app showed no change. *How we found out:* the browser still showed the old names; `git remote -v` showed the edited copy pointed at the old repository. The edits were redone in the right copy.
 
 **4. The scaling script assumed every query succeeds.** The first version asserted that the sales question returns ten rows and crashed at 10×. The agent's first guess could have been a bug in the data replication. Running the compiled SQL directly under the worker's settings showed DuckDB's out-of-memory error at 128 MB and success at 256 MB. The script now records the failure as a result, and the report states that the memory budget is not met at 7× and 10×. *How we found out:* reproduced the failure outside the agent pipeline with one variable changed.
