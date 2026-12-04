@@ -144,7 +144,7 @@ In our first round of testing, only 11 out of 57 questions passed. As we tested 
 
 | Material | Location |
 |---|---|
-| Project update, requirements selected for grading, three UML diagrams and six selected tests | [Spec](docs/course/project-update-spec.pdf)|
+| Spec | [Spec submitted in M2](docs/course/project-update-spec.pdf)|
 | Requirements, architecture and acceptance criteria | [PRD](docs/PRD.md) · [Architecture](docs/architecture.md) · [Acceptance plan](docs/acceptance.md) |
 | Data model, metric definitions and local operation | [Data dictionary](docs/data-dictionary.md) · [Operator guide](docs/operator-guide.md) |
 | Check-in status, limitations and design decisions | [Verification](docs/verification.md) · [Project status](docs/project-status.md) · [Design](DESIGN.md) · [Source review](docs/source-review.md) |
