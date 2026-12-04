@@ -2,7 +2,13 @@
 
 DSC 200 · Milestone 3 · E-commerce Operations Agent
 
-We used an AI coding agent during development. The product also has a language model inside it that plans each question.
+We used three AI tools during development:
+
+- **ChatGPT** for a first draft of the project plan before M2, and to review drafts of our documents.
+- **Codex** to build the first version in November: the import, the agent, the web interface and the first tests.
+- **Claude Code** for the M3 work: the real-model benchmark, the scaling measurement, fixes and documents.
+
+The product also has a language model inside it that plans each question. We ran it with `deepseek-flash` for the benchmark and with a small local model, Qwen2.5-1.5B-Instruct, for the skill test.
 
 ## What we used it for
 
