@@ -257,7 +257,10 @@ Six acceptance cases exercise the two analytical tasks, the evidence trail and f
 
 ## Work distribution
 
-**Xiaoying Yang:** Load, clean and preprocess the data and prepare datasets for the agent. · **Kaiqiao Hu and Yue Gao:** Build the agent, implement its tools and logic, and develop the user interface. · **Yiru Chen:** Test the agent, check result accuracy, work with the team on fixes, and prepare the final submission.
+- **Xiaoying Yang:** Data loading, cleaning, preprocessing, database preparation, scalability evaluation, project documentation, and repository integration.
+- **Yue Gao:** System architecture, agent development, LLM integration, tools and skills, and business logic, with a focus on frontend development, user interaction, data visualization, and model benchmarking.
+- **Kaiqiao Hu:** System architecture, agent development, LLM integration, tools and skills, and business logic, with a focus on backend development, API implementation, SQL compilation and execution, and database integration.
+- **Yiru Chen:** Test strategy design, test case development, business accuracy validation, end-to-end testing, collaborative debugging, CI validation, and final submission preparation.
 
 ## Reflection
 
